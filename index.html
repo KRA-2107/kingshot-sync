@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KINGSHOT hub v0.7.3 — Global Tactical Command</title>
+  <title>KINGSHOT hub v0.8.0 — Global Tactical Command</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root { --bg:#070406; --card:rgba(18,11,15,.9); --glow:rgba(244,63,94,.28); }
+    :root { --bg:#070406; --card:rgba(18,11,15,.92); --glow:rgba(244,63,94,.28); }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
     html, body {
       margin:0; padding:0; overflow-x:hidden; background:var(--bg); color:#f8fafc;
-      font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif; padding-bottom:82px;
+      font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif; padding-bottom:84px;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(225,29,72,.13), transparent 38%),
+        radial-gradient(circle at 15% 10%, rgba(225,29,72,.14), transparent 38%),
         radial-gradient(circle at 85% 85%, rgba(244,63,94,.09), transparent 42%),
         linear-gradient(to right, rgba(255,255,255,.022) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255,255,255,.022) 1px, transparent 1px);
@@ -26,7 +26,7 @@
     .font-display { font-family:'Syne','Pretendard',sans-serif; }
     .font-mono-code { font-family:'JetBrains Mono',monospace; }
     .card { background:var(--card); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.08); }
-    .card-red { background:linear-gradient(145deg,rgba(28,12,18,.94),rgba(14,8,11,.96)); border:1px solid var(--glow); }
+    .card-red { background:linear-gradient(145deg,rgba(28,12,18,.95),rgba(14,8,11,.97)); border:1px solid var(--glow); }
     .tap { transition:transform .1s ease; }
     .tap:active { transform:scale(.97); }
     .no-sb::-webkit-scrollbar { display:none; }
@@ -44,7 +44,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="font-display font-extrabold text-sm sm:text-base text-white truncate">KINGSHOT hub</span>
-            <span class="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">v0.7.3</span>
+            <span class="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">v0.8.0</span>
           </div>
           <div class="text-[10px] text-slate-400 font-mono-code truncate" id="utcClock">UTC 00:00:00 • KST 09:00:00</div>
         </div>
@@ -56,7 +56,7 @@
           <button onclick="setLang('en')" id="lEn" class="px-1.5 py-1 rounded">EN</button>
           <button onclick="setLang('tr')" id="lTr" class="px-1.5 py-1 rounded">TR</button>
         </div>
-        <button onclick="go('notes')" class="tap px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-rose-300 font-mono-code font-bold">🔔7.3</button>
+        <button onclick="go('notes')" class="tap px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-rose-300 font-mono-code font-bold">🔔8.0</button>
         <button onclick="toggleDrawer()" class="tap lg:hidden px-2.5 py-1.5 rounded-lg bg-rose-600/25 border border-rose-500/40 text-rose-200 text-xs font-bold">☰</button>
       </div>
     </div>
@@ -85,11 +85,11 @@
       <div class="card-red rounded-2xl p-3.5 sticky top-28 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="font-display font-bold text-sm text-rose-300">🤖 Tactical AI</span>
-          <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">v0.7.3</span>
+          <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">v0.8.0</span>
         </div>
         <div id="pcAiLog" class="h-72 overflow-y-auto space-y-2 text-xs pr-1"></div>
         <div class="flex gap-1.5">
-          <input id="pcAiIn" onkeydown="if(event.key==='Enter')askAi('pc')" type="text" placeholder="KvK, Trial, Bear, Gen 7..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white">
+          <input id="pcAiIn" onkeydown="if(event.key==='Enter')askAi('pc')" type="text" placeholder="KvK, Daily, Trial, Bear, Gen 7..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white">
           <button onclick="askAi('pc')" class="tap px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shrink-0">Go</button>
         </div>
       </div>
@@ -101,7 +101,7 @@
     <div onclick="toggleDrawer()" class="absolute inset-0 bg-black/75"></div>
     <div class="absolute right-0 top-0 bottom-0 w-72 bg-[#0d070a] border-l border-rose-500/30 p-4 overflow-y-auto space-y-3">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <span class="font-display font-extrabold text-sm text-white">KINGSHOT hub v0.7.3</span>
+        <span class="font-display font-extrabold text-sm text-white">KINGSHOT hub v0.8.0</span>
         <button onclick="toggleDrawer()" class="px-2 py-1 rounded bg-slate-800 text-xs text-slate-300">✕</button>
       </div>
       <div id="drwMenu" class="space-y-1"></div>
@@ -112,7 +112,7 @@
   <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#090507]/95 backdrop-blur-xl border-t border-rose-500/25 px-2 py-1.5">
     <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-bold">
       <button onclick="go('home')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">🏠</span><span id="dHome">홈·목록</span></button>
-      <button onclick="go('search')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">🔍</span><span id="dSearch">비공개조회</span></button>
+      <button onclick="go('daily')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">✅</span><span id="dDaily">일일숙제</span></button>
       <button onclick="go('kvk')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">⚔️</span><span id="dKvk">KvK·점수</span></button>
       <button onclick="go('mys')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">🏛️</span><span id="dMys">시련·소탕</span></button>
       <button onclick="toggleDrawer()" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-rose-300"><span class="text-sm">☰</span><span id="dAll">전체메뉴</span></button>
@@ -125,6 +125,7 @@ let tab = 'home';
 let kvkDay = 1;
 let rInf = 50, rCav = 20, rArc = 30;
 let heroTopOnly = false;
+let calcSub = 'ratio'; // ratio | speedup | march
 
 let players = JSON.parse(localStorage.getItem('ks_players_local') || '[]');
 if (!players.length) {
@@ -138,12 +139,21 @@ let bLogs = JSON.parse(localStorage.getItem('ks_battle_logs') || '[]');
 let swList = JSON.parse(localStorage.getItem('ks_sw_roster') || '[]');
 let codes = JSON.parse(localStorage.getItem('ks_gift_codes') || '["KINGSHOT777","KS2026GIFT","VIP888"]');
 
+// Daily Checklist State (auto-resets at 00:00 UTC)
+const todayUtc = new Date().toISOString().slice(0,10);
+let dailyState = JSON.parse(localStorage.getItem('ks_daily_v080') || '{}');
+if (dailyState.date !== todayUtc) {
+  dailyState = { date: todayUtc, done: {} };
+  localStorage.setItem('ks_daily_v080', JSON.stringify(dailyState));
+}
+
 const TABS = [
-  { id:'home', ic:'🏠', ko:'홈 · 2열 전술 그리드', en:'Home · 2-Col Grid', tr:'Ana · 2 Sütun Izgara', sKo:'16종 전술 도구 · 비공개 조회', sEn:'16 Tactical Tools · Private Lookup', sTr:'16 Taktik Aracı · Gizli Arama' },
+  { id:'home', ic:'🏠', ko:'홈 · 2열 전술 그리드', en:'Home · 2-Col Grid', tr:'Ana · 2 Sütun Izgara', sKo:'18종 전술 도구 · 비공개 조회', sEn:'18 Tactical Tools · Private Lookup', sTr:'18 Taktik Aracı · Gizli Arama' },
+  { id:'daily', ic:'✅', ko:'일일 숙제 트래커 (UTC 00:00 리셋)', en:'Daily Routine & UTC Reset Tracker', tr:'Günlük Görevler (00:00 UTC)', sKo:'00:00 UTC 자동 초기화 · 숙제 체크', sEn:'Auto-Resets at 00:00 UTC · Checklist', sTr:'00:00 UTC Otomatik Sıfırlama' },
   { id:'search', ic:'🔍', ko:'비공개 플레이어 조회 · 선물코드', en:'Private Lookup · Codes', tr:'Gizli Arama · Kodlar', sKo:'검색 시에만 일치 프로필 표시', sEn:'Profiles visible only on search', sTr:'Yalnızca aramada profil görünür' },
   { id:'kvk', ic:'⚔️', ko:'최강 왕국 (KvK) 5일 점수 & 가이드', en:'KvK Day 1–5 Calc & Guide', tr:'KvK 5 Gün Puan & Rehber', sKo:'10종 재화 일차별 자동 분배', sEn:'10-Item Auto Day 1–5 Split', sTr:'10 Kaynak Günlük Otomatik Dağılım' },
   { id:'mys', ic:'🏛️', ko:'신비한 시련 (6대 구역) & 바이킹', en:'Mystic Trial (6 Zones) & Vikings', tr:'Mistik Sınav (6 Bölge)', sKo:'6개 구역 정확 비율 · 소탕 계산', sEn:'6 Zones Exact Ratios · Raid Calc', sTr:'6 Bölge Oranları · Baskın Hesabı' },
-  { id:'rally', ic:'🧮', ko:'병력 비율 시뮬레이터', en:'Troop Ratio Simulator', tr:'Birlik Oranı Simülatörü', sKo:'50:20:30 · 60:20:20 · 10:10:80', sEn:'50:20:30 · 60:20:20 · 10:10:80', sTr:'50:20:30 · 60:20:20 · 10:10:80' },
+  { id:'rally', ic:'🧮', ko:'병력 비율 · 가속 · 행군시간 계산기', en:'Troop Ratio · Speedup · March Calc', tr:'Birlik · Hızlandırma · Süre Hesabı', sKo:'비율 + 가속 합산 + 행군 초 계산', sEn:'Ratio + Speedup Sum + March Time', sTr:'Oran + Hızlandırma + Yürüyüş Süresi' },
   { id:'battle', ic:'📊', ko:'전투 리포트 & 비율별 승률', en:'Battle Log & Ratio Winrate', tr:'Savaş Raporu & Oran %', sKo:'병종 비율 누적 승률 자동 분석', sEn:'Auto Winrate by Troop Ratio', sTr:'Birlik Oranına Göre Kazanma %' },
   { id:'bear', ic:'🐻', ko:'베어 헌트 & 재탑승 계산기', en:'Bear Hunt & Rejoin Calc', tr:'Ayı Avı & Dönüş', sKo:'조이너 1번 슬롯 · 10:10:80', sEn:'Joiner 1st Slot · 10:10:80', sTr:'1. Yuva Kuralı · 10:10:80' },
   { id:'sw', ic:'🗡️', ko:'성검 쟁탈전 (30vs30) & 로스터', en:'Swordland (30v30) Roster', tr:'Kılıç Diyarı Kadrosu', sKo:'Tank/DPS/Support · 전장이탈 루틴', sEn:'Tank/DPS/Support · Leave Routine', sTr:'Tank/DPS/Destek · Çıkış Taktiği' },
@@ -154,7 +164,7 @@ const TABS = [
   { id:'shop', ic:'🛒', ko:'11대 상점 효율 & 버프 매트릭스', en:'11 Shops & Buff Matrix', tr:'11 Mağaza & Güçlendirme', sKo:'미스릴 1순위 · 이벤트 중첩표', sEn:'Mithril Priority · Event Stack', sTr:'Mithril Önceliği · Etkinlikler' },
   { id:'time', ic:'⏰', ko:'UTC ↔ KST 시간 변환기', en:'UTC ↔ Local Time Converter', tr:'UTC Saat Dönüştürücü', sKo:'리셋·왕성·관직 예약 시각 변환', sEn:'Reset · Castle · Office Timers', sTr:'Sıfırlama · Kale · Bakanlık' },
   { id:'mac', ic:'📢', ko:'연맹 공지 생성기 (3개국어)', en:'Alliance Macros (3-Lang)', tr:'İttifak Duyuruları (3 Dil)', sKo:'KO / EN / TR 원클릭 복사', sEn:'KO / EN / TR One-Tap Copy', sTr:'KO / EN / TR Tek Tık Kopyala' },
-  { id:'notes', ic:'📋', ko:'개발자 노트 (v0.1.0 ~ v0.7.3)', en:'Dev Notes (v0.1.0 ~ v0.7.3)', tr:'Geliştirici Notları', sKo:'전체 업데이트 히스토리', sEn:'Full Transparent Changelog', sTr:'Tam Güncelleme Geçmişi' },
+  { id:'notes', ic:'📋', ko:'개발자 노트 (v0.1.0 ~ v0.8.0)', en:'Dev Notes (v0.1.0 ~ v0.8.0)', tr:'Geliştirici Notları', sKo:'전체 업데이트 히스토리', sEn:'Full Transparent Changelog', sTr:'Tam Güncelleme Geçmişi' },
   { id:'ai', ic:'🤖', ko:'전술 AI 어시스턴트', en:'Tactical AI Assistant', tr:'Taktik AI Asistanı', sKo:'내장 전술 DB 실시간 질의응답', sEn:'Built-in Tactical Knowledge DB', sTr:'Dahili Taktik Bilgi Veritabanı' }
 ];
 
@@ -170,11 +180,11 @@ function setLang(l) {
   });
   if (el('liveBannerTxt')) el('liveBannerTxt').innerText = t('⚔️ KvK 왕성전 개방 (Sat 10:00 UTC)', '⚔️ KvK Castle Battle Opens (Sat 10:00 UTC)', '⚔️ KvK Kale Savaşı Başlangıcı (Cmt 10:00 UTC)');
   el('dHome').innerText = t('홈·목록','Home·Grid','Ana·Menü');
-  el('dSearch').innerText = t('비공개조회','PrivateFind','GizliAra');
+  el('dDaily').innerText = t('일일숙제','Daily','Günlük');
   el('dKvk').innerText = t('KvK·점수','KvK·Score','KvK·Puan');
   el('dMys').innerText = t('시련·소탕','Trial·Raid','Sınav·Tur');
   el('dAll').innerText = t('전체메뉴','All Tools','Tüm Menü');
-  if (el('pcAiIn')) el('pcAiIn').placeholder = t('KvK, 시련 6구역, 베어, Gen 7...','Ask KvK, Trial 6 Zones, Bear, Gen 7...','KvK, Mistik Sınav, Ayı, Gen 7...');
+  if (el('pcAiIn')) el('pcAiIn').placeholder = t('KvK, 일일숙제, 시련, 베어...','Ask KvK, Daily, Trial, Bear...','KvK, Günlük, Sınav, Ayı...');
   renderNav();
   renderPage();
   syncAi();
@@ -218,6 +228,15 @@ function tickClock() {
   const ms = Math.max(0, tgt - now);
   const d = Math.floor(ms/86400000), h = Math.floor((ms%86400000)/3600000), m = Math.floor((ms%3600000)/60000), s = Math.floor((ms%60000)/1000);
   if (el('liveCd')) el('liveCd').innerText = `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+
+  // UTC 00:00 Daily Reset Countdown (if on daily tab)
+  const rstEl = el('dailyResetCd');
+  if (rstEl) {
+    const next0 = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()+1, 0, 0, 0));
+    const rms = Math.max(0, next0 - now);
+    const rh = Math.floor(rms/3600000), rm = Math.floor((rms%3600000)/60000), rs = Math.floor((rms%60000)/1000);
+    rstEl.innerText = `${String(rh).padStart(2,'0')}h ${String(rm).padStart(2,'0')}m ${String(rs).padStart(2,'0')}s`;
+  }
 }
 setInterval(tickClock, 1000);
 
@@ -233,12 +252,16 @@ function cp(txt) { navigator.clipboard.writeText(txt).then(() => alert(t('복사
 function pgHome() {
   const tiles = TABS.filter(x => x.id !== 'home');
   const cols = ['border-l-rose-500','border-l-amber-500','border-l-emerald-500','border-l-sky-500','border-l-purple-500','border-l-pink-500'];
+  const doneCnt = Object.values(dailyState.done).filter(Boolean).length;
   el('main').innerHTML = `
   <div class="space-y-3">
     <div class="card-red rounded-2xl p-3 space-y-2">
       <div class="flex items-center justify-between text-xs">
         <span class="font-display font-bold text-white">🔍 ${t('비공개 플레이어 · #왕국 조회','Private Player & #Kingdom Lookup','Gizli Oyuncu & #Krallık Arama')}</span>
-        <a href="https://ks-giftcode.centurygame.com" target="_blank" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">🎁 ${t('교환소','Gift Portal','Hediye')} ↗</a>
+        <div class="flex gap-1.5">
+          <button onclick="go('daily')" class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono-code font-bold">✅ ${doneCnt}/10</button>
+          <a href="https://ks-giftcode.centurygame.com" target="_blank" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">🎁 ${t('교환소','Portal','Hediye')} ↗</a>
+        </div>
       </div>
       <div class="flex gap-1.5">
         <input id="hqIn" onkeydown="if(event.key==='Enter')hqGo()" type="text" placeholder="${t('플레이어 ID, 닉네임 또는 #왕국...','Player ID, Nickname or #Kingdom...','Oyuncu ID, İsim veya #Krallık...')}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
@@ -263,7 +286,58 @@ function hqGo() {
   setTimeout(() => { if (el('sIn') && v) { el('sIn').value = v; doSearch(); } }, 30);
 }
 
-/* ==================== 1. PRIVACY-FIRST SEARCH & GIFT CODES ==================== */
+/* ==================== 1. NEW v0.8.0 DAILY ROUTINE & UTC 00:00 RESET TRACKER ==================== */
+const DAILY_TASKS = [
+  { id:'d1', ko:'정보(Intel) 임무 소탕 (일요일은 KvK 대비 3회분 저장)', en:'Clear Intel Missions (Save 3x on Sunday for KvK)', tr:'İstihbarat Görevlerini Tamamla (Pazar KvK için sakla)' },
+  { id:'d2', ko:'신비한 시련(Mystic Trial) 일일 5회 도전 & 주간 소탕', en:'Mystic Trial 5 Daily Attempts & Weekly Raid', tr:'Mistik Sınav 5 Günlük Hak & Haftalık Baskın' },
+  { id:'d3', ko:'경기장(Arena) 마감 직전 순위 방어 & 미스릴 교환', en:'Arena Snipe Before Reset & Mithril Shop', tr:'Arena Sıralama Savunması & Mithril Takası' },
+  { id:'d4', ko:'연맹 기술 기부(25회 풀충전) & 연맹 도움 연타', en:'Alliance Tech Donations & Help All', tr:'İttifak Teknoloji Bağışı & Tümüne Yardım' },
+  { id:'d5', ko:'야수 / 집결(Polar Terror) 5회 보상 수령', en:'5x Rally Rewards (Polar Terror / Beasts)', tr:'5x Kutup Dehşeti / Canavar Ralli Ödülleri' },
+  { id:'d6', ko:'펫(Pet) 보물 탐색 3회 & 무료 조련 표식 수령', en:'3x Pet Treasure Hunts & Free Taming Marks', tr:'3x Pet Hazine Avı & Ücretsiz Evcilleştirme İşareti' },
+  { id:'d7', ko:'VIP 일일 상자 · 무료 영웅 모집 · 유목민 상인', en:'VIP Daily Chest · Free Hero Recruit · Nomad Merchant', tr:'VIP Günlük Sandık · Ücretsiz Kahraman · Göçebe Tüccar' },
+  { id:'d8', ko:'순금(Truegold) 정제 5회 & 수정 연구소 수령', en:'5x Truegold Refines & Crystal Lab Claim', tr:'5x Saf Altın Arıtma & Kristal Laboratuvarı' },
+  { id:'d9', ko:'취침/출근 전 8시간 자원 채집 풀파병', en:'Send Full 8-Hour Gathering Marches Before Sleep/Work', tr:'Uyku/İş Öncesi 8 Saatlik Tam Toplama Yürüyüşü Gönder' },
+  { id:'d10', ko:'베어 헌트 / 성검전 / 삼대연맹전 UTC 시간 알람 확인', en:'Check Bear Hunt / Swordland / Tri-Alliance UTC Timers', tr:'Ayı Avı / Kılıç Diyarı / Üçlü İttifak UTC Saatlerini Kontrol Et' }
+];
+
+function pgDaily() {
+  const doneCnt = Object.values(dailyState.done).filter(Boolean).length;
+  const pct = Math.round((doneCnt / DAILY_TASKS.length) * 100);
+  el('main').innerHTML = `
+  <div class="card-red rounded-2xl p-4 space-y-3 text-xs">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="font-display font-bold text-base text-white">✅ ${t('일일 숙제 트래커 (UTC 00:00 자동 리셋)','Daily Routine Tracker (00:00 UTC Reset)','Günlük Görev Takipçisi (00:00 UTC)')}</h2>
+        <div class="text-[11px] text-slate-400 mt-0.5">${t('다음 리셋까지 남은 시간:','Next 00:00 UTC Reset in:','Sonraki Sıfırlamaya Kalan:')} <b id="dailyResetCd" class="font-mono-code text-amber-300">--h --m --s</b></div>
+      </div>
+      <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-code font-bold">${doneCnt}/${DAILY_TASKS.length} (${pct}%)</span>
+    </div>
+
+    <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden">
+      <div style="width:${pct}%" class="h-full bg-gradient-to-r from-rose-500 to-emerald-400 transition-all"></div>
+    </div>
+
+    <div class="space-y-1.5">
+      ${DAILY_TASKS.map(item => {
+        const chk = !!dailyState.done[item.id];
+        return `<button onclick="toggleDaily('${item.id}')" class="tap w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition ${chk?'bg-emerald-950/35 border-emerald-500/40 text-slate-400 line-through':'bg-slate-950/90 border-slate-800 text-white hover:border-rose-500/40'}">
+          <span class="w-5 h-5 rounded-md flex items-center justify-center font-bold text-xs shrink-0 ${chk?'bg-emerald-500 text-slate-950':'bg-slate-800 text-slate-400'}">${chk?'✓':''}</span>
+          <span class="leading-snug">${t(item.ko, item.en, item.tr)}</span>
+        </button>`;
+      }).join('')}
+    </div>
+
+    <div class="flex gap-2 pt-1">
+      <button onclick="DAILY_TASKS.forEach(x=>dailyState.done[x.id]=true);saveDaily()" class="tap flex-1 py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/40 text-emerald-300 font-bold">${t('전체 완료 체크','Check All','Tümünü İşaretle')}</button>
+      <button onclick="dailyState.done={};saveDaily()" class="tap px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-bold">${t('초기화','Reset','Sıfırla')}</button>
+    </div>
+  </div>`;
+  tickClock();
+}
+function toggleDaily(id) { dailyState.done[id] = !dailyState.done[id]; saveDaily(); }
+function saveDaily() { localStorage.setItem('ks_daily_v080', JSON.stringify(dailyState)); pgDaily(); }
+
+/* ==================== 2. PRIVACY-FIRST SEARCH & GIFT CODES ==================== */
 function pgSearch() {
   el('main').innerHTML = `
   <div class="space-y-3">
@@ -336,7 +410,7 @@ function doSearch() {
     showCards([item]);
   } else {
     el('sCards').innerHTML = '';
-    el('sMsg').innerHTML = `<span class="text-rose-400">${t('일치하는 플레이어가 없습니다. 숫자 ID 입력 시 자동 등록됩니다.','No match. Enter numeric ID to register.','Eşleşme yok. Kayıt için sayısal ID girin.')}</span>`;
+    el('sMsg').innerHTML = `<span class="text-rose-400">${t('일치하는 플레이어가 없습니다. 숫자 ID 입력 시 자동 등록됩니다.','No match. Enter numeric ID to register.','Eşleşme yok.')}</span>`;
   }
 }
 function addPlayer() {
@@ -344,7 +418,7 @@ function addPlayer() {
   if (!fid) return;
   const nickname = prompt(t('닉네임:','Nickname:','İsim:')) || `Governor_${fid}`;
   const kid = parseInt(prompt(t('왕국 번호 (예: 2107):','Kingdom #:','Krallık #:'),'2107'),10) || 2107;
-  const stove_lv = parseInt(prompt(t('도시센터 레벨 (30=TC30, 35=TG5):','Furnace Lv (30=TC30, 35=TG5):','Ocak Sv (30=TC30, 35=TG5):'),'33'),10) || 30;
+  const stove_lv = parseInt(prompt(t('도시센터 레벨 (30=TC30, 35=TG5):','Furnace Lv (30=TC30, 35=TG5):','Ocak Sv:'),'33'),10) || 30;
   const power_memo = prompt(t('메모 (예: TG3 • Infantry):','Memo:','Not:')) || 'Registered';
   players.unshift({ fid, nickname, kid, stove_lv, power_memo });
   localStorage.setItem('ks_players_local', JSON.stringify(players));
@@ -358,7 +432,7 @@ function addCode() {
   if (!codes.includes(u)) { codes.unshift(u); localStorage.setItem('ks_gift_codes', JSON.stringify(codes)); pgSearch(); }
 }
 
-/* ==================== 2. KVK DAY 1~5 CALCULATOR & GUIDE (100% KO / EN / TR TRANSLATED) ==================== */
+/* ==================== 3. KVK DAY 1~5 CALCULATOR & GUIDE ==================== */
 const KVK_ITEMS = [
   { id:'tg', ko:'순금 (Truegold)', en:'Truegold', tr:'Saf Altın (Truegold)', pts:2000, day:1, def:500 },
   { id:'spd', ko:'가속 (분 / min)', en:'Speedup (min)', tr:'Hızlandırma (dk)', pts:30, day:1, def:10000 },
@@ -372,61 +446,11 @@ const KVK_ITEMS = [
   { id:'t10', ko:'T10 병력 훈련(기)', en:'T10 Troop Train', tr:'T10 Birlik Eğitimi', pts:60, day:4, def:5000 }
 ];
 const KVK_DAYS = {
-  1: {
-    koTitle:'1일차 (월) · 도시 건설 & 부적',
-    enTitle:'Day 1 (Mon) · City Construction & Charms',
-    trTitle:'1. Gün (Pzt) · Şehir İnşaatı & Tılsımlar',
-    koOff:'관직: 총리 대신 (Prime Minister) + 국왕 스킬: 토목 공정',
-    enOff:'Office: Prime Minister + King Skill: Civil Engineering',
-    trOff:'Makam: Başbakan (Prime Minister) + Kral Becerisi: İnşaat Mühendisliği',
-    koBody:'• 순금(2,000점) · 가속(30점/분) · 영주 부적 평점(+1당 70점) · 정보 임무(회당 6,000점)\n• 일요일에 저장한 3일치 정보(Intel) 임무를 월요일 00:00 UTC 리셋 직후 일괄 수령하세요.',
-    enBody:'• Truegold (2,000 pts) · Speedups (30 pts/m) · Governor Charm (+1 = 70 pts) · Intel Missions (6,000 pts)\n• Claim 3 days of stacked Intel missions right after Monday 00:00 UTC reset.',
-    trBody:'• Saf Altın (2.000 puan) · Hızlandırma (30 puan/dk) · Lord Tılsımı (+1 = 70 puan) · İstihbarat (6.000 puan)\n• Pazar günü biriktirdiğiniz 3 günlük İstihbarat görevlerini Pazartesi 00:00 UTC sıfırlamasından hemen sonra toplayın.'
-  },
-  2: {
-    koTitle:'2일차 (화) · 기초 능력 & 영웅 룰렛',
-    enTitle:'Day 2 (Tue) · Basic Skills & Hero Roulette',
-    trTitle:'2. Gün (Sal) · Temel Beceriler & Kahraman Ruleti',
-    koOff:'관직: 총리 대신 (Prime Minister) + 국왕 스킬: 신흥 과학연구',
-    enOff:'Office: Prime Minister + King Skill: Emerging Science',
-    trOff:'Makam: Başbakan (Prime Minister) + Kral Becerisi: Gelişen Bilim',
-    koBody:'• 영웅 룰렛(회당 8,000점) · 신화 영웅 조각(개당 3,040점) · 순금(2,000점) · 가속(30점/분)\n• 룰렛 35회/70회/120회 단계별 상자 보너스와 함께 소모하면 효율이 극대화됩니다.',
-    enBody:'• Hero Roulette (8,000 pts/spin) · Mythic Shards (3,040 pts) · Truegold (2,000 pts) · Speedups (30 pts/m)\n• Spin in milestones (35 / 70 / 120) to maximize bonus reward chests.',
-    trBody:'• Kahraman Ruleti (8.000 puan) · Mitik Parça (3.040 puan) · Saf Altın (2.000 puan) · Hızlandırma (30 puan/dk)\n• Ekstra sandık ödülleri için 35 / 70 / 120 dönüm noktalarında çevirin.'
-  },
-  3: {
-    koTitle:'3일차 (수) · 펫 훈련 & 진급',
-    enTitle:'Day 3 (Wed) · Pet Training & Advancement',
-    trTitle:'3. Gün (Çar) · Pet Eğitimi & Gelişimi',
-    koOff:'관직: 자유 (전투/수집 버프 관직 활용)',
-    enOff:'Office: Flexible (Use Combat or Gathering Office Buffs)',
-    trOff:'Makam: Serbest (Savaş veya Toplama Makamı Kullanın)',
-    koBody:'• 고급 조련 표식(개당 15,000점) · 일반 조련 표식(1,150점) · 펫 진급(50점) · 정보 임무(6,000점)\n• 수요일은 고급 조련 표식 점수 비중이 압도적이므로 주간 저장분을 집중 투입하세요.',
-    enBody:'• Adv. Taming Mark (15,000 pts) · Common Mark (1,150 pts) · Pet Advancement (50 pts) · Intel (6,000 pts)\n• Focus all saved Advanced Taming Marks on Wednesday for massive point efficiency.',
-    trBody:'• Gelişmiş Evcilleştirme İşareti (15.000 puan) · Normal İşaret (1.150 puan) · Pet Gelişimi (50 puan)\n• En yüksek puan verimliliği için biriktirdiğiniz Gelişmiş İşaretleri Çarşamba günü harcayın.'
-  },
-  4: {
-    koTitle:'4일차 (목) · 영웅 성장 & 병력 훈련',
-    enTitle:'Day 4 (Thu) · Hero Development & Troop Training',
-    trTitle:'4. Gün (Per) · Kahraman Gelişimi & Birlik Eğitimi',
-    koOff:'관직: 참모장 (Chief of Staff) + 국왕 스킬: 전투 동원',
-    enOff:'Office: Chief of Staff + King Skill: Combat Mobilization',
-    trOff:'Makam: Genelkurmay Başkanı + Kral Becerisi: Savaş Seferberliği',
-    koBody:'• 미스릴(40,000점) · 전무 위젯(8,000점) · 단조 망치(4,000점) · T10 훈련(기당 60점)\n• 2시간 전 훈련 용량 버프 + 참모장 관직 + 전투 동원 스킬 중첩 후 병력 가속을 소모하세요.',
-    enBody:'• Mithril (40,000 pts) · Exclusive Widget (8,000 pts) · Forgehammer (4,000 pts) · T10 Train (60 pts/unit)\n• Stack Training Capacity buff + Chief of Staff + Combat Mobilization before burning training speedups.',
-    trBody:'• Mithril (40.000 puan) · Özel Ekipman (8.000 puan) · Dövme Çekici (4.000 puan) · T10 Eğitim (60 puan)\n• Eğitim hızlandırmalarını kullanmadan önce Genelkurmay Başkanı + Savaş Seferberliği güçlendirmelerini birleştirin.'
-  },
-  5: {
-    koTitle:'5일차 (금) · 전투력 상승 (최종 총동원)',
-    enTitle:'Day 5 (Fri) · Power Boost (Final All-Out Push)',
-    trTitle:'5. Gün (Cum) · Güç Artışı (Son Büyük Hamle)',
-    koOff:'관직: 총리 대신 / 참모장 교대 예약 (23:50 UTC 마감)',
-    enOff:'Office: Prime Minister / Chief of Staff Rotation (Ends 23:50 UTC)',
-    trOff:'Makam: Başbakan / Genelkurmay Rotasyonu (23:50 UTC Bitiş)',
-    koBody:'• 영주 장비 평점(+1당 36점) 및 1~4일차 잔여 순금·미스릴·위젯·가속 전량 소모\n• 토요일 10:00 UTC 국경 개방 전 준비 단계 1위를 확정해야 상대 왕국 침공권을 확보합니다.',
-    enBody:'• Governor Gear Score (+1 = 36 pts) + burn all remaining Truegold, Mithril, Widgets, and Speedups\n• Secure Prep Phase #1 before Saturday 10:00 UTC to win invasion rights to the enemy castle.',
-    trBody:'• Lord Ekipmanı (+1 = 36 puan) + kalan tüm Saf Altın, Mithril, Parça ve Hızlandırmaları kullanın\n• Cumartesi 10:00 UTC öncesi Hazırlık Aşaması 1.liğini garantileyerek işgal hakkı kazanın.'
-  }
+  1: { koTitle:'1일차 (월) · 도시 건설 & 부적', enTitle:'Day 1 (Mon) · City Construction & Charms', trTitle:'1. Gün (Pzt) · Şehir İnşaatı & Tılsımlar', koOff:'관직: 총리 대신 (Prime Minister) + 국왕 스킬: 토목 공정', enOff:'Office: Prime Minister + King Skill: Civil Engineering', trOff:'Makam: Başbakan + Kral Becerisi: İnşaat Mühendisliği', koBody:'• 순금(2,000점) · 가속(30점/분) · 영주 부적 평점(+1당 70점) · 정보 임무(회당 6,000점)\n• 일요일에 저장한 3일치 정보(Intel) 임무를 월요일 00:00 UTC 리셋 직후 일괄 수령하세요.', enBody:'• Truegold (2,000 pts) · Speedups (30 pts/m) · Governor Charm (+1 = 70 pts) · Intel Missions (6,000 pts)\n• Claim 3 days of stacked Intel missions right after Monday 00:00 UTC reset.', trBody:'• Saf Altın (2.000 puan) · Hızlandırma (30 puan/dk) · Lord Tılsımı (+1 = 70 puan) · İstihbarat (6.000 puan)\n• Pazar biriktirdiğiniz 3 günlük İstihbaratı Pazartesi 00:00 UTC sonrası toplayın.' },
+  2: { koTitle:'2일차 (화) · 기초 능력 & 영웅 룰렛', enTitle:'Day 2 (Tue) · Basic Skills & Hero Roulette', trTitle:'2. Gün (Sal) · Temel Beceriler & Kahraman Ruleti', koOff:'관직: 총리 대신 (Prime Minister) + 국왕 스킬: 신흥 과학연구', enOff:'Office: Prime Minister + King Skill: Emerging Science', trOff:'Makam: Başbakan + Kral Becerisi: Gelişen Bilim', koBody:'• 영웅 룰렛(회당 8,000점) · 신화 영웅 조각(개당 3,040점) · 순금(2,000점) · 가속(30점/분)\n• 룰렛 35회/70회/120회 단계별 상자 보너스와 함께 소모하면 효율이 극대화됩니다.', enBody:'• Hero Roulette (8,000 pts/spin) · Mythic Shards (3,040 pts) · Truegold (2,000 pts) · Speedups (30 pts/m)\n• Spin in milestones (35 / 70 / 120) to maximize bonus reward chests.', trBody:'• Kahraman Ruleti (8.000 puan) · Mitik Parça (3.040 puan) · Saf Altın (2.000 puan) · Hızlandırma (30 puan/dk)\n• Ekstra sandık ödülleri için 35 / 70 / 120 dönüm noktalarında çevirin.' },
+  3: { koTitle:'3일차 (수) · 펫 훈련 & 진급', enTitle:'Day 3 (Wed) · Pet Training & Advancement', trTitle:'3. Gün (Çar) · Pet Eğitimi & Gelişimi', koOff:'관직: 자유 (전투/수집 버프 관직 활용)', enOff:'Office: Flexible (Use Combat or Gathering Office Buffs)', trOff:'Makam: Serbest (Savaş veya Toplama Makamı Kullanın)', koBody:'• 고급 조련 표식(개당 15,000점) · 일반 조련 표식(1,150점) · 펫 진급(50점) · 정보 임무(6,000점)\n• 수요일은 고급 조련 표식 점수 비중이 압도적이므로 주간 저장분을 집중 투입하세요.', enBody:'• Adv. Taming Mark (15,000 pts) · Common Mark (1,150 pts) · Pet Advancement (50 pts) · Intel (6,000 pts)\n• Focus all saved Advanced Taming Marks on Wednesday for massive point efficiency.', trBody:'• Gelişmiş Evcilleştirme İşareti (15.000 puan) · Normal İşaret (1.150 puan) · Pet Gelişimi (50 puan)\n• En yüksek puan için biriktirdiğiniz Gelişmiş İşaretleri Çarşamba günü harcayın.' },
+  4: { koTitle:'4일차 (목) · 영웅 성장 & 병력 훈련', enTitle:'Day 4 (Thu) · Hero Development & Troop Training', trTitle:'4. Gün (Per) · Kahraman Gelişimi & Birlik Eğitimi', koOff:'관직: 참모장 (Chief of Staff) + 국왕 스킬: 전투 동원', enOff:'Office: Chief of Staff + King Skill: Combat Mobilization', trOff:'Makam: Genelkurmay Başkanı + Kral Becerisi: Savaş Seferberliği', koBody:'• 미스릴(40,000점) · 전무 위젯(8,000점) · 단조 망치(4,000점) · T10 훈련(기당 60점)\n• 2시간 전 훈련 용량 버프 + 참모장 관직 + 전투 동원 스킬 중첩 후 병력 가속을 소모하세요.', enBody:'• Mithril (40,000 pts) · Exclusive Widget (8,000 pts) · Forgehammer (4,000 pts) · T10 Train (60 pts/unit)\n• Stack Training Capacity buff + Chief of Staff + Combat Mobilization before burning training speedups.', trBody:'• Mithril (40.000 puan) · Özel Ekipman (8.000 puan) · Dövme Çekici (4.000 puan) · T10 Eğitim (60 puan)\n• Eğitim hızlandırmalarını kullanmadan önce Genelkurmay Başkanı + Savaş Seferberliği güçlendirmelerini birleştirin.' },
+  5: { koTitle:'5일차 (금) · 전투력 상승 (최종 총동원)', enTitle:'Day 5 (Fri) · Power Boost (Final All-Out Push)', trTitle:'5. Gün (Cum) · Güç Artışı (Son Büyük Hamle)', koOff:'관직: 총리 대신 / 참모장 교대 예약 (23:50 UTC 마감)', enOff:'Office: Prime Minister / Chief of Staff Rotation (Ends 23:50 UTC)', trOff:'Makam: Başbakan / Genelkurmay Rotasyonu (23:50 UTC Bitiş)', koBody:'• 영주 장비 평점(+1당 36점) 및 1~4일차 잔여 순금·미스릴·위젯·가속 전량 소모\n• 토요일 10:00 UTC 국경 개방 전 준비 단계 1위를 확정해야 상대 왕국 침공권을 확보합니다.', enBody:'• Governor Gear Score (+1 = 36 pts) + burn all remaining Truegold, Mithril, Widgets, and Speedups\n• Secure Prep Phase #1 before Saturday 10:00 UTC to win invasion rights to the enemy castle.', trBody:'• Lord Ekipmanı (+1 = 36 puan) + kalan tüm Saf Altın, Mithril, Parça ve Hızlandırmaları kullanın\n• Cumartesi 10:00 UTC öncesi Hazırlık Aşaması 1.liğini garantileyerek işgal hakkı kazanın.' }
 };
 
 function pgKvK() {
@@ -436,7 +460,7 @@ function pgKvK() {
     <div class="card-red rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="font-display font-bold text-base text-white">⚔️ ${t('KvK 일차별 점수 계산기 (10종 재화)','KvK Day 1–5 Score Calc (10 Items)','KvK 5 Gün Puan Hesaplayıcı')}</h2>
-        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono-code text-[10px] font-bold">v0.7.3</span>
+        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono-code text-[10px] font-bold">v0.8.0</span>
       </div>
       <div class="grid grid-cols-2 gap-2">
         ${KVK_ITEMS.map(x => `
@@ -490,7 +514,7 @@ function calcKvK() {
     </div>`;
 }
 
-/* ==================== 3. MYSTIC TRIAL (ALL 6 ZONES) & VIKINGS (100% KO / EN / TR) ==================== */
+/* ==================== 4. MYSTIC TRIAL (ALL 6 ZONES) & VIKINGS ==================== */
 function pgMys() {
   const other4 = [
     [t('🌿 생명의 숲 (Forest of Life)','🌿 Forest of Life','🌿 Yaşam Ormanı'), t('펫 및 펫 전투 스킬 반영 · 왕국 54일차+','Pets & Pet Combat Skills · State Day 54+','Petler ve Pet Becerileri · Krallık 54. Gün+'), '50 / 15 / 35'],
@@ -574,23 +598,64 @@ function calcRaid() {
     <div class="text-[11px] text-slate-400">• ${t("시련 상점: 주간 미스릴(Gen 2+) → 순금 가루 최우선 · '지식의 전당' 풀업 시 부대 공격력 +20%","Trial Shop: Weekly Mithril (Gen 2+) → Truegold Dust first · Maxing 'Hall of Knowledge' grants +20% Troop Attack","Sınav Mağazası: Haftalık Mithril (Gen 2+) → Saf Altın Tozu · 'Bilgi Salonu' maks. seviyede +20% Birlik Saldırısı verir")}</div>`;
 }
 
-/* ==================== 4. TROOP RATIO SIMULATOR ==================== */
+/* ==================== 5. UPGRADED v0.8.0 MULTI-CALC (RATIO + SPEEDUP SUM + MARCH TIME) ==================== */
 function setRt(i,c,a) { rInf=i; rCav=c; rArc=a; calcRt(); }
 function pgRally() {
   el('main').innerHTML = `
   <div class="card rounded-2xl p-4 space-y-3 text-xs">
-    <h2 class="font-display font-bold text-base text-white">🧮 ${t('랠리 & 수성 병력 비율 시뮬레이터','Rally & Garrison Simulator','Birlik Oranı Simülatörü')}</h2>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-      <button onclick="setRt(50,20,30)" class="tap py-2 rounded-xl bg-rose-600/25 border border-rose-500/40 font-bold text-rose-200">PvP (50:20:30)</button>
-      <button onclick="setRt(60,20,20)" class="tap py-2 rounded-xl bg-sky-600/20 border border-sky-500/40 font-bold text-sky-200">${t('수성','Garrison','Savunma')} (60:20:20)</button>
-      <button onclick="setRt(10,10,80)" class="tap py-2 rounded-xl bg-amber-600/20 border border-amber-500/40 font-bold text-amber-200">${t('베어','Bear','Ayı')} (10:10:80)</button>
-      <button onclick="setRt(40,40,20)" class="tap py-2 rounded-xl bg-purple-600/20 border border-purple-500/40 font-bold text-purple-200">${t('기병돌격','Cav Rush','Süvari')} (40:40:20)</button>
+    <div class="flex items-center justify-between">
+      <h2 class="font-display font-bold text-base text-white">🧮 ${t('전술 통합 계산기 (비율 · 가속 · 행군)','Tactical Calculators (Ratio · Speedup · March)','Taktik Hesaplayıcılar (Oran · Hız · Süre)')}</h2>
+      <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code text-[10px]">v0.8.0</span>
     </div>
-    <div><label class="text-slate-400 block mb-1">${t('총 행군 수용량','March Capacity','Yürüyüş Kapasitesi')}</label><input id="mCap" oninput="calcRt()" type="number" value="185000" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono-code text-white"></div>
-    <div id="rtOut" class="bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-2"></div>
+
+    <div class="grid grid-cols-3 gap-1.5">
+      <button onclick="calcSub='ratio';pgRally()" class="py-1.5 rounded-lg font-bold border ${calcSub==='ratio'?'bg-rose-600 text-white border-rose-500':'bg-slate-950 text-slate-400 border-slate-800'}">🛡️ ${t('병력 비율','Troop Ratio','Birlik Oranı')}</button>
+      <button onclick="calcSub='speedup';pgRally()" class="py-1.5 rounded-lg font-bold border ${calcSub==='speedup'?'bg-amber-500 text-slate-950 border-amber-400':'bg-slate-950 text-slate-400 border-slate-800'}">⏩ ${t('가속 합산','Speedups','Hızlandırma')}</button>
+      <button onclick="calcSub='march';pgRally()" class="py-1.5 rounded-lg font-bold border ${calcSub==='march'?'bg-sky-500 text-slate-950 border-sky-400':'bg-slate-950 text-slate-400 border-slate-800'}">⏱️ ${t('행군 시간','March Time','Yürüyüş Süresi')}</button>
+    </div>
+
+    <div id="calcBody"></div>
   </div>`;
-  calcRt();
+
+  if (calcSub === 'ratio') {
+    el('calcBody').innerHTML = `
+      <div class="space-y-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button onclick="setRt(50,20,30)" class="tap py-2 rounded-xl bg-rose-600/25 border border-rose-500/40 font-bold text-rose-200">PvP (50:20:30)</button>
+          <button onclick="setRt(60,20,20)" class="tap py-2 rounded-xl bg-sky-600/20 border border-sky-500/40 font-bold text-sky-200">${t('수성','Garrison','Savunma')} (60:20:20)</button>
+          <button onclick="setRt(10,10,80)" class="tap py-2 rounded-xl bg-amber-600/20 border border-amber-500/40 font-bold text-amber-200">${t('베어','Bear','Ayı')} (10:10:80)</button>
+          <button onclick="setRt(40,40,20)" class="tap py-2 rounded-xl bg-purple-600/20 border border-purple-500/40 font-bold text-purple-200">${t('기병돌격','Cav Rush','Süvari')} (40:40:20)</button>
+        </div>
+        <div><label class="text-slate-400 block mb-1">${t('총 행군 수용량','March Capacity','Yürüyüş Kapasitesi')}</label><input id="mCap" oninput="calcRt()" type="number" value="185000" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono-code text-white"></div>
+        <div id="rtOut" class="bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-2"></div>
+      </div>`;
+    calcRt();
+  } else if (calcSub === 'speedup') {
+    el('calcBody').innerHTML = `
+      <div class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-slate-400 block mb-1">${t('24시간 가속 (개)','24h Speedups','24s Hızlandırma')}</label><input id="sp24" oninput="calcSp()" type="number" value="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono-code text-white"></div>
+          <div><label class="text-slate-400 block mb-1">${t('8시간 가속 (개)','8h Speedups','8s Hızlandırma')}</label><input id="sp8" oninput="calcSp()" type="number" value="12" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono-code text-white"></div>
+          <div><label class="text-slate-400 block mb-1">${t('3시간 가속 (개)','3h Speedups','3s Hızlandırma')}</label><input id="sp3" oninput="calcSp()" type="number" value="30" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono-code text-white"></div>
+          <div><label class="text-slate-400 block mb-1">${t('1시간 가속 (개)','1h Speedups','1s Hızlandırma')}</label><input id="sp1" oninput="calcSp()" type="number" value="60" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono-code text-white"></div>
+          <div class="col-span-2"><label class="text-slate-400 block mb-1">${t('5분 / 1분 가속 합산 (분)','5m / 1m Speedups (total mins)','5dk / 1dk Toplam Dakika')}</label><input id="spm" oninput="calcSp()" type="number" value="600" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono-code text-white"></div>
+        </div>
+        <div id="spOut" class="bg-slate-950 border border-amber-500/40 rounded-2xl p-3 space-y-1 font-mono-code"></div>
+      </div>`;
+    calcSp();
+  } else {
+    el('calcBody').innerHTML = `
+      <div class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-slate-400 block mb-1">${t('기본 표기 행군시간 (초)','Base March Time (sec)','Temel Süre (sn)')}</label><input id="mcBase" oninput="calcMc()" type="number" value="90" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono-code text-white"></div>
+          <div><label class="text-slate-400 block mb-1">${t('행군 속도 버프 (%)','March Speed Buff (%)','Yürüyüş Hızı (%)')}</label><input id="mcBuff" oninput="calcMc()" type="number" value="50" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono-code text-white"></div>
+        </div>
+        <div id="mcOut" class="bg-slate-950 border border-sky-500/40 rounded-2xl p-3 space-y-1 font-mono-code"></div>
+      </div>`;
+    calcMc();
+  }
 }
+
 function calcRt() {
   const cap = Number(el('mCap')?.value) || 0;
   const inf = Math.round(cap*rInf/100), cav = Math.round(cap*rCav/100), arc = cap - inf - cav;
@@ -603,7 +668,28 @@ function calcRt() {
     <button onclick="cp('${txt}')" class="tap w-full mt-2 py-2 rounded-xl bg-rose-600 text-white font-bold">📋 ${t('편성 복사','Copy Formation','Dizilimi Kopyala')}</button>`;
 }
 
-/* ==================== 5. BATTLE LOG & WINRATE ==================== */
+function calcSp() {
+  const mins = (Number(el('sp24')?.value)||0)*1440 + (Number(el('sp8')?.value)||0)*480 + (Number(el('sp3')?.value)||0)*180 + (Number(el('sp1')?.value)||0)*60 + (Number(el('spm')?.value)||0);
+  const days = (mins / 1440).toFixed(2);
+  const kvkPts = mins * 30;
+  if (!el('spOut')) return;
+  el('spOut').innerHTML = `
+    <div>⏩ ${t('총 보유 가속:','Total Speedup:','Toplam Hızlandırma:')} <b class="text-amber-300">${mins.toLocaleString()} min (${days} days)</b></div>
+    <div>⚔️ ${t('KvK 준비 점수 환산 (×30):','KvK Prep Points (×30):','KvK Puan Karşılığı (×30):')} <b class="text-emerald-300">${kvkPts.toLocaleString()} pts</b></div>`;
+}
+
+function calcMc() {
+  const b = Number(el('mcBase')?.value)||90, bf = Number(el('mcBuff')?.value)||0;
+  const realSec = Math.max(1, Math.round(b / (1 + bf/100)));
+  const hit25 = Math.max(1, Math.round(realSec * 0.75));
+  const hit50 = Math.max(1, Math.round(realSec * 0.50));
+  if (!el('mcOut')) return;
+  el('mcOut').innerHTML = `
+    <div>⏱️ ${t('실제 도착 시간:','Actual March Time:','Gerçek Varış Süresi:')} <b class="text-sky-300">${realSec}s</b></div>
+    <div>⚡ ${t('25% 행군가속 1회:','1x 25% March Speedup:','1x %25 Hızlandırma:')} <b class="text-amber-300">${hit25}s</b> • ${t('50% 가속 1회:','1x 50% Speedup:','1x %50 Hızlandırma:')} <b class="text-emerald-300">${hit50}s</b></div>`;
+}
+
+/* ==================== 6. BATTLE LOG & WINRATE ==================== */
 function pgBattle() {
   const wins = bLogs.filter(x => x.r === 'WIN').length;
   const wr = bLogs.length ? Math.round(wins/bLogs.length*100) : 0;
@@ -636,7 +722,7 @@ function addBLog() {
   pgBattle();
 }
 
-/* ==================== 6. BEAR HUNT (100% KO / EN / TR) ==================== */
+/* ==================== 7. BEAR HUNT ==================== */
 function pgBear() {
   el('main').innerHTML = `
   <div class="card rounded-2xl p-4 space-y-3 text-xs">
@@ -659,7 +745,7 @@ function calcBr() {
   el('brOut').innerHTML = `<div>🔄 ${t('1회 왕복 주기:','Full Cycle:','Tam Döngü:')} <b class="text-amber-300">${cyc}s (${(cyc/60).toFixed(1)}m)</b></div><div>🚀 ${t('30분 최대 탑승:','30m Max Rallies:','30 dk Maks Ralli:')} <b class="text-emerald-300">${Math.floor(1800/cyc)*q}${t('회','x',' kez')}</b> • ${t('출격 간격:','Stagger:','Aralık:')} <b class="text-rose-300">${Math.round(cyc/q)}s</b></div>`;
 }
 
-/* ==================== 7~16. SWORDLAND, TRI-ALLIANCE, FACILITIES, TG, HERO, SHOP, TIME, MACROS, NOTES, AI ==================== */
+/* ==================== 8~17. SWORDLAND, TRI, FAC, TG, HERO, SHOP, TIME, MACROS, NOTES, AI ==================== */
 function pgSw() {
   el('main').innerHTML = `
   <div class="card rounded-2xl p-4 space-y-3 text-xs">
@@ -731,24 +817,24 @@ function pgMac() {
 }
 function pgNotes() {
   const logs = [
-    ['v0.7.3 (Current)','2026-11-28',t('전체 16개 탭 영어(EN) 및 튀르키예어(TR) 100% 번역 완비 (KvK 일차별 점수·관직/국왕 스킬·토요일 타임라인, 신비한 시련 6대 구역 & 소탕 계산기, 베어·성검·삼대연맹전·시설·순금·영웅·상점·AI 답변까지 전 구간 3개국어 동기화)','Completed 100% English (EN) & Turkish (TR) localization across all 16 tabs, including KvK Day 1–5 guides, Mystic Trial 6 zones, Raid calc, and Tactical AI','KvK 5 günlük rehber, Mistik Sınav 6 bölge ve Taktik AI dahil 16 sekmenin tamamında %100 İngilizce (EN) ve Türkçe (TR) çeviri tamamlandı')],
-    ['v0.7.1 ~ v0.7.2','2026-11-28',t('신비한 시련 6대 구역 공식 비율(첨탑·결투장 3부대 + 생명의숲·수정동굴·지식연결점·용암요새) 및 주간 소탕 수정 계산기 복구, KvK 10종 재화 일차별 자동 분배 계산기 탑재','Restored Mystic Trial 6 zones exact ratios & weekly Raid crystal calc + KvK 10-item auto Day 1–5 score splitter','Mistik Sınav 6 bölge oranları, haftalık baskın kristal hesaplayıcı ve KvK 10 kaynak günlük puan dağıtıcı eklendi')],
+    ['v0.8.0 (Current)','2026-12-03',t('메이저 업데이트: UTC 00:00 자동 초기화 일일 숙제 트래커(10대 핵심 루틴 체크리스트), 가속 아이템(24h/8h/3h/1h/분) 합산 및 KvK 점수 환산기, 행군 속도 버프/가속 도달 초 계산기 탑재','Major Update: UTC 00:00 auto-resetting Daily Routine Tracker (10 core tasks), Speedup Sum & KvK Points Converter, and March Speed/Time Calculator','Büyük Güncelleme: 00:00 UTC otomatik sıfırlanan Günlük Görev Takipçisi, Hızlandırma Toplamı & KvK Puan Dönüştürücü ve Yürüyüş Süresi Hesaplayıcı eklendi')],
+    ['v0.7.1 ~ v0.7.3','2026-11-28',t('전체 16개 탭 영어(EN)·튀르키예어(TR) 100% 번역 완비, 신비한 시련 6대 구역 공식 비율 & 주간 소탕 계산기 복구, KvK 10종 재화 일차별 자동 분배 계산기 탑재','100% EN & TR localization across all 16 tabs, restored Mystic Trial 6 zones & Raid calc, and added KvK 10-item Day 1–5 score splitter','16 sekmenin tamamında %100 EN ve TR çeviri, Mistik Sınav 6 bölge ve KvK 5 günlük puan hesaplayıcı tamamlandı')],
     ['v0.6.1 ~ v0.6.5','2026-11-27',t('글로벌 범용 비공개 조회 모드(기본 화면 전체 명단·TG 분포 숨김), iOS 사파리 16px 확대 방지, 상단 헤더 2줄 최적화(KO|EN|TR), 메인 2열 타일 그리드','Privacy-first lookup mode (hides roster by default), iOS Safari 16px zoom lock, 2-row header, 2-column grid','Gizlilik öncelikli arama modu, iOS Safari yakınlaştırma kilidi, 2 satırlı başlık ve 2 sütunlu ızgara')],
     ['v0.1.0 ~ v0.6.0','2026-11-24',t('Kingshot Tactical Hub 출범, 다크 크림슨·로즈 네온 UI 대개편, 글로벌 브랜딩(KINGSHOT hub), 전투 리포트 승률 통계, UTC↔KST 변환기, Gen 7 영웅 반영','Launched Kingshot Tactical Hub, Crimson-Rose UI, global KINGSHOT hub branding, Battle Log winrate stats, UTC↔KST converter, Gen 7 heroes','Kingshot Tactical Hub açılışı, Koyu Kızıl arayüz, küresel marka, Savaş Raporu istatistikleri ve Gen 7 kahramanlar')]
   ];
-  el('main').innerHTML = `<div class="card rounded-2xl p-4 space-y-2 text-xs"><div class="flex justify-between items-center"><h2 class="font-display font-bold text-base text-white">📋 ${t('전체 개발자 노트 (v0.1.0 ~ v0.7.3)','Full Changelog (v0.1.0 ~ v0.7.3)','Geliştirici Notları (v0.1.0 ~ v0.7.3)')}</h2><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code font-bold">v0.7.3</span></div>${logs.map(([v,d,b],i)=>`<div class="bg-slate-950 border ${i===0?'border-amber-500/45':'border-slate-800'} rounded-xl p-3"><div class="flex justify-between font-mono-code"><b class="${i===0?'text-amber-300':'text-rose-300'}">${v}</b><span class="text-slate-400">${d}</span></div><p class="text-slate-300 mt-1 leading-relaxed">${b}</p></div>`).join('')}</div>`;
+  el('main').innerHTML = `<div class="card rounded-2xl p-4 space-y-2 text-xs"><div class="flex justify-between items-center"><h2 class="font-display font-bold text-base text-white">📋 ${t('전체 개발자 노트 (v0.1.0 ~ v0.8.0)','Full Changelog (v0.1.0 ~ v0.8.0)','Geliştirici Notları (v0.1.0 ~ v0.8.0)')}</h2><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code font-bold">v0.8.0</span></div>${logs.map(([v,d,b],i)=>`<div class="bg-slate-950 border ${i===0?'border-amber-500/45':'border-slate-800'} rounded-xl p-3"><div class="flex justify-between font-mono-code"><b class="${i===0?'text-amber-300':'text-rose-300'}">${v}</b><span class="text-slate-400">${d}</span></div><p class="text-slate-300 mt-1 leading-relaxed">${b}</p></div>`).join('')}</div>`;
 }
 
 const aiLog = [];
 function pgAi() {
-  el('main').innerHTML = `<div class="card-red rounded-2xl p-4 space-y-3 text-xs"><h2 class="font-display font-bold text-base text-white">🤖 ${t('전술 AI 어시스턴트 (v0.7.3)','Tactical AI Assistant (v0.7.3)','Taktik AI Asistanı (v0.7.3)')}</h2><div id="mobAiLog" class="h-80 overflow-y-auto space-y-2 bg-slate-950 rounded-xl p-3 border border-slate-800"></div><div class="flex gap-2"><input id="mobAiIn" onkeydown="if(event.key==='Enter')askAi('mob')" type="text" placeholder="${t('질문 입력 (예: KvK, 시련, 베어)...','Ask KvK, Trial, Bear...','KvK, Sınav, Ayı sor...')}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"><button onclick="askAi('mob')" class="tap px-4 py-2 rounded-xl bg-rose-600 text-white font-bold shrink-0">${t('전송','Send','Gönder')}</button></div></div>`;
+  el('main').innerHTML = `<div class="card-red rounded-2xl p-4 space-y-3 text-xs"><h2 class="font-display font-bold text-base text-white">🤖 ${t('전술 AI 어시스턴트 (v0.8.0)','Tactical AI Assistant (v0.8.0)','Taktik AI Asistanı (v0.8.0)')}</h2><div id="mobAiLog" class="h-80 overflow-y-auto space-y-2 bg-slate-950 rounded-xl p-3 border border-slate-800"></div><div class="flex gap-2"><input id="mobAiIn" onkeydown="if(event.key==='Enter')askAi('mob')" type="text" placeholder="${t('질문 입력 (예: 일일숙제, KvK, 시련, 베어)...','Ask Daily, KvK, Trial, Bear...','Günlük, KvK, Sınav, Ayı sor...')}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"><button onclick="askAi('mob')" class="tap px-4 py-2 rounded-xl bg-rose-600 text-white font-bold shrink-0">${t('전송','Send','Gönder')}</button></div></div>`;
   syncAi();
 }
 function syncAi() {
   const welcome = t(
-    'KINGSHOT hub v0.7.3 전술 AI입니다. 신비한 시련 6구역, KvK 1~5일차 점수·관직, 베어 헌트(10:10:80), Gen 7 등 무엇이든 물어보세요!',
-    'Welcome to KINGSHOT hub v0.7.3 Tactical AI! Ask about Mystic Trial 6 Zones, KvK Day 1–5, Bear Hunt (10:10:80), or Gen 7.',
-    'KINGSHOT hub v0.7.3 Taktik AI Asistanına hoş geldiniz! Mistik Sınav 6 Bölge, KvK 1–5. Gün, Ayı Avı (10:10:80) veya Gen 7 hakkında soru sorabilirsiniz.'
+    'KINGSHOT hub v0.8.0 전술 AI입니다. 일일 숙제(UTC 00:00 리셋), 가속/행군 계산, 신비한 시련 6구역, KvK 1~5일차 점수·관직, 베어 헌트(10:10:80) 등 무엇이든 물어보세요!',
+    'Welcome to KINGSHOT hub v0.8.0 Tactical AI! Ask about Daily Routine (00:00 UTC), Speedup/March Calc, Mystic Trial 6 Zones, KvK Day 1–5, or Bear Hunt (10:10:80).',
+    'KINGSHOT hub v0.8.0 Taktik AI Asistanına hoş geldiniz! Günlük Görevler (00:00 UTC), Hızlandırma/Yürüyüş Hesabı, Mistik Sınav 6 Bölge, KvK 1–5. Gün veya Ayı Avı hakkında soru sorabilirsiniz.'
   );
   const list = [{ r:'ai', t:welcome }, ...aiLog];
   const h = list.map(m => `<div class="${m.r==='u'?'text-right':'text-left'}"><span class="inline-block px-3 py-2 rounded-xl ${m.r==='u'?'bg-rose-600 text-white':'bg-slate-900 border border-slate-700 text-slate-200'}">${m.t}</span></div>`).join('');
@@ -767,7 +853,13 @@ function askAi(src) {
     'Standard PvP Rally is 50:20:30, Garrison is 60:20:20, and Bear Hunt is 10:10:80 (ATK/Lethality hero in Slot 1).',
     'Standart PvP Ralli 50:20:30, Savunma 60:20:20 ve Ayı Avı 10:10:80 (1. yuvada Saldırı/Ölümcüllük kahramanı zorunlu) önerilir.'
   );
-  if (s.includes('시련')||s.includes('mystic')||s.includes('trial')||s.includes('mistik')||s.includes('sınav')) {
+  if (s.includes('숙제')||s.includes('일일')||s.includes('daily')||s.includes('günlük')) {
+    a = t(
+      '✅ 일일 숙제는 매일 00:00 UTC에 자동 초기화됩니다. 일요일에는 정보(Intel) 임무 3회분을 수령하지 않고 모아두었다가 월요일 KvK Day 1에 일괄 수령하세요!',
+      '✅ Daily Routine auto-resets at 00:00 UTC. Save 3x Intel missions on Sunday and claim them all on Monday for KvK Day 1 points!',
+      '✅ Günlük görevler 00:00 UTC saatinde otomatik sıfırlanır. Pazar günü 3x İstihbarat görevini biriktirip Pazartesi KvK 1. Gün puanı için toplayın!'
+    );
+  } else if (s.includes('시련')||s.includes('mystic')||s.includes('trial')||s.includes('mistik')||s.includes('sınav')) {
     a = t(
       '🏛️ 첨탑(50/15/35 · 50/35/15 · 50/20/30), 결투장(50/10/40 · 40/40/20 · 50/20/30), 생명의숲 50/15/35, 수정동굴 60/20/20, 지식연결점 50/20/30, 용암요새 60/15/25! [출격] 누르지 않고 뒤로가기로 무소모 저장하세요.',
       '🏛️ Spire (50/15/35 · 50/35/15 · 50/20/30), Coliseum (50/10/40 · 40/40/20 · 50/20/30), Forest 50/15/35, Crystal 60/20/20, Nexus 50/20/30, Molten 60/15/25! Press Back without tapping Deploy to save presets free.',
@@ -791,7 +883,7 @@ function askAi(src) {
 }
 
 function renderPage() {
-  const fn = { home:pgHome, search:pgSearch, kvk:pgKvK, mys:pgMys, rally:pgRally, battle:pgBattle, bear:pgBear, sw:pgSw, tri:pgTri, fac:pgFac, tg:pgTg, hero:pgHero, shop:pgShop, time:pgTime, mac:pgMac, notes:pgNotes, ai:pgAi }[tab];
+  const fn = { home:pgHome, daily:pgDaily, search:pgSearch, kvk:pgKvK, mys:pgMys, rally:pgRally, battle:pgBattle, bear:pgBear, sw:pgSw, tri:pgTri, fac:pgFac, tg:pgTg, hero:pgHero, shop:pgShop, time:pgTime, mac:pgMac, notes:pgNotes, ai:pgAi }[tab];
   if (fn) fn();
 }
 
