@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KINGSHOT hub v0.8.0 — Global Tactical Command</title>
+  <title>KINGSHOT hub v0.9.0 — Pre-Release Tactical Command</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="font-display font-extrabold text-sm sm:text-base text-white truncate">KINGSHOT hub</span>
-            <span class="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">v0.8.0</span>
+            <span class="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">v0.9.0</span>
           </div>
           <div class="text-[10px] text-slate-400 font-mono-code truncate" id="utcClock">UTC 00:00:00 • KST 09:00:00</div>
         </div>
@@ -56,7 +56,7 @@
           <button onclick="setLang('en')" id="lEn" class="px-1.5 py-1 rounded">EN</button>
           <button onclick="setLang('tr')" id="lTr" class="px-1.5 py-1 rounded">TR</button>
         </div>
-        <button onclick="go('notes')" class="tap px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-rose-300 font-mono-code font-bold">🔔8.0</button>
+        <button onclick="go('notes')" class="tap px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-rose-300 font-mono-code font-bold">🔔9.0</button>
         <button onclick="toggleDrawer()" class="tap lg:hidden px-2.5 py-1.5 rounded-lg bg-rose-600/25 border border-rose-500/40 text-rose-200 text-xs font-bold">☰</button>
       </div>
     </div>
@@ -85,11 +85,11 @@
       <div class="card-red rounded-2xl p-3.5 sticky top-28 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="font-display font-bold text-sm text-rose-300">🤖 Tactical AI</span>
-          <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">v0.8.0</span>
+          <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">v0.9.0</span>
         </div>
         <div id="pcAiLog" class="h-72 overflow-y-auto space-y-2 text-xs pr-1"></div>
         <div class="flex gap-1.5">
-          <input id="pcAiIn" onkeydown="if(event.key==='Enter')askAi('pc')" type="text" placeholder="KvK, Daily, Trial, Bear, Gen 7..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white">
+          <input id="pcAiIn" onkeydown="if(event.key==='Enter')askAi('pc')" type="text" placeholder="KvK, Relay DB, Daily, Trial, Bear..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white">
           <button onclick="askAi('pc')" class="tap px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shrink-0">Go</button>
         </div>
       </div>
@@ -101,7 +101,7 @@
     <div onclick="toggleDrawer()" class="absolute inset-0 bg-black/75"></div>
     <div class="absolute right-0 top-0 bottom-0 w-72 bg-[#0d070a] border-l border-rose-500/30 p-4 overflow-y-auto space-y-3">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <span class="font-display font-extrabold text-sm text-white">KINGSHOT hub v0.8.0</span>
+        <span class="font-display font-extrabold text-sm text-white">KINGSHOT hub v0.9.0</span>
         <button onclick="toggleDrawer()" class="px-2 py-1 rounded bg-slate-800 text-xs text-slate-300">✕</button>
       </div>
       <div id="drwMenu" class="space-y-1"></div>
@@ -112,45 +112,47 @@
   <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#090507]/95 backdrop-blur-xl border-t border-rose-500/25 px-2 py-1.5">
     <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-bold">
       <button onclick="go('home')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">🏠</span><span id="dHome">홈·목록</span></button>
+      <button onclick="go('search')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">🔍</span><span id="dSearch">실시간조회</span></button>
       <button onclick="go('daily')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">✅</span><span id="dDaily">일일숙제</span></button>
       <button onclick="go('kvk')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">⚔️</span><span id="dKvk">KvK·점수</span></button>
-      <button onclick="go('mys')" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-slate-300"><span class="text-sm">🏛️</span><span id="dMys">시련·소탕</span></button>
       <button onclick="toggleDrawer()" class="tap py-1 rounded-xl flex flex-col items-center gap-0.5 text-rose-300"><span class="text-sm">☰</span><span id="dAll">전체메뉴</span></button>
     </div>
   </nav>
 
 <script>
+// ================= SUPABASE REALTIME RELAY CONFIG (v0.9.0) =================
+const SUPA_URL = "https://soyodukrsykhgsufwtth.supabase.co";
+const SUPA_KEY = "sb_publishable_mHkDQ668sCfxQSJO61qAGA_vkbw_I94";
+const SUPA_HEADERS = {
+  "apikey": SUPA_KEY,
+  "Authorization": `Bearer ${SUPA_KEY}`,
+  "Content-Type": "application/json"
+};
+
 let lang = localStorage.getItem('ks_lang') || 'ko';
 let tab = 'home';
 let kvkDay = 1;
 let rInf = 50, rCav = 20, rArc = 30;
 let heroTopOnly = false;
-let calcSub = 'ratio'; // ratio | speedup | march
+let calcSub = 'ratio';
+let dbOnline = false;
 
 let players = JSON.parse(localStorage.getItem('ks_players_local') || '[]');
-if (!players.length) {
-  players = [
-    { fid: "328101007", nickname: "Commander_01", kid: 2107, stove_lv: 35, power_memo: "TG5 • Rally Lead" },
-    { fid: "330902913", nickname: "Vanguard_KR", kid: 2107, stove_lv: 33, power_memo: "TG3 • Infantry" },
-    { fid: "319440120", nickname: "OttomanWolf", kid: 2107, stove_lv: 34, power_memo: "TG4 • Marksman" }
-  ];
-}
 let bLogs = JSON.parse(localStorage.getItem('ks_battle_logs') || '[]');
 let swList = JSON.parse(localStorage.getItem('ks_sw_roster') || '[]');
 let codes = JSON.parse(localStorage.getItem('ks_gift_codes') || '["KINGSHOT777","KS2026GIFT","VIP888"]');
 
-// Daily Checklist State (auto-resets at 00:00 UTC)
 const todayUtc = new Date().toISOString().slice(0,10);
-let dailyState = JSON.parse(localStorage.getItem('ks_daily_v080') || '{}');
+let dailyState = JSON.parse(localStorage.getItem('ks_daily_v090') || '{}');
 if (dailyState.date !== todayUtc) {
   dailyState = { date: todayUtc, done: {} };
-  localStorage.setItem('ks_daily_v080', JSON.stringify(dailyState));
+  localStorage.setItem('ks_daily_v090', JSON.stringify(dailyState));
 }
 
 const TABS = [
-  { id:'home', ic:'🏠', ko:'홈 · 2열 전술 그리드', en:'Home · 2-Col Grid', tr:'Ana · 2 Sütun Izgara', sKo:'18종 전술 도구 · 비공개 조회', sEn:'18 Tactical Tools · Private Lookup', sTr:'18 Taktik Aracı · Gizli Arama' },
+  { id:'home', ic:'🏠', ko:'홈 · 2열 전술 그리드', en:'Home · 2-Col Grid', tr:'Ana · 2 Sütun Izgara', sKo:'18종 전술 도구 · 실시간 DB 조회', sEn:'18 Tactical Tools · Live DB Lookup', sTr:'18 Taktik Aracı · Canlı DB Arama' },
+  { id:'search', ic:'🔍', ko:'실시간 DB 플레이어 조회 · 선물코드', en:'Live DB Lookup · Gift Codes', tr:'Canlı DB Arama · Kodlar', sKo:'공용 DB 직통 + 공기계 릴레이 큐', sEn:'Supabase DB + iOS Relay Queue', sTr:'Supabase DB + Röle Kuyruğu' },
   { id:'daily', ic:'✅', ko:'일일 숙제 트래커 (UTC 00:00 리셋)', en:'Daily Routine & UTC Reset Tracker', tr:'Günlük Görevler (00:00 UTC)', sKo:'00:00 UTC 자동 초기화 · 숙제 체크', sEn:'Auto-Resets at 00:00 UTC · Checklist', sTr:'00:00 UTC Otomatik Sıfırlama' },
-  { id:'search', ic:'🔍', ko:'비공개 플레이어 조회 · 선물코드', en:'Private Lookup · Codes', tr:'Gizli Arama · Kodlar', sKo:'검색 시에만 일치 프로필 표시', sEn:'Profiles visible only on search', sTr:'Yalnızca aramada profil görünür' },
   { id:'kvk', ic:'⚔️', ko:'최강 왕국 (KvK) 5일 점수 & 가이드', en:'KvK Day 1–5 Calc & Guide', tr:'KvK 5 Gün Puan & Rehber', sKo:'10종 재화 일차별 자동 분배', sEn:'10-Item Auto Day 1–5 Split', sTr:'10 Kaynak Günlük Otomatik Dağılım' },
   { id:'mys', ic:'🏛️', ko:'신비한 시련 (6대 구역) & 바이킹', en:'Mystic Trial (6 Zones) & Vikings', tr:'Mistik Sınav (6 Bölge)', sKo:'6개 구역 정확 비율 · 소탕 계산', sEn:'6 Zones Exact Ratios · Raid Calc', sTr:'6 Bölge Oranları · Baskın Hesabı' },
   { id:'rally', ic:'🧮', ko:'병력 비율 · 가속 · 행군시간 계산기', en:'Troop Ratio · Speedup · March Calc', tr:'Birlik · Hızlandırma · Süre Hesabı', sKo:'비율 + 가속 합산 + 행군 초 계산', sEn:'Ratio + Speedup Sum + March Time', sTr:'Oran + Hızlandırma + Yürüyüş Süresi' },
@@ -164,7 +166,7 @@ const TABS = [
   { id:'shop', ic:'🛒', ko:'11대 상점 효율 & 버프 매트릭스', en:'11 Shops & Buff Matrix', tr:'11 Mağaza & Güçlendirme', sKo:'미스릴 1순위 · 이벤트 중첩표', sEn:'Mithril Priority · Event Stack', sTr:'Mithril Önceliği · Etkinlikler' },
   { id:'time', ic:'⏰', ko:'UTC ↔ KST 시간 변환기', en:'UTC ↔ Local Time Converter', tr:'UTC Saat Dönüştürücü', sKo:'리셋·왕성·관직 예약 시각 변환', sEn:'Reset · Castle · Office Timers', sTr:'Sıfırlama · Kale · Bakanlık' },
   { id:'mac', ic:'📢', ko:'연맹 공지 생성기 (3개국어)', en:'Alliance Macros (3-Lang)', tr:'İttifak Duyuruları (3 Dil)', sKo:'KO / EN / TR 원클릭 복사', sEn:'KO / EN / TR One-Tap Copy', sTr:'KO / EN / TR Tek Tık Kopyala' },
-  { id:'notes', ic:'📋', ko:'개발자 노트 (v0.1.0 ~ v0.8.0)', en:'Dev Notes (v0.1.0 ~ v0.8.0)', tr:'Geliştirici Notları', sKo:'전체 업데이트 히스토리', sEn:'Full Transparent Changelog', sTr:'Tam Güncelleme Geçmişi' },
+  { id:'notes', ic:'📋', ko:'개발자 노트 (v0.1.0 ~ v0.9.0)', en:'Dev Notes (v0.1.0 ~ v0.9.0)', tr:'Geliştirici Notları', sKo:'전체 업데이트 히스토리', sEn:'Full Transparent Changelog', sTr:'Tam Güncelleme Geçmişi' },
   { id:'ai', ic:'🤖', ko:'전술 AI 어시스턴트', en:'Tactical AI Assistant', tr:'Taktik AI Asistanı', sKo:'내장 전술 DB 실시간 질의응답', sEn:'Built-in Tactical Knowledge DB', sTr:'Dahili Taktik Bilgi Veritabanı' }
 ];
 
@@ -180,11 +182,11 @@ function setLang(l) {
   });
   if (el('liveBannerTxt')) el('liveBannerTxt').innerText = t('⚔️ KvK 왕성전 개방 (Sat 10:00 UTC)', '⚔️ KvK Castle Battle Opens (Sat 10:00 UTC)', '⚔️ KvK Kale Savaşı Başlangıcı (Cmt 10:00 UTC)');
   el('dHome').innerText = t('홈·목록','Home·Grid','Ana·Menü');
+  el('dSearch').innerText = t('실시간조회','LiveLookup','CanlıAra');
   el('dDaily').innerText = t('일일숙제','Daily','Günlük');
   el('dKvk').innerText = t('KvK·점수','KvK·Score','KvK·Puan');
-  el('dMys').innerText = t('시련·소탕','Trial·Raid','Sınav·Tur');
   el('dAll').innerText = t('전체메뉴','All Tools','Tüm Menü');
-  if (el('pcAiIn')) el('pcAiIn').placeholder = t('KvK, 일일숙제, 시련, 베어...','Ask KvK, Daily, Trial, Bear...','KvK, Günlük, Sınav, Ayı...');
+  if (el('pcAiIn')) el('pcAiIn').placeholder = t('KvK, 공용DB, 일일숙제, 시련...','Ask KvK, Live DB, Daily, Trial...','KvK, Canlı DB, Günlük, Sınav...');
   renderNav();
   renderPage();
   syncAi();
@@ -229,7 +231,6 @@ function tickClock() {
   const d = Math.floor(ms/86400000), h = Math.floor((ms%86400000)/3600000), m = Math.floor((ms%3600000)/60000), s = Math.floor((ms%60000)/1000);
   if (el('liveCd')) el('liveCd').innerText = `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
 
-  // UTC 00:00 Daily Reset Countdown (if on daily tab)
   const rstEl = el('dailyResetCd');
   if (rstEl) {
     const next0 = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()+1, 0, 0, 0));
@@ -248,6 +249,33 @@ function badgeLv(lv) {
 }
 function cp(txt) { navigator.clipboard.writeText(txt).then(() => alert(t('복사 완료!','Copied!','Kopyalandı!'))); }
 
+// ================= SUPABASE REALTIME SYNC (PLAYERS & GIFT CODES) =================
+async function syncSupabaseInit() {
+  try {
+    const r = await fetch(`${SUPA_URL}/rest/v1/players?select=fid,nickname,kid,stove_lv,updated_at&order=updated_at.desc&limit=500`, { headers: SUPA_HEADERS });
+    if (r.ok) {
+      const rows = await r.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        players = rows;
+        localStorage.setItem('ks_players_local', JSON.stringify(players));
+      }
+      dbOnline = true;
+    }
+    const cRes = await fetch(`${SUPA_URL}/rest/v1/gift_codes?select=code&order=created_at.desc&limit=20`, { headers: SUPA_HEADERS });
+    if (cRes.ok) {
+      const cRows = await cRes.json();
+      if (Array.isArray(cRows) && cRows.length > 0) {
+        const merged = [...new Set([...cRows.map(x => x.code), ...codes])];
+        codes = merged;
+        localStorage.setItem('ks_gift_codes', JSON.stringify(codes));
+      }
+    }
+  } catch (e) {
+    dbOnline = false;
+  }
+  if (tab === 'search' || tab === 'home') renderPage();
+}
+
 /* ==================== 0. HOME 2-COL GRID ==================== */
 function pgHome() {
   const tiles = TABS.filter(x => x.id !== 'home');
@@ -257,7 +285,10 @@ function pgHome() {
   <div class="space-y-3">
     <div class="card-red rounded-2xl p-3 space-y-2">
       <div class="flex items-center justify-between text-xs">
-        <span class="font-display font-bold text-white">🔍 ${t('비공개 플레이어 · #왕국 조회','Private Player & #Kingdom Lookup','Gizli Oyuncu & #Krallık Arama')}</span>
+        <span class="font-display font-bold text-white flex items-center gap-1.5">
+          🔍 ${t('실시간 DB 플레이어 · #왕국 조회','Live DB Player & #Kingdom Lookup','Canlı DB Oyuncu & #Krallık')}
+          <span class="px-1.5 py-0.5 rounded text-[9px] font-mono-code ${dbOnline?'bg-emerald-500/20 text-emerald-300':'bg-slate-800 text-slate-400'}">${dbOnline?'DB LIVE':'CACHE'}</span>
+        </span>
         <div class="flex gap-1.5">
           <button onclick="go('daily')" class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono-code font-bold">✅ ${doneCnt}/10</button>
           <a href="https://ks-giftcode.centurygame.com" target="_blank" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">🎁 ${t('교환소','Portal','Hediye')} ↗</a>
@@ -286,7 +317,151 @@ function hqGo() {
   setTimeout(() => { if (el('sIn') && v) { el('sIn').value = v; doSearch(); } }, 30);
 }
 
-/* ==================== 1. NEW v0.8.0 DAILY ROUTINE & UTC 00:00 RESET TRACKER ==================== */
+/* ==================== 1. REALTIME SUPABASE DB + RELAY QUEUE SEARCH (v0.9.0) ==================== */
+function pgSearch() {
+  el('main').innerHTML = `
+  <div class="space-y-3">
+    <div class="card-red rounded-2xl p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <span class="font-display font-bold text-sm text-white flex items-center gap-1.5">
+          🔍 ${t('실시간 DB 플레이어 · #왕국 조회','Live DB Player & #Kingdom Lookup','Canlı DB Oyuncu Arama')}
+          <span class="px-1.5 py-0.5 rounded text-[9px] font-mono-code ${dbOnline?'bg-emerald-500/20 text-emerald-300':'bg-slate-800 text-slate-400'}">${dbOnline?'SUPABASE LIVE':'LOCAL CACHE'}</span>
+        </span>
+        <a href="https://ks-giftcode.centurygame.com" target="_blank" class="px-2.5 py-1 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">🎁 ${t('교환소','Portal','Hediye')} ↗</a>
+      </div>
+      <div class="flex gap-1.5">
+        <div class="relative w-full">
+          <input id="sIn" onkeydown="if(event.key==='Enter')doSearch()" type="text" placeholder="${t('숫자 ID(신규 자동조회) 또는 닉네임, #왕국...','Numeric ID (Live Relay) or Nickname, #Kingdom...','Sayısal ID (Canlı Sorgu), İsim veya #Krallık...')}" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-3 pr-8 py-2 text-white">
+          <button onclick="clrSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs px-1">✕</button>
+        </div>
+        <button onclick="doSearch()" class="tap px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shrink-0">${t('조회','Search','Ara')}</button>
+      </div>
+      <div id="sMsg" class="text-[11px] text-slate-400">🔒 ${t('보안을 위해 전체 명단은 기본 숨김 처리됩니다. DB에 없는 신규 숫자 ID를 입력하면 공기계 릴레이 워커가 즉시 게임 서버에서 프로필을 가져옵니다.','Full roster is hidden by default. Enter any new numeric ID to fetch live profile via the iOS Relay Worker.','Gizlilik için tam liste gizlidir. Yeni sayısal ID girdiğinizde röle sunucusu profili canlı çeker.')}</div>
+      <div id="sCards" class="space-y-1.5"></div>
+    </div>
+
+    <div class="card rounded-2xl p-3.5 space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-xs text-white">🎁 ${t('공용 선물 코드 빠른 복사','Active Gift Codes','Aktif Hediye Kodları')}</span>
+        <button onclick="addCode()" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">+ ${t('코드 공유','Share Code','Kod Ekle')}</button>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        ${codes.map(c => `<button onclick="cp('${c}')" class="tap px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 font-mono-code text-xs text-amber-300 font-bold">📋 ${c}</button>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function clrSearch() {
+  if (el('sIn')) el('sIn').value = '';
+  if (el('sCards')) el('sCards').innerHTML = '';
+  if (el('sMsg')) el('sMsg').innerHTML = `🔒 ${t('검색창이 초기화되어 명단이 다시 숨겨졌습니다.','Search cleared; roster hidden.','Arama temizlendi.')}`;
+}
+
+function showCards(list) {
+  if (!el('sCards')) return;
+  el('sCards').innerHTML = list.map(p => `
+    <div class="flex items-center justify-between gap-2 bg-slate-950 border border-rose-500/30 rounded-xl px-3 py-2 text-xs">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5"><b class="text-white truncate">${p.nickname || 'Governor_'+p.fid}</b>${badgeLv(p.stove_lv)}<span class="font-mono-code text-[10px] text-slate-400">#${p.kid || '-'}</span></div>
+        <div class="font-mono-code text-[10px] text-slate-400 mt-0.5">ID: ${p.fid} ${p.updated_at ? '• ' + String(p.updated_at).slice(0,10) : ''}</div>
+      </div>
+      <button onclick="cp('${p.fid}')" class="px-2 py-1 rounded bg-slate-800 text-[10px] text-slate-200 font-mono-code shrink-0">${t('ID 복사','Copy ID','ID Kopyala')}</button>
+    </div>`).join('');
+}
+
+async function doSearch() {
+  const q = el('sIn')?.value.trim() || '';
+  if (!q) { clrSearch(); return; }
+
+  // 1) #Kingdom search directly against Supabase DB + cache
+  if (q.startsWith('#')) {
+    const k = parseInt(q.slice(1), 10);
+    if (isNaN(k)) return;
+    el('sMsg').innerHTML = `<span class="text-amber-300">⏳ #${k} ${t('DB 조회 중...','Querying DB...','DB Sorgulanıyor...')}</span>`;
+    try {
+      const r = await fetch(`${SUPA_URL}/rest/v1/players?kid=eq.${k}&order=stove_lv.desc&limit=100`, { headers: SUPA_HEADERS });
+      if (r.ok) {
+        const rows = await r.json();
+        const tg5 = rows.filter(p => (p.stove_lv||0) >= 35).length;
+        el('sMsg').innerHTML = `<span class="text-emerald-400 font-bold">#${k} ${t('왕국 DB 결과','Kingdom DB results','Krallık DB sonuçları')}: ${rows.length}${t('명','','')} (TG5+: ${tg5})</span>`;
+        showCards(rows);
+        return;
+      }
+    } catch (e) {}
+    const fallback = players.filter(p => Number(p.kid) === k);
+    el('sMsg').innerHTML = `<span class="text-emerald-400 font-bold">#${k}: ${fallback.length}</span>`;
+    showCards(fallback);
+    return;
+  }
+
+  // 2) Direct Supabase lookup by FID or Nickname
+  el('sMsg').innerHTML = `<span class="text-amber-300">⏳ ${t('공용 DB 조회 중...','Searching live DB...','Canlı DB aranıyor...')}</span>`;
+  try {
+    const filter = /^\d+$/.test(q) ? `fid=eq.${q}` : `nickname=ilike.*${encodeURIComponent(q)}*`;
+    const r = await fetch(`${SUPA_URL}/rest/v1/players?${filter}&limit=20`, { headers: SUPA_HEADERS });
+    if (r.ok) {
+      const rows = await r.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        el('sMsg').innerHTML = `<span class="text-emerald-400 font-bold">✓ ${t('실시간 DB 일치 프로필','Live DB Matched','Canlı DB Eşleşen')}: ${rows.length}</span>`;
+        showCards(rows);
+        return;
+      }
+    }
+  } catch (e) {}
+
+  // 3) If numeric FID not in DB yet -> Push to lookup_queue and poll iOS Relay Worker!
+  if (/^\d+$/.test(q)) {
+    el('sMsg').innerHTML = `<span class="text-amber-300 animate-pulse">📡 ID ${q} ${t('공기계 릴레이 워커에 실시간 조회 요청 중 (최대 12초)...','Requesting live fetch via Relay Worker (up to 12s)...','Röle sunucusundan canlı veri isteniyor (maks 12 sn)...')}</span>`;
+    try {
+      await fetch(`${SUPA_URL}/rest/v1/lookup_queue`, {
+        method: "POST",
+        headers: SUPA_HEADERS,
+        body: JSON.stringify({ fid: Number(q), status: "pending" })
+      });
+      for (let attempt = 0; attempt < 4; attempt++) {
+        await new Promise(res => setTimeout(res, 3000));
+        const chk = await fetch(`${SUPA_URL}/rest/v1/players?fid=eq.${q}`, { headers: SUPA_HEADERS });
+        if (chk.ok) {
+          const found = await chk.json();
+          if (Array.isArray(found) && found.length > 0) {
+            players.unshift(found[0]);
+            localStorage.setItem('ks_players_local', JSON.stringify(players));
+            el('sMsg').innerHTML = `<span class="text-emerald-400 font-bold">⚡ ID ${q} ${t('실시간 조회 및 DB 등록 완료!','Live fetch & DB sync complete!','Canlı sorgu tamamlandı!')}</span>`;
+            showCards(found);
+            return;
+          }
+        }
+      }
+      el('sMsg').innerHTML = `<span class="text-rose-300">⏳ ${t('대기열(lookup_queue)에 등록되었습니다. 공기계 워커 가동 시 자동 반영됩니다.','Queued in lookup_queue. Will update once Relay Worker processes it.','Kuyruğa eklendi.')}</span>`;
+    } catch (e) {
+      el('sMsg').innerHTML = `<span class="text-rose-400">${t('네트워크 오류: 잠시 후 다시 시도해 주세요.','Network error. Try again.','Ağ hatası.')}</span>`;
+    }
+  } else {
+    el('sCards').innerHTML = '';
+    el('sMsg').innerHTML = `<span class="text-rose-400">${t('일치하는 닉네임이 없습니다. 신규 유저는 숫자 ID로 검색해 주세요.','No matching nickname. Search new players by numeric ID.','Eşleşen isim yok. Yeni oyuncuları sayısal ID ile arayın.')}</span>`;
+  }
+}
+
+async function addCode() {
+  const c = prompt(t('공유할 선물 코드 입력:','Enter Gift Code to Share:','Paylaşılacak Hediye Kodu:'));
+  if (!c) return;
+  const u = c.trim().toUpperCase();
+  if (!codes.includes(u)) {
+    codes.unshift(u);
+    localStorage.setItem('ks_gift_codes', JSON.stringify(codes));
+    pgSearch();
+    try {
+      await fetch(`${SUPA_URL}/rest/v1/gift_codes`, {
+        method: "POST",
+        headers: { ...SUPA_HEADERS, "Prefer": "resolution=merge-duplicates" },
+        body: JSON.stringify({ code: u })
+      });
+    } catch (e) {}
+  }
+}
+
+/* ==================== 2. DAILY ROUTINE & UTC 00:00 RESET TRACKER ==================== */
 const DAILY_TASKS = [
   { id:'d1', ko:'정보(Intel) 임무 소탕 (일요일은 KvK 대비 3회분 저장)', en:'Clear Intel Missions (Save 3x on Sunday for KvK)', tr:'İstihbarat Görevlerini Tamamla (Pazar KvK için sakla)' },
   { id:'d2', ko:'신비한 시련(Mystic Trial) 일일 5회 도전 & 주간 소탕', en:'Mystic Trial 5 Daily Attempts & Weekly Raid', tr:'Mistik Sınav 5 Günlük Hak & Haftalık Baskın' },
@@ -312,11 +487,9 @@ function pgDaily() {
       </div>
       <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-code font-bold">${doneCnt}/${DAILY_TASKS.length} (${pct}%)</span>
     </div>
-
     <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden">
       <div style="width:${pct}%" class="h-full bg-gradient-to-r from-rose-500 to-emerald-400 transition-all"></div>
     </div>
-
     <div class="space-y-1.5">
       ${DAILY_TASKS.map(item => {
         const chk = !!dailyState.done[item.id];
@@ -326,7 +499,6 @@ function pgDaily() {
         </button>`;
       }).join('')}
     </div>
-
     <div class="flex gap-2 pt-1">
       <button onclick="DAILY_TASKS.forEach(x=>dailyState.done[x.id]=true);saveDaily()" class="tap flex-1 py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/40 text-emerald-300 font-bold">${t('전체 완료 체크','Check All','Tümünü İşaretle')}</button>
       <button onclick="dailyState.done={};saveDaily()" class="tap px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-bold">${t('초기화','Reset','Sıfırla')}</button>
@@ -335,102 +507,7 @@ function pgDaily() {
   tickClock();
 }
 function toggleDaily(id) { dailyState.done[id] = !dailyState.done[id]; saveDaily(); }
-function saveDaily() { localStorage.setItem('ks_daily_v080', JSON.stringify(dailyState)); pgDaily(); }
-
-/* ==================== 2. PRIVACY-FIRST SEARCH & GIFT CODES ==================== */
-function pgSearch() {
-  el('main').innerHTML = `
-  <div class="space-y-3">
-    <div class="card-red rounded-2xl p-3.5 space-y-2.5">
-      <div class="flex items-center justify-between">
-        <span class="font-display font-bold text-sm text-white">🔍 ${t('비공개 플레이어 · #왕국 조회','Private Player & #Kingdom Lookup','Gizli Oyuncu Arama')}</span>
-        <div class="flex gap-1.5">
-          <button onclick="addPlayer()" class="px-2 py-1 rounded bg-rose-600/25 border border-rose-500/40 text-rose-200 text-[11px] font-bold">+ ${t('등록','Register','Kayıt')}</button>
-          <a href="https://ks-giftcode.centurygame.com" target="_blank" class="px-2.5 py-1 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">🎁 ${t('교환소','Portal','Hediye')} ↗</a>
-        </div>
-      </div>
-      <div class="flex gap-1.5">
-        <div class="relative w-full">
-          <input id="sIn" onkeydown="if(event.key==='Enter')doSearch()" type="text" placeholder="${t('플레이어 ID, 닉네임 또는 #왕국 번호...','Player ID, Nickname or #Kingdom...','Oyuncu ID veya #Krallık...')}" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-3 pr-8 py-2 text-white">
-          <button onclick="clrSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs px-1">✕</button>
-        </div>
-        <button onclick="doSearch()" class="tap px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shrink-0">${t('조회','Search','Ara')}</button>
-      </div>
-      <div id="sMsg" class="text-[11px] text-slate-400">🔒 ${t('보안을 위해 전체 등록 명단 및 TG 분포는 기본 숨김 처리되며, 검색 시에만 일치하는 프로필이 표시됩니다.','Full roster & TG distribution are hidden by default; profiles appear only when searched.','Gizlilik için tam liste gizlidir; yalnızca arama yapıldığında profiller gösterilir.')}</div>
-      <div id="sCards" class="space-y-1.5"></div>
-    </div>
-
-    <div class="card rounded-2xl p-3.5 space-y-2">
-      <div class="flex items-center justify-between">
-        <span class="font-bold text-xs text-white">🎁 ${t('공용 선물 코드 빠른 복사','Active Gift Codes','Aktif Hediye Kodları')}</span>
-        <button onclick="addCode()" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">+ ${t('추가','Add','Ekle')}</button>
-      </div>
-      <div class="flex flex-wrap gap-1.5">
-        ${codes.map(c => `<button onclick="cp('${c}')" class="tap px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 font-mono-code text-xs text-amber-300 font-bold">📋 ${c}</button>`).join('')}
-      </div>
-    </div>
-  </div>`;
-}
-function clrSearch() {
-  if (el('sIn')) el('sIn').value = '';
-  if (el('sCards')) el('sCards').innerHTML = '';
-  if (el('sMsg')) el('sMsg').innerHTML = `🔒 ${t('검색창이 초기화되어 명단이 다시 숨겨졌습니다.','Search cleared; roster hidden.','Arama temizlendi.')}`;
-}
-function showCards(list) {
-  if (!el('sCards')) return;
-  el('sCards').innerHTML = list.map(p => `
-    <div class="flex items-center justify-between gap-2 bg-slate-950 border border-rose-500/30 rounded-xl px-3 py-2 text-xs">
-      <div class="min-w-0">
-        <div class="flex items-center gap-1.5"><b class="text-white truncate">${p.nickname}</b>${badgeLv(p.stove_lv)}<span class="font-mono-code text-[10px] text-slate-400">#${p.kid}</span></div>
-        <div class="font-mono-code text-[10px] text-slate-400 mt-0.5">ID: ${p.fid} • ${p.power_memo || '-'}</div>
-      </div>
-      <button onclick="cp('${p.fid}')" class="px-2 py-1 rounded bg-slate-800 text-[10px] text-slate-200 font-mono-code shrink-0">${t('ID 복사','Copy ID','ID Kopyala')}</button>
-    </div>`).join('');
-}
-function doSearch() {
-  const q = el('sIn')?.value.trim() || '';
-  if (!q) { clrSearch(); return; }
-  if (q.startsWith('#')) {
-    const k = parseInt(q.slice(1), 10);
-    const res = players.filter(p => Number(p.kid) === k);
-    const tg5 = res.filter(p => (p.stove_lv||0) >= 35).length;
-    el('sMsg').innerHTML = `<span class="text-emerald-400 font-bold">#${k} ${t('왕국 조회 결과','Kingdom results','Krallık sonuçları')}: ${res.length}${t('명','','')} (TG5+: ${tg5})</span>`;
-    showCards(res);
-    return;
-  }
-  const res = players.filter(p => String(p.fid) === q || (p.nickname && p.nickname.toLowerCase().includes(q.toLowerCase())));
-  if (res.length) {
-    el('sMsg').innerHTML = `<span class="text-emerald-400 font-bold">✓ ${t('일치 프로필','Matched','Eşleşen')}: ${res.length}</span>`;
-    showCards(res);
-  } else if (/^\d+$/.test(q)) {
-    const item = { fid:q, nickname:`Governor_${q}`, kid:2107, stove_lv:30, power_memo:'Registered' };
-    players.unshift(item);
-    localStorage.setItem('ks_players_local', JSON.stringify(players));
-    el('sMsg').innerHTML = `<span class="text-amber-300">⚡ ID ${q} ${t('신규 등록 완료','registered','kaydedildi')}</span>`;
-    showCards([item]);
-  } else {
-    el('sCards').innerHTML = '';
-    el('sMsg').innerHTML = `<span class="text-rose-400">${t('일치하는 플레이어가 없습니다. 숫자 ID 입력 시 자동 등록됩니다.','No match. Enter numeric ID to register.','Eşleşme yok.')}</span>`;
-  }
-}
-function addPlayer() {
-  const fid = prompt(t('플레이어 숫자 ID:','Player ID:','Oyuncu ID:'));
-  if (!fid) return;
-  const nickname = prompt(t('닉네임:','Nickname:','İsim:')) || `Governor_${fid}`;
-  const kid = parseInt(prompt(t('왕국 번호 (예: 2107):','Kingdom #:','Krallık #:'),'2107'),10) || 2107;
-  const stove_lv = parseInt(prompt(t('도시센터 레벨 (30=TC30, 35=TG5):','Furnace Lv (30=TC30, 35=TG5):','Ocak Sv:'),'33'),10) || 30;
-  const power_memo = prompt(t('메모 (예: TG3 • Infantry):','Memo:','Not:')) || 'Registered';
-  players.unshift({ fid, nickname, kid, stove_lv, power_memo });
-  localStorage.setItem('ks_players_local', JSON.stringify(players));
-  el('sIn').value = fid;
-  doSearch();
-}
-function addCode() {
-  const c = prompt(t('새 선물 코드:','New Gift Code:','Yeni Hediye Kodu:'));
-  if (!c) return;
-  const u = c.trim().toUpperCase();
-  if (!codes.includes(u)) { codes.unshift(u); localStorage.setItem('ks_gift_codes', JSON.stringify(codes)); pgSearch(); }
-}
+function saveDaily() { localStorage.setItem('ks_daily_v090', JSON.stringify(dailyState)); pgDaily(); }
 
 /* ==================== 3. KVK DAY 1~5 CALCULATOR & GUIDE ==================== */
 const KVK_ITEMS = [
@@ -460,7 +537,7 @@ function pgKvK() {
     <div class="card-red rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="font-display font-bold text-base text-white">⚔️ ${t('KvK 일차별 점수 계산기 (10종 재화)','KvK Day 1–5 Score Calc (10 Items)','KvK 5 Gün Puan Hesaplayıcı')}</h2>
-        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono-code text-[10px] font-bold">v0.8.0</span>
+        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono-code text-[10px] font-bold">v0.9.0</span>
       </div>
       <div class="grid grid-cols-2 gap-2">
         ${KVK_ITEMS.map(x => `
@@ -598,14 +675,14 @@ function calcRaid() {
     <div class="text-[11px] text-slate-400">• ${t("시련 상점: 주간 미스릴(Gen 2+) → 순금 가루 최우선 · '지식의 전당' 풀업 시 부대 공격력 +20%","Trial Shop: Weekly Mithril (Gen 2+) → Truegold Dust first · Maxing 'Hall of Knowledge' grants +20% Troop Attack","Sınav Mağazası: Haftalık Mithril (Gen 2+) → Saf Altın Tozu · 'Bilgi Salonu' maks. seviyede +20% Birlik Saldırısı verir")}</div>`;
 }
 
-/* ==================== 5. UPGRADED v0.8.0 MULTI-CALC (RATIO + SPEEDUP SUM + MARCH TIME) ==================== */
+/* ==================== 5. MULTI-CALC (RATIO + SPEEDUP SUM + MARCH TIME) ==================== */
 function setRt(i,c,a) { rInf=i; rCav=c; rArc=a; calcRt(); }
 function pgRally() {
   el('main').innerHTML = `
   <div class="card rounded-2xl p-4 space-y-3 text-xs">
     <div class="flex items-center justify-between">
       <h2 class="font-display font-bold text-base text-white">🧮 ${t('전술 통합 계산기 (비율 · 가속 · 행군)','Tactical Calculators (Ratio · Speedup · March)','Taktik Hesaplayıcılar (Oran · Hız · Süre)')}</h2>
-      <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code text-[10px]">v0.8.0</span>
+      <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code text-[10px]">v0.9.0</span>
     </div>
 
     <div class="grid grid-cols-3 gap-1.5">
@@ -817,24 +894,24 @@ function pgMac() {
 }
 function pgNotes() {
   const logs = [
-    ['v0.8.0 (Current)','2026-12-03',t('메이저 업데이트: UTC 00:00 자동 초기화 일일 숙제 트래커(10대 핵심 루틴 체크리스트), 가속 아이템(24h/8h/3h/1h/분) 합산 및 KvK 점수 환산기, 행군 속도 버프/가속 도달 초 계산기 탑재','Major Update: UTC 00:00 auto-resetting Daily Routine Tracker (10 core tasks), Speedup Sum & KvK Points Converter, and March Speed/Time Calculator','Büyük Güncelleme: 00:00 UTC otomatik sıfırlanan Günlük Görev Takipçisi, Hızlandırma Toplamı & KvK Puan Dönüştürücü ve Yürüyüş Süresi Hesaplayıcı eklendi')],
-    ['v0.7.1 ~ v0.7.3','2026-11-28',t('전체 16개 탭 영어(EN)·튀르키예어(TR) 100% 번역 완비, 신비한 시련 6대 구역 공식 비율 & 주간 소탕 계산기 복구, KvK 10종 재화 일차별 자동 분배 계산기 탑재','100% EN & TR localization across all 16 tabs, restored Mystic Trial 6 zones & Raid calc, and added KvK 10-item Day 1–5 score splitter','16 sekmenin tamamında %100 EN ve TR çeviri, Mistik Sınav 6 bölge ve KvK 5 günlük puan hesaplayıcı tamamlandı')],
-    ['v0.6.1 ~ v0.6.5','2026-11-27',t('글로벌 범용 비공개 조회 모드(기본 화면 전체 명단·TG 분포 숨김), iOS 사파리 16px 확대 방지, 상단 헤더 2줄 최적화(KO|EN|TR), 메인 2열 타일 그리드','Privacy-first lookup mode (hides roster by default), iOS Safari 16px zoom lock, 2-row header, 2-column grid','Gizlilik öncelikli arama modu, iOS Safari yakınlaştırma kilidi, 2 satırlı başlık ve 2 sütunlu ızgara')],
-    ['v0.1.0 ~ v0.6.0','2026-11-24',t('Kingshot Tactical Hub 출범, 다크 크림슨·로즈 네온 UI 대개편, 글로벌 브랜딩(KINGSHOT hub), 전투 리포트 승률 통계, UTC↔KST 변환기, Gen 7 영웅 반영','Launched Kingshot Tactical Hub, Crimson-Rose UI, global KINGSHOT hub branding, Battle Log winrate stats, UTC↔KST converter, Gen 7 heroes','Kingshot Tactical Hub açılışı, Koyu Kızıl arayüz, küresel marka, Savaş Raporu istatistikleri ve Gen 7 kahramanlar')]
+    ['v0.9.0 (Current)','2026-12-11',t('프리릴리즈 업데이트: Supabase 공용 DB(players·gift_codes) 실시간 직통 조회 및 공기계 Scriptable 릴레이 워커(lookup_queue) 12초 실시간 폴링 완전 통합, v1.0.0 정식 오픈 대비 전체 안정화','Pre-Release Update: Integrated live Supabase DB (players & gift_codes) direct lookup + 12s real-time polling for the iOS Scriptable Relay Worker (lookup_queue), stabilizing all 18 modules for v1.0.0','Ön Sürüm Güncellemesi: Canlı Supabase DB doğrudan sorgulama ve iOS Scriptable Röle Sunucusu (lookup_queue) 12 sn canlı yoklama entegrasyonu tamamlandı')],
+    ['v0.8.0','2026-12-03',t('UTC 00:00 자동 초기화 일일 숙제 트래커(10대 핵심 루틴), 가속 아이템 합산 및 KvK 점수 환산기, 행군 속도 버프/가속 도달 초 계산기 탑재','Added UTC 00:00 auto-resetting Daily Routine Tracker (10 core tasks), Speedup Sum & KvK Points Converter, and March Speed/Time Calculator','00:00 UTC otomatik sıfırlanan Günlük Görev Takipçisi, Hızlandırma Toplamı & KvK Puan Dönüştürücü ve Yürüyüş Süresi Hesaplayıcı eklendi')],
+    ['v0.7.1 ~ v0.7.3','2026-11-28',t('전체 16개 탭 영어(EN)·튀르키예어(TR) 100% 번역 완비, 신비한 시련 6대 구역 공식 비율 & 주간 소탕 계산기 복구, KvK 10종 재화 일차별 자동 분배 계산기 탑재','100% EN & TR localization across all tabs, restored Mystic Trial 6 zones & Raid calc, and added KvK 10-item Day 1–5 score splitter','Tüm sekmelerde %100 EN ve TR çeviri, Mistik Sınav 6 bölge ve KvK 5 günlük puan hesaplayıcı tamamlandı')],
+    ['v0.1.0 ~ v0.6.5','2026-11-27',t('Kingshot Tactical Hub 출범, 비공개 조회 모드, iOS 16px 확대 방지, 상단 헤더 2줄 최적화(KO|EN|TR), 메인 2열 타일 그리드, 전투 리포트 승률 통계, Gen 7 영웅 반영','Launched Kingshot Tactical Hub, privacy-first lookup mode, iOS 16px zoom lock, 2-row header, 2-col grid, Battle Log stats, and Gen 7 heroes','Kingshot Tactical Hub açılışı, gizlilik öncelikli arama modu, iOS yakınlaştırma kilidi, 2 sütunlu ızgara ve Gen 7 kahramanlar')]
   ];
-  el('main').innerHTML = `<div class="card rounded-2xl p-4 space-y-2 text-xs"><div class="flex justify-between items-center"><h2 class="font-display font-bold text-base text-white">📋 ${t('전체 개발자 노트 (v0.1.0 ~ v0.8.0)','Full Changelog (v0.1.0 ~ v0.8.0)','Geliştirici Notları (v0.1.0 ~ v0.8.0)')}</h2><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code font-bold">v0.8.0</span></div>${logs.map(([v,d,b],i)=>`<div class="bg-slate-950 border ${i===0?'border-amber-500/45':'border-slate-800'} rounded-xl p-3"><div class="flex justify-between font-mono-code"><b class="${i===0?'text-amber-300':'text-rose-300'}">${v}</b><span class="text-slate-400">${d}</span></div><p class="text-slate-300 mt-1 leading-relaxed">${b}</p></div>`).join('')}</div>`;
+  el('main').innerHTML = `<div class="card rounded-2xl p-4 space-y-2 text-xs"><div class="flex justify-between items-center"><h2 class="font-display font-bold text-base text-white">📋 ${t('전체 개발자 노트 (v0.1.0 ~ v0.9.0)','Full Changelog (v0.1.0 ~ v0.9.0)','Geliştirici Notları (v0.1.0 ~ v0.9.0)')}</h2><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code font-bold">v0.9.0</span></div>${logs.map(([v,d,b],i)=>`<div class="bg-slate-950 border ${i===0?'border-amber-500/45':'border-slate-800'} rounded-xl p-3"><div class="flex justify-between font-mono-code"><b class="${i===0?'text-amber-300':'text-rose-300'}">${v}</b><span class="text-slate-400">${d}</span></div><p class="text-slate-300 mt-1 leading-relaxed">${b}</p></div>`).join('')}</div>`;
 }
 
 const aiLog = [];
 function pgAi() {
-  el('main').innerHTML = `<div class="card-red rounded-2xl p-4 space-y-3 text-xs"><h2 class="font-display font-bold text-base text-white">🤖 ${t('전술 AI 어시스턴트 (v0.8.0)','Tactical AI Assistant (v0.8.0)','Taktik AI Asistanı (v0.8.0)')}</h2><div id="mobAiLog" class="h-80 overflow-y-auto space-y-2 bg-slate-950 rounded-xl p-3 border border-slate-800"></div><div class="flex gap-2"><input id="mobAiIn" onkeydown="if(event.key==='Enter')askAi('mob')" type="text" placeholder="${t('질문 입력 (예: 일일숙제, KvK, 시련, 베어)...','Ask Daily, KvK, Trial, Bear...','Günlük, KvK, Sınav, Ayı sor...')}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"><button onclick="askAi('mob')" class="tap px-4 py-2 rounded-xl bg-rose-600 text-white font-bold shrink-0">${t('전송','Send','Gönder')}</button></div></div>`;
+  el('main').innerHTML = `<div class="card-red rounded-2xl p-4 space-y-3 text-xs"><h2 class="font-display font-bold text-base text-white">🤖 ${t('전술 AI 어시스턴트 (v0.9.0)','Tactical AI Assistant (v0.9.0)','Taktik AI Asistanı (v0.9.0)')}</h2><div id="mobAiLog" class="h-80 overflow-y-auto space-y-2 bg-slate-950 rounded-xl p-3 border border-slate-800"></div><div class="flex gap-2"><input id="mobAiIn" onkeydown="if(event.key==='Enter')askAi('mob')" type="text" placeholder="${t('질문 입력 (예: 공용DB, 일일숙제, KvK, 시련)...','Ask Live DB, Daily, KvK, Trial...','Canlı DB, Günlük, KvK, Sınav sor...')}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"><button onclick="askAi('mob')" class="tap px-4 py-2 rounded-xl bg-rose-600 text-white font-bold shrink-0">${t('전송','Send','Gönder')}</button></div></div>`;
   syncAi();
 }
 function syncAi() {
   const welcome = t(
-    'KINGSHOT hub v0.8.0 전술 AI입니다. 일일 숙제(UTC 00:00 리셋), 가속/행군 계산, 신비한 시련 6구역, KvK 1~5일차 점수·관직, 베어 헌트(10:10:80) 등 무엇이든 물어보세요!',
-    'Welcome to KINGSHOT hub v0.8.0 Tactical AI! Ask about Daily Routine (00:00 UTC), Speedup/March Calc, Mystic Trial 6 Zones, KvK Day 1–5, or Bear Hunt (10:10:80).',
-    'KINGSHOT hub v0.8.0 Taktik AI Asistanına hoş geldiniz! Günlük Görevler (00:00 UTC), Hızlandırma/Yürüyüş Hesabı, Mistik Sınav 6 Bölge, KvK 1–5. Gün veya Ayı Avı hakkında soru sorabilirsiniz.'
+    'KINGSHOT hub v0.9.0 전술 AI입니다. 실시간 Supabase DB + 공기계 릴레이 조회, 일일 숙제(UTC 00:00), 가속/행군 계산, 신비한 시련 6구역, KvK 1~5일차 등 무엇이든 물어보세요!',
+    'Welcome to KINGSHOT hub v0.9.0 Tactical AI! Ask about Live Supabase DB + Relay Lookup, Daily Routine (00:00 UTC), Mystic Trial 6 Zones, or KvK Day 1–5.',
+    'KINGSHOT hub v0.9.0 Taktik AI Asistanına hoş geldiniz! Canlı Supabase DB + Röle Arama, Günlük Görevler, Mistik Sınav 6 Bölge veya KvK 1–5. Gün hakkında soru sorabilirsiniz.'
   );
   const list = [{ r:'ai', t:welcome }, ...aiLog];
   const h = list.map(m => `<div class="${m.r==='u'?'text-right':'text-left'}"><span class="inline-block px-3 py-2 rounded-xl ${m.r==='u'?'bg-rose-600 text-white':'bg-slate-900 border border-slate-700 text-slate-200'}">${m.t}</span></div>`).join('');
@@ -853,7 +930,13 @@ function askAi(src) {
     'Standard PvP Rally is 50:20:30, Garrison is 60:20:20, and Bear Hunt is 10:10:80 (ATK/Lethality hero in Slot 1).',
     'Standart PvP Ralli 50:20:30, Savunma 60:20:20 ve Ayı Avı 10:10:80 (1. yuvada Saldırı/Ölümcüllük kahramanı zorunlu) önerilir.'
   );
-  if (s.includes('숙제')||s.includes('일일')||s.includes('daily')||s.includes('günlük')) {
+  if (s.includes('db')||s.includes('릴레이')||s.includes('검색')||s.includes('relay')) {
+    a = t(
+      '🔍 실시간 조회 탭에서 숫자 ID를 검색하면 Supabase DB를 먼저 확인하고, 미등록 유저는 lookup_queue에 등록해 공기계 Scriptable 워커가 최대 12초 내로 프로필을 자동 동기화합니다.',
+      '🔍 Searching a numeric ID checks Supabase DB first; if missing, it pushes to lookup_queue so the iOS Relay Worker fetches and syncs the profile within ~12s.',
+      '🔍 Sayısal ID arandığında önce Supabase DB kontrol edilir; kayıtlı değilse lookup_queue kuyruğuna eklenir ve iOS Röle Sunucusu ~12 sn içinde profili senkronize eder.'
+    );
+  } else if (s.includes('숙제')||s.includes('일일')||s.includes('daily')||s.includes('günlük')) {
     a = t(
       '✅ 일일 숙제는 매일 00:00 UTC에 자동 초기화됩니다. 일요일에는 정보(Intel) 임무 3회분을 수령하지 않고 모아두었다가 월요일 KvK Day 1에 일괄 수령하세요!',
       '✅ Daily Routine auto-resets at 00:00 UTC. Save 3x Intel missions on Sunday and claim them all on Monday for KvK Day 1 points!',
@@ -883,11 +966,15 @@ function askAi(src) {
 }
 
 function renderPage() {
-  const fn = { home:pgHome, daily:pgDaily, search:pgSearch, kvk:pgKvK, mys:pgMys, rally:pgRally, battle:pgBattle, bear:pgBear, sw:pgSw, tri:pgTri, fac:pgFac, tg:pgTg, hero:pgHero, shop:pgShop, time:pgTime, mac:pgMac, notes:pgNotes, ai:pgAi }[tab];
+  const fn = { home:pgHome, search:pgSearch, daily:pgDaily, kvk:pgKvK, mys:pgMys, rally:pgRally, battle:pgBattle, bear:pgBear, sw:pgSw, tri:pgTri, fac:pgFac, tg:pgTg, hero:pgHero, shop:pgShop, time:pgTime, mac:pgMac, notes:pgNotes, ai:pgAi }[tab];
   if (fn) fn();
 }
 
-document.addEventListener('DOMContentLoaded', () => { tickClock(); setLang(lang); });
+document.addEventListener('DOMContentLoaded', () => {
+  tickClock();
+  setLang(lang);
+  syncSupabaseInit();
+});
 </script>
 </body>
 </html>
