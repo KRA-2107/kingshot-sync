@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>KINGSHOT v0.9.8 — Tactical Radar &amp; Strategy Portal</title>
+  <title>KINGSHOT v0.9.9 — Tactical Radar &amp; Strategy Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@
     .font-display { font-family: 'Syne', 'Pretendard', sans-serif; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* KINGSHOT v0.9.8 Tactical Glass & HUD Surfaces */
+    /* KINGSHOT v0.9.9 Tactical Glass & HUD Surfaces */
     .card {
       background: linear-gradient(170deg, rgba(24, 15, 19, 0.94) 0%, rgba(13, 8, 11, 0.97) 100%);
       backdrop-filter: blur(16px);
@@ -186,16 +186,16 @@
 </head>
 <body>
 
-  <!-- TOP COMMAND HEADER (MOCKUP-MATCHED v0.9.8) -->
+  <!-- TOP COMMAND HEADER (MOCKUP-MATCHED v0.9.9) -->
   <header class="sticky top-0 z-40 bg-[#070406]/95 backdrop-blur-xl border-b border-white/[0.07] shadow-lg shadow-black/70">
     <div class="max-w-7xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <!-- Left: Red Crown + KINGSHOT + v0.9.8 Pill -->
+      <!-- Left: Red Crown + KINGSHOT + v0.9.9 Pill -->
       <button onclick="go('home')" class="flex items-center gap-2 min-w-0 text-left group">
         <svg class="w-6 h-6 text-rose-500 shrink-0 drop-shadow-[0_0_8px_rgba(244,63,94,0.55)]" viewBox="0 0 24 24" fill="currentColor">
           <path d="M3 17h18v2H3v-2zm0-9l4.5 4L12 6l4.5 6L21 8l-1.5 7h-15L3 8z"/>
         </svg>
         <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-rose-500">KINGSHOT</span>
-        <span id="hdrVerBadge" class="px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/40 text-rose-300 font-mono-code text-[11px] font-bold shrink-0">v0.9.8</span>
+        <span id="hdrVerBadge" class="px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/40 text-rose-300 font-mono-code text-[11px] font-bold shrink-0">v0.9.9</span>
       </button>
 
       <!-- Desktop Primary Links -->
@@ -240,7 +240,7 @@
         <div class="card-red rounded-2xl p-4 sticky top-32 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-display font-bold text-sm text-rose-300">🤖 Tactical AI</span>
-            <span id="pcAiVerBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/30 text-rose-200 font-bold">v0.9.8</span>
+            <span id="pcAiVerBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/30 text-rose-200 font-bold">v0.9.9</span>
           </div>
           <div id="pcAiLog" class="h-64 overflow-y-auto space-y-2.5 text-xs pr-1 leading-relaxed"></div>
           <div id="pcAiChips" class="flex flex-wrap gap-1.5"></div>
@@ -264,7 +264,7 @@
     <div onclick="toggleDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
     <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[86vw] bg-[#0d070a] border-l border-rose-500/35 p-4 overflow-y-auto space-y-3 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <span id="drwTitle" class="font-display font-extrabold text-sm text-white">KINGSHOT v0.9.8</span>
+        <span id="drwTitle" class="font-display font-extrabold text-sm text-white">KINGSHOT v0.9.9</span>
         <button onclick="toggleDrawer()" class="tap px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-200 font-bold">✕</button>
       </div>
       <div id="drwMenu" class="space-y-1.5"></div>
@@ -284,10 +284,10 @@
 
 <script>
 // =========================================================================
-// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v0.9.8)
+// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v0.9.9)
 // =========================================================================
-const APP_VERSION = "v0.9.8";
-const APP_SHORT_VER = "9.8";
+const APP_VERSION = "v0.9.9";
+const APP_SHORT_VER = "9.9";
 const DATA_SNAPSHOT_DATE = "2026-12-16";
 
 const SUPA_URL = "https://soyodukrsykhgsufwtth.supabase.co";
@@ -304,7 +304,8 @@ const STORAGE_KEYS = {
   battleLogs: 'ks_battle_logs',
   swRoster: 'ks_sw_roster',
   giftCodes: 'ks_gift_codes',
-  daily: 'ks_daily_state'
+  daily: 'ks_daily_state',
+  heroPortraits: 'ks_hero_portraits'
 };
 
 // =========================================================================
@@ -388,6 +389,7 @@ let players = safeLoad(STORAGE_KEYS.players, []);
 let bLogs = safeLoad(STORAGE_KEYS.battleLogs, []);
 let swList = safeLoad(STORAGE_KEYS.swRoster, []);
 let codes = safeLoad(STORAGE_KEYS.giftCodes, ["KINGSHOT777", "KS2026GIFT", "VIP888"]);
+let customPortraits = safeLoad(STORAGE_KEYS.heroPortraits, {});
 
 let currentUtcDate = new Date().toISOString().slice(0, 10);
 let dailyState = safeLoad(STORAGE_KEYS.daily, {});
@@ -704,6 +706,174 @@ async function syncSupabaseInit() {
   if (tab === 'search' || tab === 'home') renderPage();
 }
 
+
+// =========================================================================
+// ILLUSTRATED COMMANDER PORTRAIT ENGINE (v0.9.9)
+// =========================================================================
+const HERO_SVG_ART = {
+  charles: `<svg viewBox="0 0 80 80" class="w-full h-full object-cover">
+    <defs>
+      <linearGradient id="bgCh" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="55%" stop-color="#450a0a"/><stop offset="100%" stop-color="#1c1917"/></linearGradient>
+      <linearGradient id="armCh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+      <linearGradient id="skinCh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fed7aa"/><stop offset="100%" stop-color="#fdba74"/></linearGradient>
+    </defs>
+    <rect width="80" height="80" fill="url(#bgCh)"/>
+    <circle cx="40" cy="22" r="26" fill="#f59e0b" fill-opacity="0.18"/>
+    <!-- Royal Paladin Armor -->
+    <path d="M12 80 C14 58, 26 52, 40 52 C54 52, 66 58, 68 80 Z" fill="url(#armCh)" stroke="#fde68a" stroke-width="1.5"/>
+    <path d="M26 54 L40 68 L54 54" fill="none" stroke="#fef3c7" stroke-width="2"/>
+    <path d="M10 62 L24 52 L28 66 L14 74 Z" fill="#b45309" stroke="#fcd34d" stroke-width="1.2"/>
+    <path d="M70 62 L56 52 L52 66 L66 74 Z" fill="#b45309" stroke="#fcd34d" stroke-width="1.2"/>
+    <!-- Neck & Face -->
+    <rect x="34" y="42" width="12" height="12" rx="4" fill="#f59e0b"/>
+    <path d="M26 26 C26 16, 54 16, 54 26 L53 38 C53 46, 46 50, 40 50 C34 50, 27 46, 27 38 Z" fill="url(#skinCh)"/>
+    <!-- Blonde Hair & Crown -->
+    <path d="M24 28 C23 14, 34 10, 44 11 C53 12, 57 18, 56 28 C53 21, 47 19, 40 20 C33 19, 27 22, 24 28 Z" fill="#facc15"/>
+    <path d="M27 16 L31 9 L36 14 L40 7 L44 14 L49 9 L53 16 Z" fill="#fbbf24" stroke="#fef08a" stroke-width="1"/>
+    <!-- Determined Eyes & Jawline -->
+    <path d="M31 31 L37 32" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M49 31 L43 32" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="34" cy="34" r="1.8" fill="#1e293b"/>
+    <circle cx="46" cy="34" r="1.8" fill="#1e293b"/>
+    <path d="M36 42 Q40 44 44 42" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>`,
+
+  ava: `<svg viewBox="0 0 80 80" class="w-full h-full object-cover">
+    <defs>
+      <linearGradient id="bgAv" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#881337"/><stop offset="60%" stop-color="#31102f"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+      <linearGradient id="hairAv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff1f2"/><stop offset="100%" stop-color="#fda4af"/></linearGradient>
+    </defs>
+    <rect width="80" height="80" fill="url(#bgAv)"/>
+    <circle cx="40" cy="24" r="25" fill="#f43f5e" fill-opacity="0.22"/>
+    <!-- Back Hair -->
+    <path d="M21 28 C18 46, 20 64, 24 76 L56 76 C60 64, 62 46, 59 28 Z" fill="url(#hairAv)"/>
+    <!-- Crimson Marksman Cloak -->
+    <path d="M14 80 C16 58, 27 53, 40 53 C53 53, 64 58, 66 80 Z" fill="#be123c" stroke="#fda4af" stroke-width="1.3"/>
+    <path d="M30 53 L40 65 L50 53" fill="#1e1b4b" stroke="#fbbf24" stroke-width="1.4"/>
+    <!-- Face -->
+    <path d="M28 26 C28 17, 52 17, 52 26 L51 38 C51 45, 45 49, 40 49 C35 49, 29 45, 29 38 Z" fill="#ffe4e6"/>
+    <!-- Front Bangs & Tiara -->
+    <path d="M25 29 C26 15, 54 15, 55 29 C50 22, 44 21, 40 25 C36 21, 30 22, 25 29 Z" fill="url(#hairAv)"/>
+    <path d="M30 18 L40 12 L50 18 L40 16 Z" fill="#fbbf24"/>
+    <!-- Sharp Archer Eyes -->
+    <circle cx="34" cy="33" r="2" fill="#e11d48"/>
+    <circle cx="46" cy="33" r="2" fill="#e11d48"/>
+    <path d="M31 30 L37 31.5 M49 30 L43 31.5" stroke="#4c0519" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M37 41.5 Q40 43.5 43 41.5" fill="none" stroke="#be123c" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`,
+
+  guinevere: `<svg viewBox="0 0 80 80" class="w-full h-full object-cover">
+    <defs>
+      <linearGradient id="bgGu" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9a3412"/><stop offset="60%" stop-color="#431407"/><stop offset="100%" stop-color="#18181b"/></linearGradient>
+    </defs>
+    <rect width="80" height="80" fill="url(#bgGu)"/>
+    <path d="M20 30 C16 50, 18 68, 22 78 L58 78 C62 68, 64 50, 60 30 Z" fill="#ea580c"/>
+    <path d="M14 80 C16 58, 28 53, 40 53 C52 53, 64 58, 66 80 Z" fill="#f8fafc" stroke="#fbbf24" stroke-width="1.5"/>
+    <path d="M33 53 L40 67 L47 53" fill="#dc2626"/>
+    <path d="M28 26 C28 17, 52 17, 52 26 L51 38 C51 45, 45 49, 40 49 C35 49, 29 45, 29 38 Z" fill="#fed7aa"/>
+    <path d="M25 28 C26 14, 54 14, 55 28 C49 21, 43 21, 40 24 C37 21, 31 21, 25 28 Z" fill="#f97316"/>
+    <circle cx="40" cy="15" r="3" fill="#fbbf24"/>
+    <circle cx="34" cy="33" r="1.9" fill="#0f172a"/>
+    <circle cx="46" cy="33" r="1.9" fill="#0f172a"/>
+    <path d="M36.5 41.5 Q40 44 43.5 41.5" fill="none" stroke="#c2410c" stroke-width="1.7" stroke-linecap="round"/>
+  </svg>`,
+
+  wilson: `<svg viewBox="0 0 80 80" class="w-full h-full object-cover">
+    <defs>
+      <linearGradient id="bgWi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="60%" stop-color="#172554"/><stop offset="100%" stop-color="#090d16"/></linearGradient>
+    </defs>
+    <rect width="80" height="80" fill="url(#bgWi)"/>
+    <path d="M13 80 C15 58, 27 52, 40 52 C53 52, 65 58, 67 80 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="M28 53 L40 66 L52 53" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M27 27 C27 17, 53 17, 53 27 L52 39 C52 46, 46 50, 40 50 C34 50, 28 46, 28 39 Z" fill="#fdba74"/>
+    <!-- Steel Commander Visor Helm -->
+    <path d="M22 28 C22 12, 58 12, 58 28 L54 25 L40 28 L26 25 Z" fill="#64748b" stroke="#cbd5e1" stroke-width="1.3"/>
+    <path d="M40 12 L40 28" stroke="#fbbf24" stroke-width="2"/>
+    <!-- Beard & Eyes -->
+    <path d="M28 38 C29 47, 34 51, 40 51 C46 51, 51 47, 52 38 L47 41 L40 40 L33 41 Z" fill="#475569"/>
+    <circle cx="34" cy="33" r="1.8" fill="#0f172a"/>
+    <circle cx="46" cy="33" r="1.8" fill="#0f172a"/>
+  </svg>`,
+
+  chenko: `<svg viewBox="0 0 80 80" class="w-full h-full object-cover">
+    <defs>
+      <linearGradient id="bgCk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="60%" stop-color="#022c22"/><stop offset="100%" stop-color="#090d16"/></linearGradient>
+    </defs>
+    <rect width="80" height="80" fill="url(#bgCk)"/>
+    <path d="M13 80 C15 58, 27 52, 40 52 C53 52, 65 58, 67 80 Z" fill="#111827" stroke="#34d399" stroke-width="1.3"/>
+    <path d="M26 26 C26 16, 54 16, 54 26 L52 42 C52 47, 46 50, 40 50 C34 50, 28 47, 28 42 Z" fill="#fed7aa"/>
+    <!-- Tactical Hood & Mask -->
+    <path d="M22 30 C21 12, 59 12, 58 30 C53 20, 27 20, 22 30 Z" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+    <path d="M27 36 L40 39 L53 36 L51 47 C47 50, 33 50, 29 47 Z" fill="#1f2937"/>
+    <path d="M31 31 L37 32.5 M49 31 L43 32.5" stroke="#022c22" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="34" cy="33" r="1.8" fill="#10b981"/>
+    <circle cx="46" cy="33" r="1.8" fill="#10b981"/>
+  </svg>`,
+
+  yeonwoo: `<svg viewBox="0 0 80 80" class="w-full h-full object-cover">
+    <defs>
+      <linearGradient id="bgYw" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#581c87"/><stop offset="60%" stop-color="#2e1065"/><stop offset="100%" stop-color="#0f0718"/></linearGradient>
+    </defs>
+    <rect width="80" height="80" fill="url(#bgYw)"/>
+    <path d="M22 28 C19 46, 21 66, 25 78 L55 78 C59 66, 61 46, 58 28 Z" fill="#1e1b4b"/>
+    <path d="M14 80 C16 58, 28 53, 40 53 C52 53, 64 58, 66 80 Z" fill="#7e22ce" stroke="#e9d5ff" stroke-width="1.3"/>
+    <path d="M32 53 L40 66 L48 53" fill="#fde047"/>
+    <path d="M28 26 C28 17, 52 17, 52 26 L51 38 C51 45, 45 49, 40 49 C35 49, 29 45, 29 38 Z" fill="#ffedd5"/>
+    <path d="M25 28 C26 14, 54 14, 55 28 C50 21, 44 20, 40 24 C36 20, 30 21, 25 28 Z" fill="#1e1b4b"/>
+    <path d="M34 15 L40 10 L46 15" fill="none" stroke="#facc15" stroke-width="2"/>
+    <circle cx="34" cy="33" r="1.9" fill="#3b0764"/>
+    <circle cx="46" cy="33" r="1.9" fill="#3b0764"/>
+    <path d="M37 41.5 Q40 43.5 43 41.5" fill="none" stroke="#9333ea" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`
+};
+
+function renderHeroAvatar(key, hasStar = false, borderCls = "border-amber-400/55") {
+  const custom = customPortraits[key];
+  const inner = custom
+    ? `<img src="${esc(custom)}" alt="${esc(key)}" class="w-full h-full object-cover">`
+    : (HERO_SVG_ART[key] || HERO_SVG_ART.charles);
+  const starBadge = hasStar
+    ? `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-950 text-[9px] font-extrabold flex items-center justify-center shadow ring-1 ring-black/50">★</span>`
+    : '';
+  return `<div class="relative w-11 h-11 rounded-xl border ${borderCls} shrink-0 shadow-md">
+    <div class="w-full h-full rounded-[10px] overflow-hidden">${inner}</div>
+    ${starBadge}
+  </div>`;
+}
+
+function uploadHeroPortrait(heroKey, event) {
+  const file = event.target?.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 128;
+      canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 128, 128);
+      customPortraits[heroKey] = canvas.toDataURL('image/jpeg', 0.82);
+      safeSave(STORAGE_KEYS.heroPortraits, customPortraits);
+      showToast(t('영웅 초상화 사진이 적용되었습니다!', 'Hero portrait updated!', 'Kahraman portresi güncellendi!'));
+      renderPage();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function resetHeroPortraits() {
+  customPortraits = {};
+  safeSave(STORAGE_KEYS.heroPortraits, customPortraits);
+  showToast(t('기본 일러스트 초상화로 초기화되었습니다.', 'Reset to default hero illustrations.', 'Varsayılan portrelere sıfırlandı.'));
+  renderPage();
+}
+
 // =========================================================================
 // SECTION 7: HOME PORTAL (RADAR HERO + TACTICAL TELEMETRY + 3-COL DASHBOARD)
 // =========================================================================
@@ -749,26 +919,12 @@ function pgHome() {
     { label: t('#쿠폰 코드', '#Gift Codes', '#Hediye Kodları'), target: 'search' }
   ];
 
-  // Stylized Commander Portrait Badges (Lightweight inline SVG avatars matching the mockup aesthetic)
-  const avatarCharles = `<div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500/30 via-rose-900/60 to-slate-900 border border-amber-400/50 flex items-center justify-center shrink-0 shadow-inner">
-    <span class="text-xl">👱‍♂️</span>
-    <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-950 text-[9px] font-extrabold flex items-center justify-center shadow">★</span>
-  </div>`;
-  const avatarAva = `<div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500/30 via-amber-900/50 to-slate-900 border border-rose-400/45 flex items-center justify-center shrink-0 shadow-inner">
-    <span class="text-xl">🧔🏻</span>
-  </div>`;
-  const avatarGuin = `<div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-orange-400/30 via-rose-900/50 to-slate-900 border border-orange-400/45 flex items-center justify-center shrink-0 shadow-inner">
-    <span class="text-xl">👩‍🦰</span>
-  </div>`;
-  const avatarWilson = `<div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400/25 via-slate-800 to-slate-950 border border-sky-400/40 flex items-center justify-center shrink-0 shadow-inner">
-    <span class="text-xl">🪖</span>
-  </div>`;
-  const avatarChenko = `<div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400/25 via-slate-800 to-slate-950 border border-emerald-400/40 flex items-center justify-center shrink-0 shadow-inner">
-    <span class="text-xl">🥷</span>
-  </div>`;
-  const avatarYeonwoo = `<div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-purple-400/25 via-slate-800 to-slate-950 border border-purple-400/40 flex items-center justify-center shrink-0 shadow-inner">
-    <span class="text-xl">👘</span>
-  </div>`;
+  const avatarCharles = renderHeroAvatar('charles', true, 'border-amber-400/60');
+  const avatarAva = renderHeroAvatar('ava', false, 'border-rose-400/55');
+  const avatarGuin = renderHeroAvatar('guinevere', false, 'border-orange-400/50');
+  const avatarWilson = renderHeroAvatar('wilson', false, 'border-sky-400/45');
+  const avatarChenko = renderHeroAvatar('chenko', false, 'border-emerald-400/45');
+  const avatarYeonwoo = renderHeroAvatar('yeonwoo', false, 'border-purple-400/45');
 
   el('main').innerHTML = `
   <div class="space-y-4">
@@ -1605,17 +1761,67 @@ function calcT10() {
 }
 function pgHero() {
   const list = [
-    { g:'Gen 8', nm:t('8세대 신규 메타 영웅군','Gen 8 Latest Meta Trio','Gen 8 Yeni Meta Kahramanlar'), tp:t('🌟 최신 세대','🌟 Latest Gen','🌟 Son Nesil'), d:t('원정 스탯 780.6%/193% · 최신 세대 돌파 코어','Expedition Stats 780.6%/193% · Latest Gen Core','Sefer İstatistikleri %780.6/%193 · Son Nesil Çekirdek'), top:true },
-    { g:'Gen 7', nm:t('찰스 (Charles)','Charles','Charles'), tp:t('🛡️ 보병','🛡️ Infantry','🛡️ Piyade'), d:t('전무 10강 1순위 • 방어/반격 코어','Widget Lv.10 Priority #1 • Defense/Counter Core','Özel Ekipman Sv.10 Öncelik #1 • Savunma Çekirdeği'), top:true },
-    { g:'Gen 7', nm:t('아바 (Ava)','Ava','Ava'), tp:t('🏹 궁병','🏹 Marksman','🏹 Nişancı'), d:t('전무 10강 1순위 • 베어/집결 극딜','Widget Lv.10 Priority #1 • Bear/Rally DPS','Özel Ekipman Sv.10 Öncelik #1 • Ayı/Ralli Hasarı'), top:true },
-    { g:'Gen 7', nm:t('위&우 (Wei & Wu)','Wei & Wu','Wei & Wu'), tp:t('🐎 기병','🐎 Cavalry','🐎 Süvari'), d:t('기동 강습 및 후열 타격 특화','High-mobility flanking & backline strike','Yüksek hareketlilik ve arka hat saldırısı'), top:false },
-    { g:'Master', nm:t('기네비어 / 윌슨','Guinevere / Wilson','Guinevere / Wilson'), tp:t('⭐ 마스터','⭐ Master','⭐ Usta'), d:t('원정 패시브 & 부대 생존력 증폭','Expedition passives & squad survivability','Sefer pasifleri ve birlik hayatta kalma artışı'), top:true },
-    { g:'Joiner', nm:t('첸코 / 연우 / 아마데우스','Chenko / Yeonwoo / Amadeus','Chenko / Yeonwoo / Amadeus'), tp:t('🔥 조이너','🔥 Joiner','🔥 Katılımcı'), d:t('베어 헌트 1번 슬롯 영구 현역','Permanent Slot 1 meta for Bear Hunt','Ayı Avı 1. yuva kalıcı meta kahramanları'), top:true }
+    { key:'charles', g:'Gen 8', nm:t('8세대 신규 메타 영웅군','Gen 8 Latest Meta Trio','Gen 8 Yeni Meta Kahramanlar'), tp:t('🌟 최신 세대','🌟 Latest Gen','🌟 Son Nesil'), d:t('원정 스탯 780.6%/193% · 최신 세대 돌파 코어','Expedition Stats 780.6%/193% · Latest Gen Core','Sefer İstatistikleri %780.6/%193 · Son Nesil Çekirdek'), top:true },
+    { key:'charles', g:'Gen 7', nm:t('찰스 (Charles)','Charles','Charles'), tp:t('🛡️ 보병','🛡️ Infantry','🛡️ Piyade'), d:t('전무 10강 1순위 • 방어/반격 코어','Widget Lv.10 Priority #1 • Defense/Counter Core','Özel Ekipman Sv.10 Öncelik #1 • Savunma Çekirdeği'), top:true },
+    { key:'ava', g:'Gen 7', nm:t('아바 (Ava)','Ava','Ava'), tp:t('🏹 궁병','🏹 Marksman','🏹 Nişancı'), d:t('전무 10강 1순위 • 베어/집결 극딜','Widget Lv.10 Priority #1 • Bear/Rally DPS','Özel Ekipman Sv.10 Öncelik #1 • Ayı/Ralli Hasarı'), top:true },
+    { key:'guinevere', g:'Gen 7', nm:t('위&우 (Wei & Wu)','Wei & Wu','Wei & Wu'), tp:t('🐎 기병','🐎 Cavalry','🐎 Süvari'), d:t('기동 강습 및 후열 타격 특화','High-mobility flanking & backline strike','Yüksek hareketlilik ve arka hat saldırısı'), top:false },
+    { key:'wilson', g:'Master', nm:t('기네비어 / 윌슨','Guinevere / Wilson','Guinevere / Wilson'), tp:t('⭐ 마스터','⭐ Master','⭐ Usta'), d:t('원정 패시브 & 부대 생존력 증폭','Expedition passives & squad survivability','Sefer pasifleri ve birlik hayatta kalma artışı'), top:true },
+    { key:'chenko', g:'Joiner', nm:t('첸코 / 연우 / 아마데우스','Chenko / Yeonwoo / Amadeus','Chenko / Yeonwoo / Amadeus'), tp:t('🔥 조이너','🔥 Joiner','🔥 Katılımcı'), d:t('베어 헌트 1번 슬롯 영구 현역','Permanent Slot 1 meta for Bear Hunt','Ayı Avı 1. yuva kalıcı meta kahramanları'), top:true }
   ].filter(x => !heroTopOnly || x.top);
+
+  const portraitKeys = [
+    ['charles', t('찰스','Charles','Charles')],
+    ['ava', t('아바','Ava','Ava')],
+    ['guinevere', t('기네비어','Guinevere','Guinevere')],
+    ['wilson', t('윌슨','Wilson','Wilson')],
+    ['chenko', t('첸코','Chenko','Chenko')],
+    ['yeonwoo', t('연우','Yeonwoo','Yeonwoo')]
+  ];
+
   el('main').innerHTML = `
   <div class="card rounded-2xl p-4 space-y-3 text-xs">
-    <div class="flex justify-between items-center gap-2"><h2 class="font-display font-bold text-base text-white truncate">🧬 ${t('영웅 (Gen 1~8) · 신화장비 · 펫','Heroes (Gen 1–8) · Gear · Pets','Kahramanlar (Gen 1–8) · Ekipman · Pet')}</h2><button onclick="heroTopOnly=!heroTopOnly;pgHero()" class="tap px-2.5 py-1 rounded-xl shrink-0 ${heroTopOnly?'btn-amber text-slate-950 font-bold':'bg-slate-800 text-slate-300'}">${heroTopOnly?t('★ 1순위만','★ Top Only','★ Sadece #1'):t('전체 보기','Show All','Tümünü Gör')}</button></div>
-    <div class="space-y-2">${list.map(h=>`<div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 flex justify-between items-center gap-2"><div class="min-w-0"><span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code text-[10px] font-bold">${h.g}</span> <b class="text-white">${h.nm}</b> (${h.tp})<div class="text-[11px] text-slate-300 mt-0.5">${h.d}</div></div>${h.top?'<span class="text-amber-400 font-bold text-xs shrink-0">★</span>':''}</div>`).join('')}</div>
+    <div class="flex justify-between items-center gap-2">
+      <h2 class="font-display font-bold text-base text-white truncate">🧬 ${t('영웅 (Gen 1~8) · 신화장비 · 펫','Heroes (Gen 1–8) · Gear · Pets','Kahramanlar (Gen 1–8) · Ekipman · Pet')}</h2>
+      <button onclick="heroTopOnly=!heroTopOnly;pgHero()" class="tap px-2.5 py-1 rounded-xl shrink-0 ${heroTopOnly?'btn-amber text-slate-950 font-bold':'bg-slate-800 text-slate-300'}">${heroTopOnly?t('★ 1순위만','★ Top Only','★ Sadece #1'):t('전체 보기','Show All','Tümünü Gör')}</button>
+    </div>
+
+    <div class="space-y-2">
+      ${list.map(h => `
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            ${renderHeroAvatar(h.key, h.top, 'border-rose-500/45')}
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono-code text-[10px] font-bold">${h.g}</span>
+                <b class="text-white">${h.nm}</b>
+                <span class="text-slate-400">(${h.tp})</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5">${h.d}</div>
+            </div>
+          </div>
+          ${h.top?'<span class="text-amber-400 font-bold text-xs shrink-0">★</span>':''}
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Custom Portrait Photo Uploader (Optional In-Game Screenshot Replacement) -->
+    <div class="bg-slate-950/90 border border-rose-500/30 rounded-xl p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <b class="text-rose-300">🖼️ ${t('티어표 영웅 초상화 커스텀 사진 변경','Custom Hero Portrait Photos','Özel Kahraman Portre Fotoğrafları')}</b>
+        <button onclick="resetHeroPortraits()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300 font-bold">${t('기본 일러스트 복원','Reset Default','Varsayılana Dön')}</button>
+      </div>
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+        ${portraitKeys.map(([k, label]) => `
+          <label class="tap cursor-pointer bg-slate-900/90 border border-slate-800 hover:border-rose-500/45 rounded-xl p-2 flex flex-col items-center gap-1">
+            ${renderHeroAvatar(k, k==='charles', 'border-white/15')}
+            <span class="text-[10px] font-bold text-slate-200 truncate w-full">${label}</span>
+            <span class="text-[9px] text-rose-400 font-semibold">📷 ${t('사진변경','Change','Değiştir')}</span>
+            <input type="file" accept="image/*" onchange="uploadHeroPortrait('${k}', event)" class="hidden">
+          </label>
+        `).join('')}
+      </div>
+    </div>
+
     <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 text-slate-300 space-y-1.5 leading-relaxed"><b class="text-amber-300">🛡️ ${t('신화 장비 4단계 황금률 (전무 10강 부속품 275개)','Mythic Gear Golden Rule (275 Widget Parts for Lv.10)','Mitik Ekipman Altın Kuralı (Sv.10 için 275 Parça)')}</b><div>• ${t('공격/살상력 슬롯(장갑·고글) 우선 Lv.20→60→100 돌파 · 방어 갑옷류는 Lv.19·59·79 멈춤','Prioritize Lethality/Atk slots (Gloves/Goggles) to Lv.20→60→100; stop Armor at Lv.19/59/79','Önce Ölümcüllük/Saldırı yuvalarını (Eldiven/Gözlük) Lv.20→60→100 yapın; Zırhı Lv.19/59/79da durdurun')}</div></div>
     <div class="bg-emerald-950/35 border border-emerald-500/35 rounded-xl p-3.5 text-slate-300 leading-relaxed"><b class="text-emerald-300">🐾 ${t('펫(Pet) 2시간 전투 버프:','Pet 2-Hour Combat Buffs:','Pet 2 Saatlik Savaş Güçlendirmesi:')}</b> ${t('집결·왕성전 출발 직전 공격/살상력 액티브 버프 활성화 (신비한 시련은 자동 발동)','Activate ATK/Lethality pet skills right before Bear or Castle rallies (auto-active in Mystic Trial)','Ayı veya Kale rallilerinden hemen önce Saldırı/Ölümcüllük pet becerilerini etkinleştirin (Mistik Sınavda otomatiktir)')}</div>
     ${renderSnapshotFooter()}
@@ -1704,6 +1910,7 @@ ${m.tr}`);
 }
 function pgNotes() {
   const logs = [
+    [`${APP_VERSION} (Current)`,'2026-12-16',t('지휘관 티어표 전용 일러스트 초상화 & 커스텀 사진 업로드 엔진 탑재: 기존 이모지 아이콘을 6명의 핵심 지휘관(찰스·아바·기네비어·윌슨·첸코·연우) 전용 벡터 일러스트 초상화로 업그레이드하고, 영웅 티어 탭에서 기기 내 게임 스크린샷으로 초상화를 직접 교체할 수 있는 커스텀 업로더를 추가했습니다.','Commander Tier List Illustrated Portraits & Custom Photo Uploader: Replaced generic emoji icons with dedicated vector RPG portraits for Charles, Ava, Guinevere, Wilson, Chenko, and Yeonwoo, and added an optional in-app portrait photo uploader in the Hero Tier tab.','Komutan Sıralaması Özel Portreleri ve Fotoğraf Yükleyici: Genel emojiler yerine Charles, Ava, Guinevere, Wilson, Chenko ve Yeonwoo için özel çizim portreler ve Kahraman sekmesinde özel fotoğraf yükleme özelliği eklendi.')],
     [`${APP_VERSION} (Current)`,'2026-12-16',t('모바일·PC 시안 디자인 완전 적용 패치: 상단 왕관 로고 + KO/EN/TR 알약형 언어 전환기, 히어로 내 실시간 KvK 카운트다운 알약 배지, 3단 모드 세그먼트([유저/왕국]·[지휘관/티어]·[KvK/전술]) 및 네온 크림슨 검색창, 2×2 [실시간 상태 & 요약] 카드(DB 연결 상태·일일 숙제·누적 승률·활성 코드)와 [실시간 지휘관 티어표 (Gen 8)] 2열 프로필 카드를 적용했습니다.','Mockup-Matched UI Redesign: Applied clean single-row crown header with KO/EN/TR pill switcher, in-hero KvK countdown pill, 3-mode segment toggle, neon crimson search bar, 2×2 Live Status & Summary card, and 2-column Gen 8 Commander Tier List cards.','Tasarım Yenilemesi: Taç logolu tek satırlı üst menü, KO/EN/TR dil seçici, KvK geri sayım rozeti, 3 modlu arama çubuğu, 2×2 Canlı Durum özeti ve 2 sütunlu Gen 8 Komutan Sıralaması kartları uygulandı.')],
     [`${APP_VERSION} (Current)`,'2026-12-16',t('v1.0.0 정식 오픈 직전 최종 품질 고도화 패치: 연맹 공지 생성기(pgMac)를 기존 베어 헌트 단일 문구에서 4대 핵심 이벤트(베어 헌트 · KvK 왕성전 · 성검 쟁탈전 · 바이킹 약탈) 3개국어(KO/EN/TR) 원클릭 복사 보드로 확장하고, 전체 인라인 onclick 핸들러를 안전한 데이터 조회(cpMacro) 방식으로 전환했습니다.','Pre-Launch Final Quality Polish (before Dec 21 v1.0.0): Expanded Alliance Announcements (pgMac) from a single Bear Hunt macro to 4 full trilingual (KO/EN/TR) presets (Bear Hunt, KvK Castle Battle, Swordland Showdown, Viking Vengeance) and refactored inline onclick handlers to safe ID-based lookups.','v1.0.0 Resmi Açılış Öncesi Son Kalite Yaması: İttifak Duyuruları 4 tam 3 dilli (KO/EN/TR) şablona (Ayı Avı, KvK Kale Savaşı, Kılıç Diyarı, Viking İntikamı) genişletildi ve satır içi tıklama işleyicileri güvenli veri aramasına dönüştürüldü.')],
     [`${APP_VERSION} (Current)`,'2026-12-16',t('전술 레이더 HUD 텔레메트리 & 비침습 토스트 피드백 개편: 히어로 레이더 SVG 내 비콘 펄스 애니메이션과 스캔라인 텍스처를 추가하고, 히어로 섹션 하단에 4단 실시간 전술 텔레메트리 리본(DB 동기화 상태 · 일일 숙제 진행도 · 누적 전투 승률 · 활성 선물 코드)을 신설했습니다. 또한 클립보드 복사·백업·저장을 가로막던 브라우저 alert() 창을 제거하고 하단 비침습 토스트 배너로 교체했습니다.','Tactical Radar HUD Telemetry & Non-Blocking Toast Feedback: Added pulsing radar beacons and subtle HUD scanlines in the hero section, a 4-KPI Tactical Telemetry Ribbon (DB Sync Status, Daily Progress, Battle Winrate, Active Gift Codes), and replaced blocking alert() popups with a non-blocking bottom toast notification.','Taktik Radar HUD Telemetrisi ve Kesintisiz Bildirimler: Kahraman bölümüne radar işaretleri, 4 göstergeli Taktik Telemetri Şeridi (DB Durumu, Günlük Görevler, Savaş Kazanma %, Aktif Kodlar) eklendi ve kesintili uyarı pencereleri yerine alt bildirim çubuğu getirildi.')],
