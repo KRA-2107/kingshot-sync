@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>KINGSHOT hub v0.9.5 — Tactical Radar & Strategy Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>KINGSHOT.HUB v0.9.7 — Tactical Radar &amp; Strategy Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -11,11 +11,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg: #080507;
-      --card: rgba(21, 13, 17, 0.92);
+      --bg: #070406;
+      --surface-1: rgba(19, 11, 15, 0.92);
+      --surface-2: rgba(29, 14, 21, 0.95);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --crimson: #f43f5e;
-      --crimson-glow: rgba(244, 63, 94, 0.38);
+      --crimson-deep: #be123c;
+      --crimson-glow: rgba(244, 63, 94, 0.42);
+      --amber-glow: rgba(245, 158, 11, 0.32);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -30,14 +33,14 @@
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.5;
       letter-spacing: -0.01em;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
       background-image:
-        radial-gradient(circle at 75% 18%, rgba(225, 29, 72, 0.22), transparent 44%),
-        radial-gradient(circle at 18% 12%, rgba(244, 63, 94, 0.12), transparent 36%),
-        radial-gradient(circle at 50% 92%, rgba(225, 29, 72, 0.08), transparent 45%),
-        linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+        radial-gradient(circle at 78% 14%, rgba(225, 29, 72, 0.24), transparent 44%),
+        radial-gradient(circle at 15% 10%, rgba(244, 63, 94, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 94%, rgba(245, 158, 11, 0.07), transparent 46%),
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
     }
     input, select, textarea {
       font-size: 16px !important;
@@ -54,50 +57,67 @@
     .font-display { font-family: 'Syne', 'Pretendard', sans-serif; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* KINGSHOT.GG Tactical Glass Panels */
+    /* KINGSHOT.HUB v0.9.7 Tactical Glass & HUD Surfaces */
     .card {
-      background: linear-gradient(170deg, rgba(25, 16, 20, 0.94) 0%, rgba(14, 9, 12, 0.96) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-    }
-    .card-red {
-      background: linear-gradient(160deg, rgba(35, 15, 22, 0.96) 0%, rgba(15, 8, 12, 0.98) 100%);
+      background: linear-gradient(170deg, rgba(24, 15, 19, 0.94) 0%, rgba(13, 8, 11, 0.97) 100%);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+    }
+    .card-red {
+      background: linear-gradient(160deg, rgba(38, 15, 24, 0.96) 0%, rgba(14, 7, 11, 0.98) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--crimson-glow);
-      box-shadow: 0 12px 32px -6px rgba(225, 29, 72, 0.25), inset 0 1px 0 0 rgba(251, 113, 133, 0.18);
+      box-shadow: 0 14px 36px -6px rgba(225, 29, 72, 0.28), inset 0 1px 0 0 rgba(251, 113, 133, 0.20);
     }
 
-    /* Hero HUD Frame & Neon Search Bar */
+    /* Hero HUD Frame, Scanline & Neon Search Bar */
     .hud-hero {
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(244, 63, 94, 0.25);
-      background: radial-gradient(circle at 82% 35%, rgba(225, 29, 72, 0.18), rgba(14, 8, 11, 0.85) 62%);
-      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(244, 63, 94, 0.32);
+      background:
+        radial-gradient(circle at 84% 36%, rgba(225, 29, 72, 0.24), transparent 56%),
+        radial-gradient(circle at 18% 82%, rgba(245, 158, 11, 0.09), transparent 48%),
+        linear-gradient(180deg, rgba(22, 11, 16, 0.94) 0%, rgba(11, 6, 9, 0.97) 100%);
+      box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .hud-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(255, 255, 255, 0.015) 4px
+      );
+      pointer-events: none;
     }
     .hud-corner-tl, .hud-corner-tr, .hud-corner-bl, .hud-corner-br {
       position: absolute;
-      width: 18px;
-      height: 18px;
-      border-color: rgba(244, 63, 94, 0.65);
+      width: 20px;
+      height: 20px;
+      border-color: rgba(244, 63, 94, 0.78);
       pointer-events: none;
+      z-index: 2;
     }
-    .hud-corner-tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; }
-    .hud-corner-tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; }
-    .hud-corner-bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; }
-    .hud-corner-br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; }
+    .hud-corner-tl { top: 11px; left: 11px; border-top: 2px solid; border-left: 2px solid; }
+    .hud-corner-tr { top: 11px; right: 11px; border-top: 2px solid; border-right: 2px solid; }
+    .hud-corner-bl { bottom: 11px; left: 11px; border-bottom: 2px solid; border-left: 2px solid; }
+    .hud-corner-br { bottom: 11px; right: 11px; border-bottom: 2px solid; border-right: 2px solid; }
 
     .neon-search-box {
-      border: 1.5px solid rgba(244, 63, 94, 0.75);
-      background: rgba(12, 7, 10, 0.92);
-      box-shadow: 0 0 24px rgba(244, 63, 94, 0.28), inset 0 0 12px rgba(244, 63, 94, 0.08);
+      border: 1.5px solid rgba(244, 63, 94, 0.8);
+      background: rgba(10, 6, 9, 0.94);
+      box-shadow: 0 0 28px rgba(244, 63, 94, 0.30), inset 0 0 14px rgba(244, 63, 94, 0.10);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .neon-search-box:focus-within {
       border-color: #fb7185;
-      box-shadow: 0 0 32px rgba(244, 63, 94, 0.45), inset 0 0 14px rgba(244, 63, 94, 0.14);
+      box-shadow: 0 0 36px rgba(244, 63, 94, 0.50), inset 0 0 16px rgba(244, 63, 94, 0.16);
     }
 
     @keyframes radarSpin {
@@ -106,47 +126,72 @@
     }
     .radar-sweep {
       transform-origin: 120px 120px;
-      animation: radarSpin 14s linear infinite;
+      animation: radarSpin 13s linear infinite;
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.28); }
+    }
+    .radar-blip {
+      transform-origin: center;
+      animation: pulseBeacon 2.4s ease-in-out infinite;
     }
 
     .tier-row {
-      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
     .tier-row:hover {
-      border-color: rgba(251, 113, 133, 0.55);
-      transform: translateY(-1px);
+      border-color: rgba(251, 113, 133, 0.6);
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 18px -4px rgba(244, 63, 94, 0.22);
     }
 
     .tap {
       min-height: 36px;
-      transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
-    .tap:hover { filter: brightness(1.07); }
+    .tap:hover { filter: brightness(1.08); }
     .tap:active { transform: scale(0.96); }
 
     .btn-primary {
       background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
-      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 18px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
     .btn-amber {
       background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+
+    /* Toast Notification */
+    #toastBanner {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast-hidden {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+    }
+    .toast-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
     }
 
     .safe-bottom-dock { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
     .no-sb::-webkit-scrollbar { display: none; }
     .no-sb { -ms-overflow-style: none; scrollbar-width: none; }
-    @media (min-width: 1024px) { body { padding-bottom: 28px; } }
+    @media (min-width: 1024px) { body { padding-bottom: 32px; } }
   </style>
 </head>
 <body>
 
-  <!-- KINGSHOT.GG STYLE TOP COMMAND HEADER -->
-  <header class="sticky top-0 z-40 bg-[#080507]/95 backdrop-blur-xl border-b border-rose-500/25 shadow-lg shadow-black/60">
+  <!-- TOP COMMAND HEADER -->
+  <header class="sticky top-0 z-40 bg-[#070406]/95 backdrop-blur-xl border-b border-rose-500/25 shadow-lg shadow-black/70">
     <div class="max-w-7xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
       <!-- Crown Logo & Subtitle -->
-      <button onclick="go('home')" class="flex items-center gap-2.5 min-w-0 text-left">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500/25 to-rose-900/40 border border-rose-500/50 flex items-center justify-center shrink-0 shadow-md shadow-rose-600/25">
+      <button onclick="go('home')" class="flex items-center gap-2.5 min-w-0 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500/30 to-rose-950/60 border border-rose-500/55 flex items-center justify-center shrink-0 shadow-md shadow-rose-600/30 group-hover:border-rose-400 transition">
           <svg class="w-5 h-5 text-rose-500" viewBox="0 0 24 24" fill="currentColor">
             <path d="M3 17h18v2H3v-2zm0-9l4.5 4L12 6l4.5 6L21 8l-1.5 7h-15L3 8z"/>
           </svg>
@@ -154,7 +199,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-rose-500 truncate">KINGSHOT<span class="text-white">.HUB</span></span>
-            <span id="hdrVerBadge" class="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">v0.9.5</span>
+            <span id="hdrVerBadge" class="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/45 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">v0.9.7</span>
           </div>
           <div class="text-[10px] text-slate-400 truncate" id="hdrSubTxt">킹샷 공식 스타일 공략 &amp; 전술 포털</div>
         </div>
@@ -172,14 +217,14 @@
 
       <!-- Right Controls: Cross-Play Badge + Language Switcher + Notes + Drawer -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full bg-rose-950/70 border border-rose-500/45 text-rose-300 font-mono-code text-[10px] font-bold tracking-wide">PC &amp; MOBILE CROSS-PLAY</span>
+        <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full bg-rose-950/75 border border-rose-500/45 text-rose-300 font-mono-code text-[10px] font-bold tracking-wide">PC &amp; MOBILE CROSS-PLAY</span>
         <div class="flex items-center bg-slate-900/95 border border-slate-700/90 rounded-xl p-0.5 text-[11px] font-mono-code font-bold">
           <button onclick="setLang('ko')" id="lKo" class="px-2 py-1 rounded-lg transition">KO</button>
           <button onclick="setLang('en')" id="lEn" class="px-2 py-1 rounded-lg transition">EN</button>
           <button onclick="setLang('tr')" id="lTr" class="px-2 py-1 rounded-lg transition">TR</button>
         </div>
-        <button onclick="go('notes')" id="hdrNotiBtn" class="tap px-2.5 py-1.5 rounded-xl bg-slate-900/95 border border-slate-700/90 text-xs text-rose-300 font-mono-code font-bold">🔔9.5</button>
-        <button onclick="toggleDrawer()" class="tap px-3 py-1.5 rounded-xl bg-rose-600/25 border border-rose-500/45 text-rose-200 text-xs font-bold">☰</button>
+        <button onclick="go('notes')" id="hdrNotiBtn" class="tap px-2.5 py-1.5 rounded-xl bg-slate-900/95 border border-slate-700/90 text-xs text-rose-300 font-mono-code font-bold">🔔9.6</button>
+        <button onclick="toggleDrawer()" aria-label="Menu" class="tap px-3 py-1.5 rounded-xl bg-rose-600/25 border border-rose-500/45 text-rose-200 text-xs font-bold">☰</button>
       </div>
     </div>
 
@@ -211,7 +256,7 @@
         <div class="card-red rounded-2xl p-4 sticky top-32 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-display font-bold text-sm text-rose-300">🤖 Tactical AI</span>
-            <span id="pcAiVerBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/30 text-rose-200 font-bold">v0.9.5</span>
+            <span id="pcAiVerBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/30 text-rose-200 font-bold">v0.9.7</span>
           </div>
           <div id="pcAiLog" class="h-64 overflow-y-auto space-y-2.5 text-xs pr-1 leading-relaxed"></div>
           <div id="pcAiChips" class="flex flex-wrap gap-1.5"></div>
@@ -224,12 +269,18 @@
     </div>
   </div>
 
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastBanner" class="toast-hidden fixed bottom-20 lg:bottom-8 left-1/2 z-50 px-4 py-2.5 rounded-2xl bg-[#160a10]/95 backdrop-blur-xl border border-rose-400/60 shadow-2xl shadow-rose-950/80 text-xs font-bold text-white flex items-center gap-2 max-w-[90vw]">
+    <span class="text-emerald-400">✓</span>
+    <span id="toastMsg" class="truncate"></span>
+  </div>
+
   <!-- ALL-TOOLS SLIDE DRAWER (18 MODULES) -->
   <div id="drawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-xs"></div>
+    <div onclick="toggleDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
     <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[86vw] bg-[#0d070a] border-l border-rose-500/35 p-4 overflow-y-auto space-y-3 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <span id="drwTitle" class="font-display font-extrabold text-sm text-white">KINGSHOT.HUB v0.9.5</span>
+        <span id="drwTitle" class="font-display font-extrabold text-sm text-white">KINGSHOT.HUB v0.9.7</span>
         <button onclick="toggleDrawer()" class="tap px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-200 font-bold">✕</button>
       </div>
       <div id="drwMenu" class="space-y-1.5"></div>
@@ -249,10 +300,10 @@
 
 <script>
 // =========================================================================
-// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v0.9.5)
+// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v0.9.7)
 // =========================================================================
-const APP_VERSION = "v0.9.5";
-const APP_SHORT_VER = "9.5";
+const APP_VERSION = "v0.9.7";
+const APP_SHORT_VER = "9.7";
 const DATA_SNAPSHOT_DATE = "2026-12-16";
 
 const SUPA_URL = "https://soyodukrsykhgsufwtth.supabase.co";
@@ -273,7 +324,7 @@ const STORAGE_KEYS = {
 };
 
 // =========================================================================
-// SECTION 2: SAFE STORAGE, INPUT CLAMPING & XSS SANITIZATION HELPERS
+// SECTION 2: SAFE STORAGE, INPUT CLAMPING, TOAST & XSS SANITIZATION
 // =========================================================================
 function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, ch => ({
@@ -322,6 +373,21 @@ function safeSave(key, value) {
   }
 }
 
+let toastTimer = null;
+function showToast(msg) {
+  const box = el('toastBanner');
+  const txt = el('toastMsg');
+  if (!box || !txt) return;
+  txt.innerText = msg;
+  box.classList.remove('toast-hidden');
+  box.classList.add('toast-show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    box.classList.remove('toast-show');
+    box.classList.add('toast-hidden');
+  }, 2400);
+}
+
 // =========================================================================
 // SECTION 3: APPLICATION STATE & STATIC DATASETS
 // =========================================================================
@@ -347,24 +413,24 @@ if (dailyState.date !== currentUtcDate || typeof dailyState.done !== 'object') {
 }
 
 const TABS = [
-  { id:'home', ic:'🏠', ko:'홈 · 전술 레이더 포털', en:'Home · Tactical Portal', tr:'Ana · Taktik Portal', sKo:'전술 레이더 히어로 · 3단 대시보드', sEn:'Tactical Radar Hero · 3-Col Hub', sTr:'Taktik Radar · 3 Sütunlu Panel' },
-  { id:'search', ic:'🔍', ko:'실시간 DB 플레이어 조회 · 선물코드', en:'Live DB Lookup · Gift Codes', tr:'Canlı DB Arama · Kodlar', sKo:'공용 DB 직통 + 공기계 릴레이 큐', sEn:'Supabase DB + iOS Relay Queue', sTr:'Supabase DB + Röle Kuyruğu' },
-  { id:'daily', ic:'✅', ko:'일일 숙제 트래커 (UTC 00:00 리셋)', en:'Daily Routine & UTC Reset Tracker', tr:'Günlük Görevler (00:00 UTC)', sKo:'00:00 UTC 자동 초기화 · 숙제 체크', sEn:'Auto-Resets at 00:00 UTC · Checklist', sTr:'00:00 UTC Otomatik Sıfırlama' },
-  { id:'kvk', ic:'⚔️', ko:'최강 왕국 (KvK) 5일 점수 & 가이드', en:'KvK Day 1–5 Calc & Guide', tr:'KvK 5 Gün Puan & Rehber', sKo:'10종 재화 일차별 자동 분배 · 복사', sEn:'10-Item Day 1–5 Split · Copy', sTr:'10 Kaynak Günlük Dağılım · Kopyala' },
-  { id:'mys', ic:'🏛️', ko:'신비한 시련 (6대 구역) & 바이킹', en:'Mystic Trial (6 Zones) & Vikings', tr:'Mistik Sınav (6 Bölge)', sKo:'6개 구역 정확 비율 · 소탕 계산', sEn:'6 Zones Exact Ratios · Raid Calc', sTr:'6 Bölge Oranları · Baskın Hesabı' },
-  { id:'rally', ic:'🧮', ko:'병력 비율 · 가속 · 행군시간 계산기', en:'Troop Ratio · Speedup · March Calc', tr:'Birlik · Hızlandırma · Süre Hesabı', sKo:'비율 + 가속 합산 + 행군 초 복사', sEn:'Ratio + Speedup + March Copy', sTr:'Oran + Hızlandırma + Süre Kopyala' },
-  { id:'battle', ic:'📊', ko:'전투 리포트 & 비율별 승률', en:'Battle Log & Ratio Winrate', tr:'Savaş Raporu & Oran %', sKo:'병종 비율 누적 승률 자동 분석', sEn:'Auto Winrate by Troop Ratio', sTr:'Birlik Oranına Göre Kazanma %' },
-  { id:'bear', ic:'🐻', ko:'베어 헌트 & 재탑승 계산기', en:'Bear Hunt & Rejoin Calc', tr:'Ayı Avı & Dönüş', sKo:'조이너 1번 슬롯 · 10:10:80', sEn:'Joiner 1st Slot · 10:10:80', sTr:'1. Yuva Kuralı · 10:10:80' },
-  { id:'sw', ic:'🗡️', ko:'성검 쟁탈전 (30vs30) & 로스터', en:'Swordland (30v30) Roster', tr:'Kılıç Diyarı Kadrosu', sKo:'Tank/DPS/Support · 전장이탈 루틴', sEn:'Tank/DPS/Support · Leave Routine', sTr:'Tank/DPS/Destek · Çıkış Taktiği' },
-  { id:'tri', ic:'🔱', ko:'삼대연맹전 (60분 전술 보드)', en:'Tri-Alliance Clash (60m)', tr:'Üçlü İttifak Savaşı', sKo:'해신 신전 · 환승 센터 장악', sEn:'Sea God Temple · Transit Hubs', sTr:'Deniz Tanrısı Tapınağı · Merkezler' },
-  { id:'fac', ic:'🏰', ko:'시설 · 전초기지 점령 규칙', en:'Facilities & Outposts', tr:'Tesisler & Karakollar', sKo:'깃발 75% 연결 · 15분 수성', sEn:'75% Banner · 15m Hold Rule', sTr:'%75 Sancak · 15 dk Savunma' },
-  { id:'tg', ic:'🔥', ko:'순금 · 슈퍼정제 · T10 불꽃', en:'Truegold · Refine · T10', tr:'Saf Altın · T10 Helios', sKo:'16주 정제 플랜 · 불꽃 병력 계산', sEn:'16-Wk Refine · Helios Research', sTr:'16 Hafta Arıtma · Helios Hesabı' },
-  { id:'hero', ic:'🧬', ko:'영웅 (Gen 1~8) · 신화장비 · 펫', en:'Heroes (Gen 1–8) · Gear · Pets', tr:'Kahraman · Ekipman · Pet', sKo:'전무 275개 · 펫 2시간 버프', sEn:'275 Widgets · 2h Pet Combat Buff', sTr:'275 Parça · 2 Saatlik Pet Gücü' },
-  { id:'shop', ic:'🛒', ko:'11대 상점 효율 & 버프 매트릭스', en:'11 Shops & Buff Matrix', tr:'11 Mağaza & Güçlendirme', sKo:'미스릴 1순위 · 이벤트 중첩표', sEn:'Mithril Priority · Event Stack', sTr:'Mithril Önceliği · Etkinlikler' },
-  { id:'time', ic:'⏰', ko:'UTC ↔ KST 시간 변환기', en:'UTC ↔ Local Time Converter', tr:'UTC Saat Dönüştürücü', sKo:'리셋·왕성·관직 예약 시각 변환', sEn:'Reset · Castle · Office Timers', sTr:'Sıfırlama · Kale · Bakanlık' },
-  { id:'mac', ic:'📢', ko:'연맹 공지 생성기 (3개국어)', en:'Alliance Macros (3-Lang)', tr:'İttifak Duyuruları (3 Dil)', sKo:'KO / EN / TR 원클릭 복사', sEn:'KO / EN / TR One-Tap Copy', sTr:'KO / EN / TR Tek Tık Kopyala' },
-  { id:'notes', ic:'📋', ko:`개발자 노트 (v0.1.0 ~ ${APP_VERSION})`, en:`Dev Notes (v0.1.0 ~ ${APP_VERSION})`, tr:'Geliştirici Notları', sKo:`${APP_VERSION} KINGSHOT.GG 레이더 개편`, sEn:`${APP_VERSION} Radar HUD Redesign`, sTr:`${APP_VERSION} Radar Tasarımı` },
-  { id:'ai', ic:'🤖', ko:'전술 AI 어시스턴트', en:'Tactical AI Assistant', tr:'Taktik AI Asistanı', sKo:'원터치 추천 질문 · 전술 DB 응답', sEn:'Quick Prompt Chips · Tactical DB', sTr:'Hızlı Soru Çipleri · Taktik DB' }
+  { id:'home', ic:'🏠', ko:'홈 · 전술 레이더 포털', en:'Home · Tactical Portal', tr:'Ana · Taktik Portal' },
+  { id:'search', ic:'🔍', ko:'실시간 DB 플레이어 조회 · 선물코드', en:'Live DB Lookup · Gift Codes', tr:'Canlı DB Arama · Kodlar' },
+  { id:'daily', ic:'✅', ko:'일일 숙제 트래커 (UTC 00:00 리셋)', en:'Daily Routine & UTC Reset Tracker', tr:'Günlük Görevler (00:00 UTC)' },
+  { id:'kvk', ic:'⚔️', ko:'최강 왕국 (KvK) 5일 점수 & 가이드', en:'KvK Day 1–5 Calc & Guide', tr:'KvK 5 Gün Puan & Rehber' },
+  { id:'mys', ic:'🏛️', ko:'신비한 시련 (6대 구역) & 바이킹', en:'Mystic Trial (6 Zones) & Vikings', tr:'Mistik Sınav (6 Bölge)' },
+  { id:'rally', ic:'🧮', ko:'병력 비율 · 가속 · 행군시간 계산기', en:'Troop Ratio · Speedup · March Calc', tr:'Birlik · Hızlandırma · Süre Hesabı' },
+  { id:'battle', ic:'📊', ko:'전투 리포트 & 비율별 승률', en:'Battle Log & Ratio Winrate', tr:'Savaş Raporu & Oran %' },
+  { id:'bear', ic:'🐻', ko:'베어 헌트 & 재탑승 계산기', en:'Bear Hunt & Rejoin Calc', tr:'Ayı Avı & Dönüş' },
+  { id:'sw', ic:'🗡️', ko:'성검 쟁탈전 (30vs30) & 로스터', en:'Swordland (30v30) Roster', tr:'Kılıç Diyarı Kadrosu' },
+  { id:'tri', ic:'🔱', ko:'삼대연맹전 (60분 전술 보드)', en:'Tri-Alliance Clash (60m)', tr:'Üçlü İttifak Savaşı' },
+  { id:'fac', ic:'🏰', ko:'시설 · 전초기지 점령 규칙', en:'Facilities & Outposts', tr:'Tesisler & Karakollar' },
+  { id:'tg', ic:'🔥', ko:'순금 · 슈퍼정제 · T10 불꽃', en:'Truegold · Refine · T10', tr:'Saf Altın · T10 Helios' },
+  { id:'hero', ic:'🧬', ko:'영웅 (Gen 1~8) · 신화장비 · 펫', en:'Heroes (Gen 1–8) · Gear · Pets', tr:'Kahraman · Ekipman · Pet' },
+  { id:'shop', ic:'🛒', ko:'11대 상점 효율 & 버프 매트릭스', en:'11 Shops & Buff Matrix', tr:'11 Mağaza & Güçlendirme' },
+  { id:'time', ic:'⏰', ko:'UTC ↔ KST 시간 변환기', en:'UTC ↔ Local Time Converter', tr:'UTC Saat Dönüştürücü' },
+  { id:'mac', ic:'📢', ko:'연맹 공지 생성기 (3개국어)', en:'Alliance Macros (3-Lang)', tr:'İttifak Duyuruları (3 Dil)' },
+  { id:'notes', ic:'📋', ko:`개발자 노트 (v0.1.0 ~ ${APP_VERSION})`, en:`Dev Notes (v0.1.0 ~ ${APP_VERSION})`, tr:'Geliştirici Notları' },
+  { id:'ai', ic:'🤖', ko:'전술 AI 어시스턴트', en:'Tactical AI Assistant', tr:'Taktik AI Asistanı' }
 ];
 
 const t = (ko, en, tr) => lang === 'ko' ? ko : (lang === 'tr' ? (tr || en) : en);
@@ -383,7 +449,7 @@ function renderSnapshotFooter() {
 // =========================================================================
 function exportBackupJson() {
   const payload = {
-    app: "KINGSHOT hub",
+    app: "KINGSHOT.HUB",
     version: APP_VERSION,
     exported_at: new Date().toISOString(),
     data: { players, battleLogs: bLogs, swRoster: swList, giftCodes: codes, dailyState }
@@ -397,6 +463,7 @@ function exportBackupJson() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  showToast(t('JSON 백업 파일이 다운로드되었습니다!', 'JSON backup file downloaded!', 'JSON yedek dosyası indirildi!'));
 }
 
 function importBackupJson(event) {
@@ -416,10 +483,10 @@ function importBackupJson(event) {
         safeSave(STORAGE_KEYS.giftCodes, codes);
       }
       if (d.dailyState && typeof d.dailyState === 'object') { dailyState = d.dailyState; safeSave(STORAGE_KEYS.daily, dailyState); }
-      alert(t("✅ 백업 데이터를 성공적으로 복원했습니다!", "✅ Backup data restored successfully!", "✅ Yedek veriler başarıyla geri yüklendi!"));
+      showToast(t('백업 데이터를 성공적으로 복원했습니다!', 'Backup data restored successfully!', 'Yedek veriler başarıyla geri yüklendi!'));
       renderPage();
     } catch (err) {
-      alert(t("❌ 올바르지 않은 JSON 백업 파일입니다.", "❌ Invalid JSON backup file.", "❌ Geçersiz JSON yedek dosyası."));
+      showToast(t('올바르지 않은 JSON 백업 파일입니다.', 'Invalid JSON backup file.', 'Geçersiz JSON yedek dosyası.'));
     }
   };
   reader.readAsText(file);
@@ -430,7 +497,7 @@ function importBackupJson(event) {
 // SECTION 5: NAVIGATION, LAYOUT SWITCHING & CLOCK
 // =========================================================================
 function syncVersionBadges() {
-  document.title = `KINGSHOT hub ${APP_VERSION} — Tactical Radar & Strategy Portal`;
+  document.title = `KINGSHOT.HUB ${APP_VERSION} — Tactical Radar & Strategy Portal`;
   if (el('hdrVerBadge')) el('hdrVerBadge').innerText = APP_VERSION;
   if (el('hdrNotiBtn')) el('hdrNotiBtn').innerText = `🔔${APP_SHORT_VER}`;
   if (el('pcAiVerBadge')) el('pcAiVerBadge').innerText = APP_VERSION;
@@ -591,7 +658,13 @@ function badgeLv(lv) {
   const tg = n - 30;
   return `<span class="px-2 py-0.5 rounded-md ${tg>=4?'bg-amber-500/25 border border-amber-400/45 text-amber-300':'bg-purple-500/20 border border-purple-400/35 text-purple-300'} font-mono-code text-[10px] font-bold">TG ${tg}</span>`;
 }
-function cp(txt) { navigator.clipboard.writeText(txt).then(() => alert(t('클립보드에 복사되었습니다!','Copied to clipboard!','Panoya kopyalandı!'))); }
+function cp(txt) {
+  navigator.clipboard.writeText(txt).then(() => {
+    showToast(t('클립보드에 복사되었습니다!', 'Copied to clipboard!', 'Panoya kopyalandı!'));
+  }).catch(() => {
+    showToast(t('복사 권한을 확인해 주세요.', 'Check clipboard permission.', 'Pano iznini kontrol edin.'));
+  });
+}
 
 // =========================================================================
 // SECTION 6: SUPABASE REALTIME DB SYNC
@@ -624,7 +697,7 @@ async function syncSupabaseInit() {
 }
 
 // =========================================================================
-// SECTION 7: KINGSHOT.GG STYLE HOME PORTAL (RADAR HERO + 3-COL DASHBOARD)
+// SECTION 7: HOME PORTAL (RADAR HERO + TACTICAL TELEMETRY + 3-COL DASHBOARD)
 // =========================================================================
 function setHeroMode(mode) {
   heroSearchMode = mode;
@@ -653,6 +726,8 @@ function runHeroSearch() {
 function pgHome() {
   const doneCnt = Object.values(dailyState.done).filter(Boolean).length;
   const pct = Math.round((doneCnt / DAILY_TASKS.length) * 100);
+  const wins = bLogs.filter(x => x.r === 'WIN').length;
+  const wr = bLogs.length ? Math.round((wins / bLogs.length) * 100) : 0;
   const allTiles = TABS.filter(x => x.id !== 'home');
 
   const modePh = heroSearchMode === 'user'
@@ -683,36 +758,38 @@ function pgHome() {
   ];
 
   el('main').innerHTML = `
-  <div class="space-y-5">
-    <!-- 1. TACTICAL RADAR HERO SECTION (KINGSHOT.GG STYLE) -->
-    <section class="hud-hero rounded-3xl px-4 py-7 sm:px-8 sm:py-10 text-center">
+  <div class="space-y-4">
+    <!-- 1. TACTICAL RADAR HERO SECTION -->
+    <section class="hud-hero rounded-3xl px-4 py-7 sm:px-8 sm:py-9 text-center">
       <div class="hud-corner-tl"></div>
       <div class="hud-corner-tr"></div>
       <div class="hud-corner-bl"></div>
       <div class="hud-corner-br"></div>
 
       <!-- Tactical Crown Radar SVG Backdrop -->
-      <svg class="hidden sm:block absolute right-4 top-1/2 -translate-y-1/2 w-64 h-64 opacity-45 pointer-events-none" viewBox="0 0 240 240" fill="none">
-        <circle cx="120" cy="120" r="106" stroke="#f43f5e" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 4"/>
-        <circle cx="120" cy="120" r="76" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.2"/>
-        <circle cx="120" cy="120" r="46" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1.5"/>
+      <svg class="hidden sm:block absolute right-4 top-1/2 -translate-y-1/2 w-64 h-64 opacity-50 pointer-events-none" viewBox="0 0 240 240" fill="none">
+        <circle cx="120" cy="120" r="106" stroke="#f43f5e" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle cx="120" cy="120" r="76" stroke="#f43f5e" stroke-opacity="0.48" stroke-width="1.2"/>
+        <circle cx="120" cy="120" r="46" stroke="#f43f5e" stroke-opacity="0.58" stroke-width="1.5"/>
         <line x1="120" y1="6" x2="120" y2="234" stroke="#f43f5e" stroke-opacity="0.35" stroke-width="1"/>
         <line x1="6" y1="120" x2="234" y2="120" stroke="#f43f5e" stroke-opacity="0.35" stroke-width="1"/>
+        <circle class="radar-blip" cx="164" cy="78" r="3.5" fill="#fb7185"/>
+        <circle class="radar-blip" cx="84" cy="152" r="3" fill="#fbbf24"/>
         <g class="radar-sweep">
           <path d="M120 120 L120 14 A106 106 0 0 1 212 67 Z" fill="url(#radarGrad)"/>
         </g>
-        <path d="M96 132h48v6H96v-6zm0-24l12 10 12-16 12 16 12-10-4 20h-40l-4-20z" fill="#f43f5e" fill-opacity="0.65"/>
+        <path d="M96 132h48v6H96v-6zm0-24l12 10 12-16 12 16 12-10-4 20h-40l-4-20z" fill="#f43f5e" fill-opacity="0.68"/>
         <defs>
           <radialGradient id="radarGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 120) scale(106)">
-            <stop stop-color="#f43f5e" stop-opacity="0.38"/>
+            <stop stop-color="#f43f5e" stop-opacity="0.42"/>
             <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
           </radialGradient>
         </defs>
       </svg>
 
       <div class="relative z-10 max-w-2xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-[11px] font-mono-code text-rose-300 font-bold">
-          <span>●</span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/40 text-[11px] font-mono-code text-rose-300 font-bold">
+          <span class="w-1.5 h-1.5 rounded-full ${dbOnline ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
           <span>${dbOnline ? 'SUPABASE DB LIVE' : 'LOCAL TACTICAL ENGINE'}</span>
           <span class="text-slate-500">|</span>
           <span>${APP_VERSION}</span>
@@ -746,7 +823,42 @@ function pgHome() {
       </div>
     </section>
 
-    <!-- 2. 3-COLUMN DASHBOARD CARDS (KINGSHOT.GG LAYOUT) -->
+    <!-- 2. COMPACT TACTICAL TELEMETRY RIBBON (4 KPI PILLS) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <button onclick="go('search')" class="tier-row card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-left">
+        <div class="min-w-0">
+          <div class="text-[10px] font-mono-code text-slate-400 uppercase">${t('DB 동기화 상태','DB Sync Status','DB Senkronizasyonu')}</div>
+          <div class="font-display font-bold text-sm text-white truncate">${dbOnline ? t('실시간 연결됨','LIVE ONLINE','CANLI BAĞLI') : t('로컬 캐시 모드','LOCAL CACHE','YEREL ÖNBELLEK')}</div>
+        </div>
+        <span class="px-2 py-1 rounded-lg font-mono-code text-xs font-bold ${dbOnline?'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35':'bg-amber-500/20 text-amber-300 border border-amber-400/35'}">${players.length}</span>
+      </button>
+
+      <button onclick="go('daily')" class="tier-row card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-left">
+        <div class="min-w-0">
+          <div class="text-[10px] font-mono-code text-slate-400 uppercase">${t('일일 숙제 진행도','Daily Routine','Günlük Görevler')}</div>
+          <div class="font-display font-bold text-sm text-amber-300 truncate">${doneCnt} / ${DAILY_TASKS.length} (${pct}%)</div>
+        </div>
+        <span class="text-lg">✅</span>
+      </button>
+
+      <button onclick="go('battle')" class="tier-row card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-left">
+        <div class="min-w-0">
+          <div class="text-[10px] font-mono-code text-slate-400 uppercase">${t('누적 전투 승률','Battle Winrate','Savaş Kazanma %')}</div>
+          <div class="font-display font-bold text-sm text-emerald-300 truncate">${bLogs.length ? `${wr}% (${wins}W/${bLogs.length-wins}L)` : t('기록 없음','No Logs Yet','Kayıt Yok')}</div>
+        </div>
+        <span class="text-lg">📊</span>
+      </button>
+
+      <button onclick="go('search')" class="tier-row card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-left">
+        <div class="min-w-0">
+          <div class="text-[10px] font-mono-code text-slate-400 uppercase">${t('활성 선물 코드','Active Gift Codes','Aktif Kodlar')}</div>
+          <div class="font-display font-bold text-sm text-rose-300 truncate">${codes.length}${t('개 등록됨',' Available',' Mevcut')}</div>
+        </div>
+        <span class="text-lg">🎁</span>
+      </button>
+    </section>
+
+    <!-- 3. 3-COLUMN DASHBOARD CARDS -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
       <!-- Column 1: Live Commander Tier List -->
       <div class="card rounded-2xl p-4 flex flex-col justify-between space-y-3">
@@ -827,8 +939,8 @@ function pgHome() {
               <div class="text-[10px] text-slate-400 truncate mt-0.5">${t('PC·모바일 데이터 내보내기/복원','Export/Import your tactical data','Verilerinizi dışa/içe aktarın')}</div>
             </div>
             <div class="flex gap-1 shrink-0">
-              <button onclick="exportBackupJson()" class="tap px-2.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-bold">📤</button>
-              <label class="tap px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold cursor-pointer flex items-center">
+              <button onclick="exportBackupJson()" title="Export JSON" class="tap px-2.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-bold">📤</button>
+              <label title="Import JSON" class="tap px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold cursor-pointer flex items-center">
                 📥<input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden">
               </label>
             </div>
@@ -836,7 +948,7 @@ function pgHome() {
 
           <!-- Quick Gift Portal & Battle Log -->
           <div class="grid grid-cols-2 gap-2">
-            <a href="https://ks-giftcode.centurygame.com" target="_blank" class="tap rounded-xl bg-amber-500/15 border border-amber-400/40 p-2.5 text-center text-xs font-bold text-amber-300">🎁 ${t('선물 교환소','Gift Portal','Hediye')} ↗</a>
+            <a href="https://ks-giftcode.centurygame.com" target="_blank" rel="noopener noreferrer" class="tap rounded-xl bg-amber-500/15 border border-amber-400/40 p-2.5 text-center text-xs font-bold text-amber-300">🎁 ${t('선물 교환소','Gift Portal','Hediye')} ↗</a>
             <button onclick="go('battle')" class="tap rounded-xl bg-slate-900 border border-slate-700 p-2.5 text-center text-xs font-bold text-slate-200">📊 ${t('전투 승률','Battle Log','Savaş Logu')}</button>
           </div>
         </div>
@@ -844,7 +956,7 @@ function pgHome() {
       </div>
     </section>
 
-    <!-- 3. ALL 17 TACTICAL MODULES COMPACT GRID -->
+    <!-- 4. ALL 17 TACTICAL MODULES COMPACT GRID -->
     <section class="card rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between">
         <span class="font-display font-bold text-xs sm:text-sm text-slate-200">🧭 ${t('전체 전술 도구 바로가기 (18개 모듈 통합)','All Tactical Modules Quick Access (18 Tools)','Tüm Taktik Modülleri (18 Araç)')}</span>
@@ -878,7 +990,7 @@ function pgSearch() {
           🔍 <span class="truncate">${t('실시간 DB 플레이어 · #왕국 조회','Live DB Player & #Kingdom Lookup','Canlı DB Oyuncu Arama')}</span>
           <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono-code font-bold shrink-0 ${dbOnline?'bg-emerald-500/20 border border-emerald-400/35 text-emerald-300':'bg-slate-800 text-slate-400'}">${dbOnline?'SUPABASE LIVE':'LOCAL CACHE'}</span>
         </span>
-        <a href="https://ks-giftcode.centurygame.com" target="_blank" class="px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold shrink-0">🎁 ${t('교환소','Portal','Hediye')} ↗</a>
+        <a href="https://ks-giftcode.centurygame.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold shrink-0">🎁 ${t('교환소','Portal','Hediye')} ↗</a>
       </div>
       <div class="flex gap-2">
         <div class="relative w-full min-w-0">
@@ -1045,6 +1157,7 @@ async function addCode() {
     afterMsg.className = "text-xs text-emerald-400 font-bold";
     afterMsg.innerText = `✓ ${esc(clean)} ${t('등록 및 공유 완료!', 'registered & shared!', 'kaydedildi ve paylaşıldı!')}`;
   }
+  showToast(`🎁 ${clean} ${t('선물 코드가 등록되었습니다!', 'Gift code added!', 'Hediye kodu eklendi!')}`);
   try {
     await fetch(`${SUPA_URL}/rest/v1/gift_codes`, {
       method: "POST",
@@ -1401,6 +1514,7 @@ function addBLog() {
   bLogs.unshift({ ev:el('bEv').value, r:el('bRs').value, rt:safeRt, nt:el('bNt').value.trim().slice(0, 60), dt:new Date().toISOString().slice(0,10) });
   bLogs = bLogs.slice(0, 200);
   safeSave(STORAGE_KEYS.battleLogs, bLogs);
+  showToast(t('전투 리포트가 저장되었습니다.', 'Battle report saved.', 'Savaş raporu kaydedildi.'));
   pgBattle();
 }
 
@@ -1443,7 +1557,7 @@ function pgSw() {
     <div class="flex gap-1.5">
       <input id="swNm" type="text" maxlength="24" placeholder="${t('닉네임','Nickname','İsim')}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
       <select id="swRl" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white shrink-0"><option>Tank</option><option>DPS</option><option>Support</option></select>
-      <button onclick="if(el('swNm').value.trim()){swList.push({n:el('swNm').value.trim().slice(0,24),r:el('swRl').value});swList=swList.slice(0,100);safeSave(STORAGE_KEYS.swRoster,swList);pgSw();}" class="tap btn-primary px-3.5 py-2 rounded-xl text-white font-bold shrink-0">+</button>
+      <button onclick="if(el('swNm').value.trim()){swList.push({n:el('swNm').value.trim().slice(0,24),r:el('swRl').value});swList=swList.slice(0,100);safeSave(STORAGE_KEYS.swRoster,swList);showToast(t('로스터에 추가되었습니다.','Added to roster.','Kadroya eklendi.'));pgSw();}" class="tap btn-primary px-3.5 py-2 rounded-xl text-white font-bold shrink-0">+</button>
     </div>
     <div class="space-y-1.5">${swList.map((m,i)=>`<div class="flex justify-between bg-slate-950/90 px-3.5 py-2 rounded-xl border border-slate-800 gap-2"><span class="truncate"><b>[${esc(m.r)}]</b> ${esc(m.n)}</span><button onclick="swList.splice(${i},1);safeSave(STORAGE_KEYS.swRoster,swList);pgSw();" class="text-slate-500 hover:text-rose-400 shrink-0">✕</button></div>`).join('')}</div>
   </div>`;
@@ -1494,17 +1608,81 @@ function cvUtc() {
   if (el('kOut')) el('kOut').innerText = `→ KST ${String(kh).padStart(2,'0')}:${String(m).padStart(2,'0')}${nd}`;
 }
 function pgMac() {
-  const ko = '🐻 [베어 헌트] 참여자 1번 슬롯: 첸코·연우·아마데우스·아마네·마고·비비안만 배치! 병력 비율 10:10:80 필수!';
-  const en = '🐻 [Bear Hunt] Slot 1 Joiners ONLY: Chenko, Yeonwoo, Amadeus, Amane, Margot, Vivian! Ratio 10:10:80!';
-  const tr = '🐻 [Ayı Avı] 1. Yuva SADECE: Chenko, Yeonwoo, Amadeus, Amane, Margot, Vivian! Oran 10:10:80!';
-  el('main').innerHTML = `<div class="card rounded-2xl p-4 space-y-3 text-xs"><h2 class="font-display font-bold text-base text-white">📢 ${t('연맹 공지 원클릭 복사 (KO / EN / TR)','Alliance Announcements (KO / EN / TR)','İttifak Duyuruları (KO / EN / TR)')}</h2><div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2.5 text-slate-300 leading-relaxed"><div>${ko}<br>${en}<br>${tr}</div><div class="grid grid-cols-4 gap-1.5 font-bold"><button onclick="cp(\`${ko}\\n${en}\\n${tr}\`)" class="tap btn-primary py-2 rounded-xl text-white">ALL</button><button onclick="cp(\`${ko}\`)" class="tap py-2 rounded-xl bg-slate-800 text-slate-200">KO</button><button onclick="cp(\`${en}\`)" class="tap py-2 rounded-xl bg-slate-800 text-slate-200">EN</button><button onclick="cp(\`${tr}\`)" class="tap py-2 rounded-xl bg-slate-800 text-slate-200">TR</button></div></div></div>`;
+  const macros = [
+    {
+      id: 'bear',
+      title: t('🐻 베어 헌트 (Bear Hunt) 집결 규칙', '🐻 Bear Hunt Rally Rules', '🐻 Ayı Avı Ralli Kuralları'),
+      ko: '🐻 [베어 헌트] 참여자 1번 슬롯: 첸코·연우·아마데우스·아마네·마고·비비안만 배치! 병력 비율 10:10:80 필수!',
+      en: '🐻 [Bear Hunt] Slot 1 Joiners ONLY: Chenko, Yeonwoo, Amadeus, Amane, Margot, Vivian! Ratio 10:10:80!',
+      tr: '🐻 [Ayı Avı] 1. Yuva SADECE: Chenko, Yeonwoo, Amadeus, Amane, Margot, Vivian! Oran 10:10:80!'
+    },
+    {
+      id: 'kvk',
+      title: t('⚔️ KvK 왕성전 & 22:00 UTC 구조 요청', '⚔️ KvK Castle Battle & 22:00 UTC Triage', '⚔️ KvK Kale Savaşı & 22:00 UTC Kurtarma'),
+      ko: '⚔️ [KvK 왕성전] 10:00 UTC 국경 개방(정찰방지+버프) → 12:00 UTC 왕성 3중 카운터(50:20:30) → 22:00 UTC 구조 요청(의무실 초과 금지, 최대 90% 복구)!',
+      en: '⚔️ [KvK Castle] 10:00 UTC Border Opens (Anti-Scout+Buffs) → 12:00 UTC Triple Counter-Rallies (50:20:30) → 22:00 UTC Triage (Never overflow Infirmary, up to 90% recovery)!',
+      tr: '⚔️ [KvK Kale] 10:00 UTC Sınır Açılışı (Keşif Önleme) → 12:00 UTC 3lü Kontra Ralli (50:20:30) → 22:00 UTC Kurtarma (Reviri taşırmayın, %90a kadar kurtarma)!'
+    },
+    {
+      id: 'sw',
+      title: t('🗡️ 성검 쟁탈전 (Swordland 30vs30) 오더', '🗡️ Swordland Showdown (30v30) Orders', '🗡️ Kılıç Diyarı (30v30) Emirleri'),
+      ko: '🗡️ [성검 쟁탈전] 초반 왕실 마구간(-50% 텔포)→종탑 점령 → 15분 교화홀(+15% 피해) 총력전! 열세 시 [전장 이탈](12분 쿨) 후 빈 거점 최초 점령!',
+      en: '🗡️ [Swordland] Rush Royal Stables (-50% TP) → Bell Tower → 15m Hall (+15% Dmg)! If outmatched, use [Leave Battlefield] (12m CD) to free-heal and snipe First-Control Relics!',
+      tr: '🗡️ [Kılıç Diyarı] Önce Kraliyet Ahırı (-50% Işınlanma) → Çan Kulesi → 15 dk Salon (+15% Hasar)! Zayıf kalırsanız [Savaş Alanından Ayrıl] (12 dk) ile iyileşip boş binaları alın!'
+    },
+    {
+      id: 'vik',
+      title: t('🪓 바이킹 약탈 20웨이브 3대 수칙', '🪓 Viking Vengeance 20-Wave Rules', '🪓 Viking İntikamı 20 Dalga Kuralları'),
+      ko: '🪓 [바이킹 약탈] ① 본인 성 병력 100% 동료 성 파병(보병 위주) ② 20웨이브 종료 전 치료 절대 금지 ③ 7·14·17 온라인 지원 / 10·20 HQ 방패 보병 수비!',
+      en: '🪓 [Viking Vengeance] ① Empty city 100% to reinforce allies (Infantry-heavy) ② NO healing before Wave 20 ③ Reinforce online allies on Waves 7/14/17 & garrison HQ on 10/20!',
+      tr: '🪓 [Viking İntikamı] ① Şehri %100 boşaltıp müttefiklere destek atın ② 20. dalga bitmeden iyileştirme YASAK ③ 7/14/17 çevrimiçi üyelere, 10/20 İttifak Merkezine destek atın!'
+    }
+  ];
+
+  el('main').innerHTML = `
+  <div class="card rounded-2xl p-4 space-y-3 text-xs">
+    <div class="flex items-center justify-between">
+      <h2 class="font-display font-bold text-base text-white">📢 ${t('연맹 공지 원클릭 복사 (4종 · KO / EN / TR)','Alliance Announcements (4 Presets · KO / EN / TR)','İttifak Duyuruları (4 Şablon · KO / EN / TR)')}</h2>
+      <span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">${APP_VERSION}</span>
+    </div>
+    <div class="space-y-2.5">
+      ${macros.map(m => `
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2 text-slate-300 leading-relaxed">
+          <div class="font-bold text-amber-300 text-xs">${m.title}</div>
+          <div class="text-[11px] space-y-1 text-slate-300">
+            <div>${esc(m.ko)}</div>
+            <div class="text-slate-400">${esc(m.en)}</div>
+            <div class="text-slate-400">${esc(m.tr)}</div>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 font-bold pt-1">
+            <button onclick="cpMacro('${m.id}','all')" class="tap btn-primary py-1.5 rounded-xl text-white">ALL</button>
+            <button onclick="cpMacro('${m.id}','ko')" class="tap py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200">KO</button>
+            <button onclick="cpMacro('${m.id}','en')" class="tap py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200">EN</button>
+            <button onclick="cpMacro('${m.id}','tr')" class="tap py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200">TR</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    ${renderSnapshotFooter()}
+  </div>`;
+  window._ksMacros = macros;
+}
+
+function cpMacro(id, mode) {
+  const m = (window._ksMacros || []).find(x => x.id === id);
+  if (!m) return;
+  if (mode === 'all') cp(`${m.ko}
+${m.en}
+${m.tr}`);
+  else cp(m[mode]);
 }
 function pgNotes() {
   const logs = [
-    [`${APP_VERSION} (Current)`,'2026-12-16',t('KINGSHOT.GG 전술 레이더 HUD 스타일 & 3단 대시보드 레이아웃 개편: 우측 상단 회전 왕관 레이더 SVG와 코너 HUD 브래킷이 적용된 와이드 히어로 섹션, 모드 전환 세그먼트 칩(유저/왕국 · 지휘관/티어 · KvK/전술), 네온 글로우 검색바 및 하단 3단 대시보드(실시간 지휘관 S+/S/A 티어표 · 인기 전략 공략 · 일일 숙제/크로스플레이 백업) 적용','KINGSHOT.GG Tactical Radar HUD & 3-Column Dashboard Redesign: Added rotating crown radar SVG & corner HUD brackets in the hero section, segmented mode pills, neon crimson search box, and 3-column dashboard cards (Live Commander Tier List, Popular Guides, Daily Status & Cross-Play Backup)','KINGSHOT.GG Taktik Radar HUD ve 3 Sütunlu Kontrol Paneli Yenilemesi: Dönen taç radarı SVG, köşe HUD çerçeveleri, mod seçici düğmeler, neon arama çubuğu ve 3 sütunlu gösterge paneli uygulandı')],
+    [`${APP_VERSION} (Current)`,'2026-12-16',t('v1.0.0 정식 오픈 직전 최종 품질 고도화 패치: 연맹 공지 생성기(pgMac)를 기존 베어 헌트 단일 문구에서 4대 핵심 이벤트(베어 헌트 · KvK 왕성전 · 성검 쟁탈전 · 바이킹 약탈) 3개국어(KO/EN/TR) 원클릭 복사 보드로 확장하고, 전체 인라인 onclick 핸들러를 안전한 데이터 조회(cpMacro) 방식으로 전환했습니다.','Pre-Launch Final Quality Polish (before Dec 21 v1.0.0): Expanded Alliance Announcements (pgMac) from a single Bear Hunt macro to 4 full trilingual (KO/EN/TR) presets (Bear Hunt, KvK Castle Battle, Swordland Showdown, Viking Vengeance) and refactored inline onclick handlers to safe ID-based lookups.','v1.0.0 Resmi Açılış Öncesi Son Kalite Yaması: İttifak Duyuruları 4 tam 3 dilli (KO/EN/TR) şablona (Ayı Avı, KvK Kale Savaşı, Kılıç Diyarı, Viking İntikamı) genişletildi ve satır içi tıklama işleyicileri güvenli veri aramasına dönüştürüldü.')],
+    [`${APP_VERSION} (Current)`,'2026-12-16',t('전술 레이더 HUD 텔레메트리 & 비침습 토스트 피드백 개편: 히어로 레이더 SVG 내 비콘 펄스 애니메이션과 스캔라인 텍스처를 추가하고, 히어로 섹션 하단에 4단 실시간 전술 텔레메트리 리본(DB 동기화 상태 · 일일 숙제 진행도 · 누적 전투 승률 · 활성 선물 코드)을 신설했습니다. 또한 클립보드 복사·백업·저장을 가로막던 브라우저 alert() 창을 제거하고 하단 비침습 토스트 배너로 교체했습니다.','Tactical Radar HUD Telemetry & Non-Blocking Toast Feedback: Added pulsing radar beacons and subtle HUD scanlines in the hero section, a 4-KPI Tactical Telemetry Ribbon (DB Sync Status, Daily Progress, Battle Winrate, Active Gift Codes), and replaced blocking alert() popups with a non-blocking bottom toast notification.','Taktik Radar HUD Telemetrisi ve Kesintisiz Bildirimler: Kahraman bölümüne radar işaretleri, 4 göstergeli Taktik Telemetri Şeridi (DB Durumu, Günlük Görevler, Savaş Kazanma %, Aktif Kodlar) eklendi ve kesintili uyarı pencereleri yerine alt bildirim çubuğu getirildi.')],
+    ['v0.9.5','2026-12-16',t('KINGSHOT.GG 전술 레이더 HUD 스타일 & 3단 대시보드 레이아웃 개편: 우측 상단 회전 왕관 레이더 SVG와 코너 HUD 브래킷이 적용된 와이드 히어로 섹션, 모드 전환 세그먼트 칩, 네온 글로우 검색바 및 하단 3단 대시보드 적용','KINGSHOT.GG Tactical Radar HUD & 3-Column Dashboard Redesign: Added rotating crown radar SVG & corner HUD brackets in the hero section, segmented mode pills, neon crimson search box, and 3-column dashboard cards','KINGSHOT.GG Taktik Radar HUD ve 3 Sütunlu Kontrol Paneli Yenilemesi: Dönen taç radarı SVG, köşe HUD çerçeveleri, mod seçici düğmeler, neon arama çubuğu ve 3 sütunlu gösterge paneli uygulandı')],
     ['v0.9.3 ~ v0.9.4','2026-12-16',t('최종 감사 & 모바일 폴리싱 패치: 전체 18개 탭 입력값 범위 클램핑(clampNum/sanitizeRatio) 적용, 모바일 360px 뷰포트 가로 스크롤 원천 차단 및 iOS Safe-Area 하단 독 여백 보강, 글래스 입체 카드 스타일 적용','Final Audit & Mobile Polish: Added numeric/ratio input clamping across all 18 modules, locked 360px mobile viewport against horizontal overflow, added iOS Safe-Area bottom dock padding, and glass-elevated cards','Son Kontrol ve Mobil İyileştirme: Tüm 18 modülde giriş doğrulaması, 360px mobil yatay kaydırma kilidi ve iOS Safe-Area alt menü boşluğu eklendi')],
-    ['v0.9.1 ~ v0.9.2','2026-12-12',t('단일 버전 상수(APP_VERSION) 일원화, localStorage 예외 처리(safeLoad/safeSave) 및 JSON 내보내기·불러오기 백업 기능, XSS 보안 이스케이프(esc), 선물 코드 인라인 입력·필터링 UI 개편','Unified APP_VERSION constants, try-catch localStorage wrappers, JSON Export/Import backup, XSS HTML escaping (esc), and inline gift code input UI','Birleştirilmiş APP_VERSION sabiti, JSON Dışa/İçe Aktarma yedekleme, XSS koruması ve satır içi hediye kodu girişi eklendi')],
-    ['v0.1.0 ~ v0.9.0','2026-12-11',t('Supabase 공용 DB 실시간 직통 조회 + 공기계 Scriptable 릴레이 워커(lookup_queue) 통합, UTC 00:00 일일 숙제 트래커, 3개국어(KO|EN|TR) 100% 현지화, 비공개 조회 모드, 신비한 시련 6대 구역 및 주간 소탕 계산기 구축','Integrated live Supabase DB lookup + iOS Scriptable Relay Worker, Daily Routine Tracker, 100% KO/EN/TR localization, privacy-first lookup mode, and Mystic Trial 6 zones & Raid calc','Canlı Supabase DB sorgulama, iOS Röle Sunucusu entegrasyonu, Günlük Görev Takipçisi, %100 KO/EN/TR çeviri ve Mistik Sınav 6 bölge hesaplayıcı eklendi')]
+    ['v0.1.0 ~ v0.9.2','2026-12-12',t('Supabase 공용 DB 실시간 직통 조회 + 공기계 Scriptable 릴레이 워커(lookup_queue) 통합, JSON 백업/복원, XSS 보안 이스케이프, UTC 00:00 일일 숙제 트래커, 3개국어(KO|EN|TR) 현지화 구축','Integrated live Supabase DB lookup + iOS Scriptable Relay Worker, JSON Backup/Restore, XSS protection, Daily Routine Tracker, and 100% KO/EN/TR localization','Canlı Supabase DB sorgulama, iOS Röle Sunucusu entegrasyonu, JSON Yedekleme, Günlük Görev Takipçisi ve %100 KO/EN/TR çeviri eklendi')]
   ];
   el('main').innerHTML = `<div class="card rounded-2xl p-4 space-y-2.5 text-xs"><div class="flex justify-between items-center"><h2 class="font-display font-bold text-base text-white">📋 ${t(`전체 개발자 노트 (v0.1.0 ~ ${APP_VERSION})`,`Full Changelog (v0.1.0 ~ ${APP_VERSION})`,`Geliştirici Notları (v0.1.0 ~ ${APP_VERSION})`)}</h2><span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-mono-code font-bold shrink-0">${APP_VERSION}</span></div>${logs.map(([v,d,b],i)=>`<div class="bg-slate-950/90 border ${i===0?'border-amber-500/45':'border-slate-800'} rounded-xl p-3.5"><div class="flex justify-between font-mono-code"><b class="${i===0?'text-amber-300':'text-rose-300'}">${v}</b><span class="text-slate-400">${d}</span></div><p class="text-slate-300 mt-1.5 leading-relaxed">${b}</p></div>`).join('')}</div>`;
 }
