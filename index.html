@@ -3596,7 +3596,7 @@ function pgHome() {
       </div>
     </section>
 
-    <!-- 4. ALL 18 TACTICAL TOOLS & JSON BACKUP BAR (MULTI-LINE WRAP · ZERO ELLIPSIS CLIPPING) -->
+    <!-- 4. ALL 19 TACTICAL TOOLS & JSON BACKUP BAR (MULTI-LINE WRAP · ZERO ELLIPSIS CLIPPING) -->
     <section class="card rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <span class="font-display font-bold text-xs sm:text-sm text-white leading-snug">🧭 ${t('전체 전술 도구 바로가기 (19종)','All Tactical Tools (19 Modules)','Tüm Taktik Araçları (19 Modül)')}</span>
@@ -3858,7 +3858,7 @@ async function doSearch() {
       const kStr = rawQ.slice(1).trim();
       if (!/^\d{1,5}$/.test(kStr)) {
         el('sCards').innerHTML = '';
-        el('sMsg').innerHTML = uiErrorBox(t('유효한 왕국 번호(1~99999)를 입력해 주세요. (예: #2107)', 'Enter a valid kingdom number (1–99999, e.g. #2107).', 'Geçerli bir krallık numarası girin (1–99999).'));
+        el('sMsg').innerHTML = uiErrorBox(t('유효한 왕국 번호(1~99999)를 입력해 주세요. (예: #1001)', 'Enter a valid kingdom number (1–99999, e.g. #1001).', 'Geçerli bir krallık numarası girin (1–99999).'));
         return;
       }
       const k = parseInt(kStr, 10);
