@@ -70,7 +70,7 @@
     .font-display { font-family: 'Syne', 'Pretendard', sans-serif; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* KINGSHOT v0.9.11 Tactical HUD Surfaces & Design System */
+    /* KINGSHOT v0.9.12 Tactical HUD Surfaces & Design System */
     .card {
       background: linear-gradient(170deg, rgba(24, 15, 19, 0.95) 0%, rgba(13, 8, 11, 0.98) 100%);
       backdrop-filter: blur(16px);
@@ -181,16 +181,16 @@
 </head>
 <body>
 
-  <!-- TOP COMMAND HEADER (v0.9.11 TACTICAL HUD · iOS SAFE-AREA) -->
+  <!-- TOP COMMAND HEADER (v0.9.12 TACTICAL HUD · iOS SAFE-AREA · 360PX FIT) -->
   <header role="banner" class="sticky top-0 z-40 bg-[#070406]/95 backdrop-blur-xl border-b border-white/[0.08] shadow-lg shadow-black/75 safe-top-header">
-    <div class="max-w-7xl mx-auto px-3.5 py-2 flex items-center justify-between gap-2">
-      <!-- Left: Red Crown + KINGSHOT + v0.9.11 Pill -->
-      <button onclick="go('home')" aria-label="KINGSHOT Home" class="tap flex items-center gap-2 min-w-0 text-left group">
-        <svg class="w-6 h-6 text-rose-500 shrink-0 drop-shadow-[0_0_8px_rgba(244,63,94,0.6)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 sm:gap-2">
+      <!-- Left: Red Crown + KINGSHOT + v0.9.12 Pill (Never Clipped on 360px) -->
+      <button onclick="go('home')" aria-label="KINGSHOT Home" class="tap flex items-center gap-1.5 sm:gap-2 shrink-0 text-left group">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-rose-500 shrink-0 drop-shadow-[0_0_8px_rgba(244,63,94,0.6)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M3 17h18v2H3v-2zm0-9l4.5 4L12 6l4.5 6L21 8l-1.5 7h-15L3 8z"/>
         </svg>
-        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-rose-500">KINGSHOT</span>
-        <span id="hdrVerBadge" class="px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/45 text-rose-300 font-mono-code text-[11px] font-bold shrink-0">v0.9.12</span>
+        <span class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-rose-500 whitespace-nowrap">KINGSHOT</span>
+        <span id="hdrVerBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/45 text-rose-300 font-mono-code text-[10px] sm:text-[11px] font-bold shrink-0 whitespace-nowrap">v0.9.12</span>
       </button>
 
       <!-- Desktop Primary Links -->
@@ -204,15 +204,15 @@
       </nav>
 
       <!-- Right: Accessible Pill Language Switcher (KO / EN / TR) + Tactical AI Trigger -->
-      <div class="flex items-center gap-2 shrink-0">
-        <div role="group" aria-label="Language Switcher" class="inline-flex items-center bg-[#120b0e] border border-white/15 rounded-full p-1 text-[11px] font-mono-code font-bold">
-          <button onclick="setLang('ko')" id="lKo" aria-label="한국어" class="tap-compact px-2.5 py-1 rounded-full transition">KO</button>
-          <span class="text-slate-600 text-[10px]" aria-hidden="true">/</span>
-          <button onclick="setLang('en')" id="lEn" aria-label="English" class="tap-compact px-2.5 py-1 rounded-full transition">EN</button>
-          <span class="text-slate-600 text-[10px]" aria-hidden="true">/</span>
-          <button onclick="setLang('tr')" id="lTr" aria-label="Türkçe" class="tap-compact px-2.5 py-1 rounded-full transition">TR</button>
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div role="group" aria-label="Language Switcher" class="inline-flex items-center bg-[#120b0e] border border-white/15 rounded-full p-0.5 sm:p-1 text-[10px] sm:text-[11px] font-mono-code font-bold">
+          <button onclick="setLang('ko')" id="lKo" aria-label="한국어" class="tap-compact px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full transition">KO</button>
+          <span class="text-slate-600 text-[9px] sm:text-[10px]" aria-hidden="true">/</span>
+          <button onclick="setLang('en')" id="lEn" aria-label="English" class="tap-compact px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full transition">EN</button>
+          <span class="text-slate-600 text-[9px] sm:text-[10px]" aria-hidden="true">/</span>
+          <button onclick="setLang('tr')" id="lTr" aria-label="Türkçe" class="tap-compact px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full transition">TR</button>
         </div>
-        <button onclick="go('ai')" aria-label="Tactical AI Assistant" title="Tactical AI" class="tap w-10 h-10 rounded-full bg-[#140c10] border border-white/15 hover:border-rose-400/60 flex items-center justify-center text-slate-200 transition">
+        <button onclick="go('ai')" aria-label="Tactical AI Assistant" title="Tactical AI" class="tap w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#140c10] border border-white/15 hover:border-rose-400/60 flex items-center justify-center text-slate-200 transition shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
           </svg>
@@ -261,7 +261,7 @@
     <span id="toastMsg" class="truncate"></span>
   </div>
 
-  <!-- ALL-TOOLS SLIDE DRAWER (18 MODULES · ACCESSIBLE DIALOG) -->
+  <!-- ALL-TOOLS SLIDE DRAWER (20 MODULES · ACCESSIBLE DIALOG) -->
   <div id="drawer" role="dialog" aria-modal="true" aria-labelledby="drwTitle" class="fixed inset-0 z-50 hidden">
     <div onclick="closeDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
     <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[88vw] bg-[#0d070a] border-l border-rose-500/35 p-4 overflow-y-auto scroll-touch space-y-3 shadow-2xl safe-top-header safe-bottom-dock">
@@ -286,7 +286,7 @@
 
 <script>
 // =========================================================================
-// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v0.9.11)
+// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v0.9.12)
 // =========================================================================
 const APP_VERSION = "v0.9.12";
 const APP_SHORT_VER = "9.12";
@@ -422,7 +422,7 @@ function uiErrorBox(msg, retryFn = '') {
 
 
 // =========================================================================
-// SECTION 2B: STANDARDIZED BATTLE LOG & ROSTER ENGINE (v0.9.11)
+// SECTION 2B: STANDARDIZED BATTLE LOG & ROSTER ENGINE (v0.9.12)
 // =========================================================================
 let privacyMaskMode = false;
 
@@ -1330,8 +1330,8 @@ function setLang(l) {
     if (b) {
       b.setAttribute('aria-pressed', k === l ? 'true' : 'false');
       b.className = k === l
-        ? 'tap-compact px-2.5 py-1 rounded-full bg-rose-600/35 text-white font-extrabold ring-1 ring-rose-400/40'
-        : 'tap-compact px-2.5 py-1 rounded-full text-slate-400 hover:text-slate-200';
+        ? 'tap-compact px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-rose-600/35 text-white font-extrabold ring-1 ring-rose-400/40'
+        : 'tap-compact px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-slate-400 hover:text-slate-200';
     }
   });
   if (el('subBackHomeTxt')) el('subBackHomeTxt').innerText = t('홈','Home','Ana');
@@ -1715,7 +1715,7 @@ function resetHeroPortraits() {
 
 
 // =========================================================================
-// SECTION 6B: STANDARDIZED GAME DATABASE & HERO ROSTER SCHEMA (v0.9.11)
+// SECTION 6B: STANDARDIZED GAME DATABASE & HERO ROSTER SCHEMA (v0.9.12)
 // Principle: Strictly verified data only; unverified fields remain null/[]
 // =========================================================================
 const KINGSHOT_GAME_DB = {
@@ -2373,7 +2373,7 @@ function exportGameDbJson() {
 
 
 // =========================================================================
-// SECTION 6C: STRUCTURED STRATEGY & GUIDE SYSTEM (v0.9.11 · 8 CATEGORIES)
+// SECTION 6C: STRUCTURED STRATEGY & GUIDE SYSTEM (v0.9.12 · 8 CATEGORIES)
 // =========================================================================
 const GUIDE_CATEGORIES = [
   { id: 'mystic',   ic: '🏛️', ko: '신비한 시련', en: 'Mystic Trial',   tr: 'Mistik Sınav' },
@@ -2967,7 +2967,7 @@ function pgGuides() {
               ${renderVerificationBadge(g.id)}
             </div>
             <div class="flex items-center gap-1">
-              <button onclick="openReportFromGuide('${esc(g.title.ko)}')" class="tap-compact px-2 py-1 rounded-lg bg-slate-900 hover:bg-amber-950/50 border border-slate-700 text-[11px] text-amber-300 font-semibold">🚨 ${t('오류제보','Report','Bildir')}</button>
+              <button data-title="${esc(g.title.ko)}" onclick="openReportFromGuide(this.dataset.title)" class="tap-compact px-2 py-1 rounded-lg bg-slate-900 hover:bg-amber-950/50 border border-slate-700 text-[11px] text-amber-300 font-semibold">🚨 ${t('오류제보','Report','Bildir')}</button>
               <button onclick="if(requireAdmin())openGuideEditor('${g.id}')" class="tap-compact px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-300 font-semibold">✏️ ${t('수정','Edit','Düzenle')}</button>
             </div>
           </div>
@@ -3018,7 +3018,7 @@ function pgGuides() {
 
 
 // =========================================================================
-// SECTION 6D: UNIFIED I18N KEYS, TRANSLATION AUDITOR & UNIFIED SEARCH (v0.9.11)
+// SECTION 6D: UNIFIED I18N KEYS, TRANSLATION AUDITOR & UNIFIED SEARCH (v0.9.12)
 // =========================================================================
 const I18N_KEYS = {
   'nav.home':             { ko: '홈', en: 'Home', tr: 'Ana' },
@@ -3599,7 +3599,7 @@ function pgHome() {
     <!-- 4. ALL 18 TACTICAL TOOLS & JSON BACKUP BAR (MULTI-LINE WRAP · ZERO ELLIPSIS CLIPPING) -->
     <section class="card rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between gap-2">
-        <span class="font-display font-bold text-xs sm:text-sm text-white leading-snug">🧭 ${t('전체 전술 도구 바로가기 (18종)','All Tactical Tools (18 Modules)','Tüm Taktik Araçları (18 Modül)')}</span>
+        <span class="font-display font-bold text-xs sm:text-sm text-white leading-snug">🧭 ${t('전체 전술 도구 바로가기 (19종)','All Tactical Tools (19 Modules)','Tüm Taktik Araçları (19 Modül)')}</span>
         <div class="flex gap-1.5 shrink-0">
           <button onclick="exportBackupJson()" class="tap px-2.5 py-1 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-bold">📤 ${t('백업','Export','Yedek')}</button>
           <label class="tap px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold cursor-pointer flex items-center">
@@ -3626,7 +3626,7 @@ function pgHome() {
 // SECTION 8: SUB-PAGES (SEARCH, DAILY, KVK, MYSTIC, CALC, BATTLE, ETC.)
 // =========================================================================
 
-/* 1. UNIFIED MULTILINGUAL SEARCH + LIVE PLAYER DB + GIFT CODES (v0.9.11) */
+/* 1. UNIFIED MULTILINGUAL SEARCH + LIVE PLAYER DB + GIFT CODES (v0.9.12) */
 function onUnifiedSearchInput(val) {
   unifiedSearchQuery = val;
   renderUnifiedSearchBox();
@@ -4251,7 +4251,7 @@ function calcKvK() {
       <div class="bg-slate-950 rounded-xl py-2 border border-slate-800 min-w-0 px-1"><span class="text-slate-400 text-[10px] block leading-tight">${t('D3 펫','D3 Pets','G3 Pet')}</span><b class="text-white block mt-0.5 break-all">${dt[3].toLocaleString()}</b></div>
       <div class="bg-slate-950 rounded-xl py-2 border border-slate-800 min-w-0 px-1"><span class="text-slate-400 text-[10px] block leading-tight">${t('D4~5 영웅','D4–5 Hero','G4–5 Kahraman')}</span><b class="text-emerald-300 block mt-0.5 break-all">${dt[4].toLocaleString()}</b></div>
     </div>
-    <button onclick="cp('${shareStr}')" class="tap btn-primary w-full py-2 rounded-xl text-white font-bold text-xs">📋 ${t('연맹 공유용 점수 요약 복사','Copy Score Summary for Alliance','İttifak İçin Puan Özetini Kopyala')}</button>`;
+    <button data-copy="${esc(shareStr)}" onclick="cp(this.dataset.copy)" class="tap btn-primary w-full py-2 rounded-xl text-white font-bold text-xs">📋 ${t('연맹 공유용 점수 요약 복사','Copy Score Summary for Alliance','İttifak İçin Puan Özetini Kopyala')}</button>`;
 }
 
 /* 4. MYSTIC TRIAL (ALL 6 ZONES) & VIKINGS */
@@ -4507,7 +4507,7 @@ function calcRt() {
     <div class="flex justify-between font-mono-code"><span class="text-amber-300">🐎 ${t('기병','Cavalry','Süvari')} (${rCav}%)</span><b class="text-white text-sm">${cav.toLocaleString()}</b></div>
     <div class="flex justify-between font-mono-code"><span class="text-rose-300">🏹 ${t('궁병','Marksman','Nişancı')} (${rArc}%)</span><b class="text-white text-sm">${arc.toLocaleString()}</b></div>
     ${sq > 1 ? `<div class="pt-2 border-t border-slate-800 text-[11px] font-mono-code text-slate-300 flex justify-between"><span>📦 ${sq}${t('부대 총합',' Squads Total',' Birlik Toplamı')} (${(cap*sq).toLocaleString()}):</span><b class="text-amber-300">${totInf.toLocaleString()} / ${totCav.toLocaleString()} / ${totArc.toLocaleString()}</b></div>` : ''}
-    <button onclick="cp('${txt}')" class="tap btn-primary w-full mt-2 py-2.5 rounded-xl text-white font-bold font-sans">📋 ${t('편성 복사','Copy Formation','Dizilimi Kopyala')}</button>`;
+    <button data-copy="${esc(txt)}" onclick="cp(this.dataset.copy)" class="tap btn-primary w-full mt-2 py-2.5 rounded-xl text-white font-bold font-sans">📋 ${t('편성 복사','Copy Formation','Dizilimi Kopyala')}</button>`;
 }
 
 function calcSp() {
@@ -4519,7 +4519,7 @@ function calcSp() {
   el('spOut').innerHTML = `
     <div>⏩ ${t('총 보유 가속:','Total Speedup:','Toplam Hızlandırma:')} <b class="text-amber-300">${mins.toLocaleString()} min (${days} days)</b></div>
     <div>⚔️ ${t('KvK 준비 점수 환산 (×30):','KvK Prep Points (×30):','KvK Puan Karşılığı (×30):')} <b class="text-emerald-300">${kvkPts.toLocaleString()} pts</b></div>
-    <button onclick="cp('${txt}')" class="tap w-full mt-1 py-2 rounded-xl bg-amber-500/20 border border-amber-400/45 text-amber-200 font-bold font-sans text-xs">📋 ${t('가속 요약 복사','Copy Speedup Summary','Özeti Kopyala')}</button>`;
+    <button data-copy="${esc(txt)}" onclick="cp(this.dataset.copy)" class="tap w-full mt-1 py-2 rounded-xl bg-amber-500/20 border border-amber-400/45 text-amber-200 font-bold font-sans text-xs">📋 ${t('가속 요약 복사','Copy Speedup Summary','Özeti Kopyala')}</button>`;
 }
 
 function calcMc() {
@@ -4556,7 +4556,7 @@ function calcMc() {
     <div>⏱️ ${t('A 실제 도착 시간:','Squad A Actual Time:','A Gerçek Varış Süresi:')} <b class="text-sky-300">${realSec}s</b></div>
     <div>⚡ ${t('25% 행군가속 1회:','1x 25% March Speedup:','1x %25 Hızlandırma:')} <b class="text-amber-300">${hit25}s</b> • ${t('50% 가속 1회:','1x 50% Speedup:','1x %50 Hızlandırma:')} <b class="text-emerald-300">${hit50}s</b></div>
     ${syncHtml}
-    <button onclick="cp('${txt}')" class="tap w-full mt-1 py-2 rounded-xl bg-sky-500/20 border border-sky-400/45 text-sky-200 font-bold font-sans text-xs">📋 ${t('행군 시간 복사','Copy March Timer','Süreyi Kopyala')}</button>`;
+    <button data-copy="${esc(txt)}" onclick="cp(this.dataset.copy)" class="tap w-full mt-1 py-2 rounded-xl bg-sky-500/20 border border-sky-400/45 text-sky-200 font-bold font-sans text-xs">📋 ${t('행군 시간 복사','Copy March Timer','Süreyi Kopyala')}</button>`;
 }
 
 /* 6. BATTLE LOG & KVK TRIAGE / INFIRMARY RECOVERY CALCULATOR */
@@ -4600,7 +4600,7 @@ function calcTriage() {
       ? `<div class="text-[11px] text-rose-300 font-bold leading-snug">🚨 ${t(`의무실 수용량 초과 경고: ${overflow.toLocaleString()}기가 의무실 한도를 초과해 추가 사망 위험이 있습니다!`, `Infirmary Overflow Warning: ${overflow.toLocaleString()} troops exceed Infirmary capacity!`, `Revir Taşma Uyarısı: ${overflow.toLocaleString()} birlik revir kapasitesini aşıyor!`)}</div>`
       : `<div class="text-[11px] text-emerald-300">✅ ${t('의무실 수용량 이내 안전 (초과 손실 0)', 'Within Infirmary capacity (0 overflow)', 'Revir kapasitesi dahilinde güvenli')}</div>`
     }
-    <button onclick="cp('${summary}')" class="tap w-full py-2 rounded-xl bg-emerald-600/25 border border-emerald-400/45 text-emerald-200 font-bold text-xs">📋 ${t('복구 계산 결과 복사','Copy Triage Summary','Kurtarma Özetini Kopyala')}</button>`;
+    <button data-copy="${esc(summary)}" onclick="cp(this.dataset.copy)" class="tap w-full py-2 rounded-xl bg-emerald-600/25 border border-emerald-400/45 text-emerald-200 font-bold text-xs">📋 ${t('복구 계산 결과 복사','Copy Triage Summary','Kurtarma Özetini Kopyala')}</button>`;
 }
 
 let bFilterEv = 'ALL';
@@ -4958,7 +4958,7 @@ function calcBr() {
     <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-300">
       🏹 <b>10:10:80 (${cap.toLocaleString()}):</b> <span class="text-sky-300">Inf ${inf.toLocaleString()}</span> / <span class="text-amber-300">Cav ${cav.toLocaleString()}</span> / <span class="text-rose-300">Arc ${arc.toLocaleString()}</span>
     </div>
-    <button onclick="cp('${copyTxt}')" class="tap btn-primary w-full mt-1 py-2 rounded-xl text-white font-bold font-sans text-xs">📋 ${t('베어 헌트 주기 & 편성 복사','Copy Bear Schedule & Squad','Ayı Avı Planını Kopyala')}</button>`;
+    <button data-copy="${esc(copyTxt)}" onclick="cp(this.dataset.copy)" class="tap btn-primary w-full mt-1 py-2 rounded-xl text-white font-bold font-sans text-xs">📋 ${t('베어 헌트 주기 & 편성 복사','Copy Bear Schedule & Squad','Ayı Avı Planını Kopyala')}</button>`;
 }
 
 let swSearchQuery = '';
@@ -5285,7 +5285,7 @@ function calcFac() {
       <span class="text-slate-300 font-sans">⏳ ${t('15분 수성 점령 확정 시각:','15-Min Ownership Lock Time:','15 Dk Sahiplik Kilidi:')}</span>
       <b class="text-amber-300">${lockUtc} UTC <span class="text-slate-400 text-[11px]">(${lockKst} KST)</span></b>
     </div>
-    <button onclick="cp('${copyTxt}')" class="tap btn-primary w-full mt-1 py-2 rounded-xl text-white font-bold font-sans text-xs">📋 ${t('시설 점령 브리핑 복사','Copy Facility Briefing','Tesis Brifingini Kopyala')}</button>`;
+    <button data-copy="${esc(copyTxt)}" onclick="cp(this.dataset.copy)" class="tap btn-primary w-full mt-1 py-2 rounded-xl text-white font-bold font-sans text-xs">📋 ${t('시설 점령 브리핑 복사','Copy Facility Briefing','Tesis Brifingini Kopyala')}</button>`;
 }
 
 function pgFac() {
