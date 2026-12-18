@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>KINGSHOT v0.9.13 — Minimal Dark Strategy Portal</title>
+  <title>KINGSHOT v0.9.14 — Minimal Dark Strategy Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -68,7 +68,7 @@
     .font-display { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.025em; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* KINGSHOT v0.9.13 Minimal Dark Portal Surfaces (OP.GG / Linear / Discord style) */
+    /* KINGSHOT v0.9.14 Minimal Dark Portal Surfaces (OP.GG / Linear / Discord style) */
     .card {
       background: #121216;
       backdrop-filter: blur(12px);
@@ -179,16 +179,16 @@
 </head>
 <body>
 
-  <!-- TOP COMMAND HEADER (v0.9.13 MINIMAL DARK HUD · iOS SAFE-AREA · 360PX FIT) -->
+  <!-- TOP COMMAND HEADER (v0.9.14 MINIMAL DARK HUD · iOS SAFE-AREA · 360PX FIT) -->
   <header role="banner" class="sticky top-0 z-40 bg-[#09090b]/95 backdrop-blur-xl border-b border-white/[0.08] shadow-lg shadow-black/75 safe-top-header">
     <div class="max-w-7xl mx-auto px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 sm:gap-2">
-      <!-- Left: Red Crown + KINGSHOT + v0.9.13 Pill (Never Clipped on 360px) -->
+      <!-- Left: Red Crown + KINGSHOT + v0.9.14 Pill (Never Clipped on 360px) -->
       <button onclick="go('home')" aria-label="KINGSHOT Home" class="tap flex items-center gap-1.5 sm:gap-2 shrink-0 text-left group">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 text-rose-500 shrink-0 drop-shadow-[0_0_8px_rgba(244,63,94,0.6)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M3 17h18v2H3v-2zm0-9l4.5 4L12 6l4.5 6L21 8l-1.5 7h-15L3 8z"/>
         </svg>
         <span class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-rose-500 whitespace-nowrap">KINGSHOT</span>
-        <span id="hdrVerBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/45 text-rose-300 font-mono-code text-[10px] sm:text-[11px] font-bold shrink-0 whitespace-nowrap">v0.9.13</span>
+        <span id="hdrVerBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/45 text-rose-300 font-mono-code text-[10px] sm:text-[11px] font-bold shrink-0 whitespace-nowrap">v0.9.14</span>
       </button>
 
       <!-- Desktop Primary Links -->
@@ -240,7 +240,7 @@
         <div class="card-red rounded-2xl p-4 sticky top-28 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-display font-bold text-sm text-rose-300">🤖 Tactical AI</span>
-            <span id="pcAiVerBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/30 text-rose-200 font-bold">v0.9.13</span>
+            <span id="pcAiVerBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/30 text-rose-200 font-bold">v0.9.14</span>
           </div>
           <div id="pcAiLog" class="h-64 overflow-y-auto scroll-touch space-y-2.5 text-xs pr-1 leading-relaxed"></div>
           <div id="pcAiChips" class="flex flex-wrap gap-1.5"></div>
@@ -264,7 +264,7 @@
     <div onclick="closeDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
     <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[88vw] bg-[#0d070a] border-l border-rose-500/35 p-4 overflow-y-auto scroll-touch space-y-3 shadow-2xl safe-top-header safe-bottom-dock">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <span id="drwTitle" class="font-display font-extrabold text-sm text-white">KINGSHOT v0.9.13</span>
+        <span id="drwTitle" class="font-display font-extrabold text-sm text-white">KINGSHOT v0.9.14</span>
         <button onclick="closeDrawer()" aria-label="Close Menu" class="tap px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-bold">✕</button>
       </div>
       <div id="drwMenu" class="space-y-1.5"></div>
@@ -299,10 +299,10 @@
 
 <script>
 // =========================================================================
-// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v0.9.13)
+// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v0.9.14)
 // =========================================================================
-const APP_VERSION = "v0.9.13";
-const APP_SHORT_VER = "9.13";
+const APP_VERSION = "v0.9.14";
+const APP_SHORT_VER = "9.14";
 const DATA_SNAPSHOT_DATE = "2026-12-18";
 
 const SUPA_URL = "https://soyodukrsykhgsufwtth.supabase.co";
@@ -435,7 +435,7 @@ function uiErrorBox(msg, retryFn = '') {
 
 
 // =========================================================================
-// SECTION 2B: STANDARDIZED BATTLE LOG & ROSTER ENGINE (v0.9.13)
+// SECTION 2B: STANDARDIZED BATTLE LOG & ROSTER ENGINE (v0.9.14)
 // =========================================================================
 let privacyMaskMode = false;
 
@@ -1728,7 +1728,7 @@ function resetHeroPortraits() {
 
 
 // =========================================================================
-// SECTION 6B: STANDARDIZED GAME DATABASE & HERO ROSTER SCHEMA (v0.9.13)
+// SECTION 6B: STANDARDIZED GAME DATABASE & HERO ROSTER SCHEMA (v0.9.14)
 // Principle: Strictly verified data only; unverified fields remain null/[]
 // =========================================================================
 const KINGSHOT_GAME_DB = {
@@ -2386,7 +2386,7 @@ function exportGameDbJson() {
 
 
 // =========================================================================
-// SECTION 6C: STRUCTURED STRATEGY & GUIDE SYSTEM (v0.9.13 · 8 CATEGORIES)
+// SECTION 6C: STRUCTURED STRATEGY & GUIDE SYSTEM (v0.9.14 · 8 CATEGORIES)
 // =========================================================================
 const GUIDE_CATEGORIES = [
   { id: 'mystic',   ic: '🏛️', ko: '신비한 시련', en: 'Mystic Trial',   tr: 'Mistik Sınav' },
@@ -3031,7 +3031,7 @@ function pgGuides() {
 
 
 // =========================================================================
-// SECTION 6D: UNIFIED I18N KEYS, TRANSLATION AUDITOR & UNIFIED SEARCH (v0.9.13)
+// SECTION 6D: UNIFIED I18N KEYS, TRANSLATION AUDITOR & UNIFIED SEARCH (v0.9.14)
 // =========================================================================
 const I18N_KEYS = {
   'nav.home':             { ko: '홈', en: 'Home', tr: 'Ana' },
@@ -3639,7 +3639,7 @@ function pgHome() {
 // SECTION 8: SUB-PAGES (SEARCH, DAILY, KVK, MYSTIC, CALC, BATTLE, ETC.)
 // =========================================================================
 
-/* 1. UNIFIED MULTILINGUAL SEARCH + LIVE PLAYER DB + GIFT CODES (v0.9.13) */
+/* 1. UNIFIED MULTILINGUAL SEARCH + LIVE PLAYER DB + GIFT CODES (v0.9.14) */
 function onUnifiedSearchInput(val) {
   unifiedSearchQuery = val;
   renderUnifiedSearchBox();
@@ -5650,29 +5650,101 @@ ${m.tr}`);
   else cp(m[mode]);
 }
 function pgNotes() {
-  const logs = [
-    [`${APP_VERSION} (Minimal Dark UI)`,'2026-12-18',t('UI/UX 미니멀 다크 리디자인 패치 (OP.GG / Linear / Discord 스타일): ① 가로로 퍼지던 Syne 폰트를 제거하고 Pretendard 단일 시스템으로 통일 및 자간(-0.025em) 최적화 ② 과한 붉은 네온 글로우·격자 배경을 딥 차콜(#09090b)과 깔끔한 다크 표면(#121216)으로 톤다운 ③ 모바일 검색창 플레이스홀더 단축 및 해시태그 칩 한 줄 가로 스크롤 적용 ④ 상단 언어 스위처 슬림화 및 하단 5슬롯 독/실시간 상태 카드의 단색 SVG 라인 아이콘 전환 (기존 기능·DB·보안·로컬스토리지 키 100% 보존).','UI/UX Minimal Dark Redesign (OP.GG / Linear / Discord style): Removed wide Syne font in favor of unified Pretendard typography (-0.025em tracking); toned down red neon glow & grid lines to deep charcoal (#09090b) & sleek surfaces (#121216); shortened mobile search placeholder; converted hashtag chips to single-line horizontal scroll; slimmed language switcher and upgraded bottom dock & status icons to monochrome SVG line icons.','UI/UX Minimal Koyu Tasarım Güncellemesi: Syne fontu kaldırılarak Pretendard ile birleştirildi; kırmızı neon efektler #09090b koyu arka plana çekildi; mobil arama yer tutucusu kısaltıldı; etiketler tek satırlı kaydırmaya alındı ve alt menü ikonları tek renkli SVG çizgi ikonlara dönüştürüldü.')],
-    [`${APP_VERSION} (Release Candidate)`,'2026-12-17',t('KINGSHOT.HUB v0.9.12 통합 릴리즈 후보 업데이트 (12월 21일 v1.0.0 정식 출시 직전 최종 통합 빌드): ① 20개 전술·공략·계산기·전적·운영 모듈 통합 및 데이터 기준일(2026-12-17) 갱신 ② 관리자 운영 센터 내 [v0.9.12 통합 시스템 무결성 점검(6대 핵심 모듈)] 진단기 탑재 ③ 기존 사용자 로컬 데이터(전투 기록·성검전/삼대연맹전 로스터·일일 숙제·선물 코드·공략 수정본) 100% 무손실 하위 호환을 검증했습니다.','KINGSHOT.HUB v0.9.12 Release Candidate Update (Final pre-launch build ahead of Dec 21 v1.0.0): Consolidated all 20 tactical, guide, calculator, combat log, and admin operations modules; updated snapshot date to 2026-12-17; added 6-point System Integrity Diagnostics in Admin Ops Center; verified 100% lossless backward compatibility for all existing user localStorage & JSON backups.','KINGSHOT.HUB v0.9.12 Sürüm Adayı Güncellemesi (21 Aralık v1.0.0 Resmi Açılış Öncesi Son Entegre Sürüm): Tüm 20 modül birleştirildi, veri tarihi 2026-12-17 olarak güncellendi, Yönetici Merkezine 6 noktalı Sistem Bütünlüğü Denetimi eklendi ve mevcut kullanıcı verileriyle %100 uyumluluk doğrulandı.')],
-    [`${APP_VERSION} (Data Ops & Admin)`,'2026-12-17',t('데이터 백업·복원 & 운영·관리자 센터(pgOps) 구축: ① 무결성 체크섬 포함 JSON 백업 및 업로드 파일 구조·타입·체크섬 사전 검증 ② 복원 전 현재 vs 백업 항목 수량 미리보기 및 [병합(Merge) / 덮어쓰기(Overwrite)] 선택 ③ 복원 실패 시 원자적 스냅샷 자동 원상 복구(Atomic Rollback) ④ 공략 수정 이력 및 이전 버전 롤백 ⑤ 공략별 데이터 검증 상태(검증완료/검토중/재검증필요) 관리 ⑥ 이용자 오류 신고 접수 및 관리자 권한 인증 게이트·감사 로그·회귀 테스트 5종 스위트를 탑재했습니다.','Data Backup/Restore & Admin Operations Center: Added checksum-verified JSON backup, pre-restore validation & item-count preview with Merge/Overwrite modes, atomic snapshot rollback on restore failure, guide revision history with rollback, guide verification status workflow, user error reporting, Admin passkey authentication gate, immutable audit log, and a 5-case backup/restore regression test suite.','Veri Yedekleme ve Yönetici Operasyon Merkezi: Sağlama toplamlı JSON yedekleme, geri yükleme öncesi önizleme ve Birleştir/Üzerine Yaz seçenekleri, hata durumunda atomik geri alma, rehber düzenleme geçmişi, doğrulama durumu yönetimi, hata bildirimi ve yönetici yetki doğrulaması eklendi.')],
-    [`${APP_VERSION} (i18n & Unified Search)`,'2026-12-17',t('다국어(KO/EN/TR) 통일 & 통합 검색 시스템 고도화 패치: ① 공통 번역 키(I18N_KEYS) 및 번역 누락 자동 검사 리포트(auditTranslations) ② 영웅(26종)·장비/아이템/펫·공략(8대 분야)·이벤트·시설을 한국어·영어·터키어 교차 검색으로 조회하고 카테고리별로 분류하는 통합 검색 엔진 ③ 검색 결과 클릭 시 해당 영웅 상세/공략/전술 페이지로 즉시 이동하는 딥링크 ④ 홈 화면 실시간 즉시 검색 미리보기 및 최근 검색어 칩을 적용했습니다.','Multilingual (KO/EN/TR) & Unified Search Upgrade: Added unified I18N_KEYS and automated translation missing audit, cross-language (KO/EN/TR) search across Heroes, Gear/Items/Pets, Guides, Events, and Facilities with categorized results and direct deep-linking, plus Home instant search preview and recent search chips.','Çok Dilli (KO/EN/TR) ve Birleşik Arama Güncellemesi: Birleşik çeviri anahtarları, eksik çeviri denetimi, Kahraman/Ekipman/Rehber/Etkinlik/Tesis kategorilerinde çapraz dil araması ve ana ekranda anlık arama önizlemesi eklendi.')],
-    [`${APP_VERSION} (Backend & Security)`,'2026-12-17',t('백엔드 보안 · API 요청 제한 · 중복 방지 & 동기화 오류 로깅 패치: ① Publishable Key 전용 가드(Service Role Key 노출 원천 차단) ② 슬라이딩 윈도우 API 요청 제한(검색 12회/분 · 릴레이 대기열 4회/분 · 코드 3회/분) 및 동일 요청 중복 발송 차단(inFlightMap) ③ lookup_queue 중복 대기열 사전 검증 및 지수 백오프 재시도(400/800/1600ms) ④ 동기화/API 오류 로그(ks_sync_logs) 진단 패널을 추가했습니다.','Backend Security, Rate Limiting, Deduplication & Sync Error Logging: Added Publishable-Key-only runtime guard (blocking Service Role Key exposure), sliding-window API rate limiting (Search 12/min, Relay Queue 4/min, Codes 3/min) with in-flight deduplication, lookup_queue duplicate pre-check, exponential backoff retries (400/800/1600ms), and diagnostic Sync Error Logs (ks_sync_logs).','Arka Uç Güvenliği, Hız Sınırı, Çift İstek Koruması ve Senkronizasyon Günlüğü: Yalnızca genel anahtar koruması, kayan pencereli API hız sınırı, kuyruk çift kayıt önleme, üstel geri çekilme yeniden denemesi ve hata günlüğü paneli eklendi.')],
-    [`${APP_VERSION} (Battle & Roster)`,'2026-12-17',t('전투 기록 & 연맹 로스터 통합 관리 고도화 패치: ① 전투 리포트 표준 스키마(이벤트·승패·비율·선봉영웅·날짜·메모) 및 중복 등록 방지 ② 날짜별/이벤트별/승패/키워드 필터링과 비율별·전장별 승률 시각화 바 차트 ③ 성검 쟁탈전(30vs30) & 삼대연맹전(60분) 로스터 인라인 수정·중복 닉네임 차단·명단 복사 ④ 스크린샷 공유용 [닉네임 보호(개인정보 마스킹)] 모드 및 통합 JSON 백업/복원을 적용했습니다.','Combat Logs & Alliance Roster System Upgrade: Standardized battle report schema with duplicate prevention, multi-criteria filtering (date/event/result/keyword), visual horizontal winrate charts, Swordland (30v30) & Tri-Alliance (60m) roster inline editing with duplicate-nickname protection, Privacy Masking mode for screenshots, and full JSON Backup/Restore.','Savaş Kayıtları ve İttifak Kadro Sistemi Güncellemesi: Standart savaş raporu şeması, çift kayıt koruması, tarih/etkinlik filtreleri, görsel kazanma oranı çubukları, Kılıç Diyarı ve Üçlü İttifak kadro düzenleme ve gizlilik maskeleme modu eklendi.')],
-    [`${APP_VERSION} (Guide Hub)`,'2026-12-17',t('종합 공략 & 가이드 허브(8대 카테고리) 신설: 신비한 시련·베어 헌트·시설 점령·이벤트(바이킹/성검전/삼대연맹전)·KvK·성장 가이드·초보자 가이드·게임 플레이 팁을 카테고리별 및 초보자/숙련자 난이도별로 구조화했습니다. 각 공략마다 게임 버전·출처·마지막 검증일·미확인 데이터 안내를 명시하고, 인앱 공략 업데이트 폼과 관련 영웅 상세/전술 계산기 원클릭 연동을 적용했습니다.','Added Comprehensive Strategy & Guide Hub (8 Categories): Structured Mystic Trial, Bear Hunt, Facility Capture, Events (Vikings/Swordland/Tri-Alliance), KvK, Growth, Beginner Roadmap, and Gameplay Tips with Beginner/Veteran filters, game version, source, last verified date, explicit unverified-data disclosures, in-app guide updater, and one-click links to related Heroes and Tactical Calculators.','Kapsamlı Strateji ve Rehber Merkezi (8 Kategori) Eklendi: Başlangıç/Uzman filtreleri, oyun sürümü, kaynak, son doğrulama tarihi, doğrulanmamış veri bildirimleri ve ilgili kahraman/hesaplayıcı bağlantıları eklendi.')],
-    [`${APP_VERSION} (Tactical Calcs)`,'2026-12-17',t('6대 전술 계산기 실전 고도화 패치: ① KvK 점수 계산기(목표 점수 부족분·환산 순금/가속 계산 및 +단위 버튼) ② 병력 비율 계산기(커스텀 비율 100% 합계 검증·다중 부대 합산) ③ 행군 시간 계산기(다중 집결 동시 착탄 출발 시차 계산기 추가) ④ 전투 계산기(KvK 22:00 UTC 구조 요청 최대 90% 복구 및 의무실 초과 경고 계산기 신설) ⑤ 시설 점령 계산기(75% 깃발 타일 충족 판정 및 15분 점령 확정 UTC/KST 시각 산출) ⑥ 베어 헌트 계산기(조이너 1번 슬롯 영웅 검증기 + 10:10:80 편성 자동 산출) 및 전 계산기 공식/근거 패널을 탑재했습니다.','Tactical Calculators Overhaul (6 Modules): Upgraded KvK Score Calc (target gap & +step chips), Troop Ratio Calc (custom 100% validation & multi-squad totals), March Timer (simultaneous rally launch delay sync), Battle Calc (KvK 22:00 UTC Triage up to 90% recovery & Infirmary overflow alert), Facility Capture Calc (75% banner tile check & 15-min UTC/KST lock timer), and Bear Hunt Calc (Slot 1 Joiner validator + 10:10:80 squad split), each with verified formula disclosures.','6 Taktik Hesaplayıcı Güncellemesi: KvK Puan, Birlik Oranı, Yürüyüş Senkronizasyonu, KvK Kurtarma/Revir, Tesis %75/15dk Kilidi ve Ayı Avı 1. Yuva Doğrulayıcı eklendi.')],
-    [`${APP_VERSION} (Game DB)`,'2026-12-17',t('표준 게임 데이터베이스(KINGSHOT_GAME_DB) 및 영웅 상세 도감 고도화: 26종 영웅(Gen 1~5 · SR · R)의 이름·초상화·세대·등급·병종·조이너 스킬·추천 장비·추천 조합·활용 콘텐츠·육성 우선순위·출처·마지막 검증일을 표준 JSON 스키마로 구조화하고, 미확인 수치는 임의 생성 없이 null/미확인으로 표기했습니다. 또한 장비·펫·핵심 아이템·전술 용어 DB 탭과 [DB JSON 추출] 기능을 추가했습니다.','Standardized Game Database (KINGSHOT_GAME_DB) & Hero Detail Inspector: Structured all 26 heroes (Gen 1–5, SR, R) with standardized JSON fields (name, portrait, generation, rarity, troop type, skills, recommended gear/synergy, use cases, priority, source, last verified date) without fabricating unverified numbers, plus Gear/Pets/Items/Glossary DB views and JSON export.','Standart Oyun Veritabanı (KINGSHOT_GAME_DB) ve Kahraman Detay Kataloğu: 26 kahramanın tüm bilgileri standart JSON şemasıyla yapılandırıldı; doğrulanmamış sayısal değerler uydurulmadan boş bırakıldı ve Eşya/Sözlük DB görünümü eklendi.')],
-    [`${APP_VERSION} (Current)`,'2026-12-17',t('메인 UI/UX · 반응형 · 접근성 & iOS Safari 호환성 고도화 패치: ① 모바일 터치 영역(최소 44px) 및 iOS Safe-Area(100dvh·상하단 여백·바디 스크롤 잠금) 최적화 ② 서브 탭 상단 [← 홈] 브레드크럼 바 및 부드러운 페이지 전환 애니메이션(page-enter) ③ 공통 UI 컴포넌트 3종(로딩 스켈레톤 uiSkeleton · 빈 데이터 안내 카드 uiEmptyState · 재시도 포함 오류 박스 uiErrorBox) 적용 ④ 키보드 ESC 닫기 및 ARIA 접근성 속성을 보강했습니다.','Main UI/UX, Responsiveness, Accessibility & iOS Safari Compatibility Polish: ① Enforced 44px mobile touch targets and iOS Safe-Area support (100dvh, inset paddings, drawer body scroll lock) ② Added sub-tab [← Home] breadcrumb bar and smooth page transitions ③ Introduced shared UI components (Loading Skeleton, Empty State cards, Error Callout with Retry) ④ Added ESC key drawer close and ARIA attributes.','Ana UI/UX, Mobil Uyumluluk, Erişilebilirlik ve iOS Safari İyileştirmesi: ① 44px mobil dokunma alanları ve iOS Safe-Area desteği ② Alt sekmelerde [← Ana] geri dönüş çubuğu ve yumuşak sayfa geçişleri ③ Ortak UI bileşenleri (Yükleme İskeleti, Boş Durum Kartları, Hata Kutusu) ④ ESC tuşu ve ARIA erişilebilirlik etiketleri eklendi.')],
-    [`${APP_VERSION} (Current)`,'2026-12-17',t('버전 체계 정비 (v0.9.11 · 차기 업데이트 v0.9.11 → 12월 21일 v1.0.0 정식 출시 예정): 히어로 유저/왕국 단일 검색창, 모바일 전체 화면 텍스트 잘림 방지(break-keep/leading-snug), 26종 실제 인게임 영웅 초상화 도감 및 4종 연맹 공지 복사기가 모두 통합된 정식 릴리즈 직전 마이너 빌드입니다.','Version Milestone Update (v0.9.11 · Next: v0.9.11 → Dec 21 v1.0.0 Official Launch): Consolidates direct Player/Kingdom search, global mobile text-wrapping optimization, 26 real in-game hero portraits, and 4 trilingual alliance macros.','Sürüm Güncellemesi (v0.9.11 · Sonraki: v0.9.11 → 21 Aralık v1.0.0 Resmi Açılış): Doğrudan Oyuncu/Krallık araması, mobil metin optimizasyonu, 26 gerçek kahraman portresi ve 4 ittifak duyuru şablonu birleştirildi.')],
-    [`${APP_VERSION} (Current)`,'2026-12-17',t('히어로 유저 검색 단일화 & 모바일 텍스트 잘림 현상 전면 최적화 패치: 히어로 영역의 불필요한 3단 탭 전환기([유저/왕국]·[지휘관/티어]·[KvK/전술])를 제거해 직관적인 유저/왕국 통합 검색창만 남겼으며, 모바일 화면에서 글자가 말줄임표(...)로 잘리던 홈 전술 도구 그리드·지휘관 티어표·신비한 시련 구역 설명·KvK 재화 라벨·전체 메뉴에 자연스러운 줄바꿈(break-keep/leading-snug)을 적용했습니다.','Streamlined Hero Search & Global Mobile Text-Clipping Fix: Removed the redundant 3-mode segment switcher in the hero section so only the direct Player/Kingdom search bar remains, and eliminated text truncation (...) across mobile home tiles, Commander Tier cards, Mystic Trial zone descriptions, KvK item labels, and the slide-out drawer menu.','Kahraman Arama Sadeleştirmesi ve Mobil Metin Kesilme Düzeltmesi: Gereksiz 3 modlu seçici kaldırılarak yalnızca doğrudan Oyuncu/Krallık arama çubuğu bırakıldı ve mobil ekranlarda metinlerin kesilmesini önlemek için tüm kartlarda doğal satır kaydırma uygulandı.')],
-    [`${APP_VERSION} (Real Portraits)`,'2026-12-16',t('실제 킹샷(Kingshot) 인게임 캐릭터 초상화 26종 전격 적용: 올려주신 영웅 도감 이미지에서 5세대(용비·스루드·비비안), 4세대(알카·마르고·로사), 3세대(에릭·리틀 페라·예거), 2세대(조이·힐데·마린), 1세대(헬가·아마데우스·제이벨·사울), SR(하워드·파드·고든·첸코·퀸·다이애나·아마네·연우), R(에드윈·올리브) 총 26명의 실제 캐릭터 얼굴을 추출해 홈 티어표와 영웅 도감 전체에 내장했습니다.','Embedded 26 Real Kingshot In-Game Hero Portraits: Extracted and embedded real portraits for all 26 heroes across Gen 5 (Yongbi, Thrud, Vivian), Gen 4 (Alca, Margot, Rosa), Gen 3 (Eric, Petra, Jaeger), Gen 2 (Zoe, Hilde, Marlin), Gen 1 (Helga, Amadeus, Jabel, Saul), SR (Howard, Fahd, Gordon, Chenko, Quinn, Diana, Amane, Yeonwoo), and R (Edwin, Olive).','26 Gerçek Kingshot Oyun İçi Kahraman Portresi Eklendi: Gen 1–5, SR ve R sınıflarındaki tüm 26 kahramanın gerçek oyun içi portreleri ana sayfa sıralamasına ve kahraman kataloğuna entegre edildi.')],
-    [`${APP_VERSION} (Current)`,'2026-12-16',t('지휘관 티어표 전용 일러스트 초상화 & 커스텀 사진 업로드 엔진 탑재: 기존 이모지 아이콘을 6명의 핵심 지휘관(찰스·아바·기네비어·윌슨·첸코·연우) 전용 벡터 일러스트 초상화로 업그레이드하고, 영웅 티어 탭에서 기기 내 게임 스크린샷으로 초상화를 직접 교체할 수 있는 커스텀 업로더를 추가했습니다.','Commander Tier List Illustrated Portraits & Custom Photo Uploader: Replaced generic emoji icons with dedicated vector RPG portraits for Charles, Ava, Guinevere, Wilson, Chenko, and Yeonwoo, and added an optional in-app portrait photo uploader in the Hero Tier tab.','Komutan Sıralaması Özel Portreleri ve Fotoğraf Yükleyici: Genel emojiler yerine Charles, Ava, Guinevere, Wilson, Chenko ve Yeonwoo için özel çizim portreler ve Kahraman sekmesinde özel fotoğraf yükleme özelliği eklendi.')],
-    [`${APP_VERSION} (Current)`,'2026-12-16',t('모바일·PC 시안 디자인 완전 적용 패치: 상단 왕관 로고 + KO/EN/TR 알약형 언어 전환기, 히어로 내 실시간 KvK 카운트다운 알약 배지, 3단 모드 세그먼트([유저/왕국]·[지휘관/티어]·[KvK/전술]) 및 네온 크림슨 검색창, 2×2 [실시간 상태 & 요약] 카드(DB 연결 상태·일일 숙제·누적 승률·활성 코드)와 [실시간 지휘관 티어표 (Gen 8)] 2열 프로필 카드를 적용했습니다.','Mockup-Matched UI Redesign: Applied clean single-row crown header with KO/EN/TR pill switcher, in-hero KvK countdown pill, 3-mode segment toggle, neon crimson search bar, 2×2 Live Status & Summary card, and 2-column Gen 8 Commander Tier List cards.','Tasarım Yenilemesi: Taç logolu tek satırlı üst menü, KO/EN/TR dil seçici, KvK geri sayım rozeti, 3 modlu arama çubuğu, 2×2 Canlı Durum özeti ve 2 sütunlu Gen 8 Komutan Sıralaması kartları uygulandı.')],
-    [`${APP_VERSION} (Current)`,'2026-12-16',t('v1.0.0 정식 오픈 직전 최종 품질 고도화 패치: 연맹 공지 생성기(pgMac)를 기존 베어 헌트 단일 문구에서 4대 핵심 이벤트(베어 헌트 · KvK 왕성전 · 성검 쟁탈전 · 바이킹 약탈) 3개국어(KO/EN/TR) 원클릭 복사 보드로 확장하고, 전체 인라인 onclick 핸들러를 안전한 데이터 조회(cpMacro) 방식으로 전환했습니다.','Pre-Launch Final Quality Polish (before Dec 21 v1.0.0): Expanded Alliance Announcements (pgMac) from a single Bear Hunt macro to 4 full trilingual (KO/EN/TR) presets (Bear Hunt, KvK Castle Battle, Swordland Showdown, Viking Vengeance) and refactored inline onclick handlers to safe ID-based lookups.','v1.0.0 Resmi Açılış Öncesi Son Kalite Yaması: İttifak Duyuruları 4 tam 3 dilli (KO/EN/TR) şablona (Ayı Avı, KvK Kale Savaşı, Kılıç Diyarı, Viking İntikamı) genişletildi ve satır içi tıklama işleyicileri güvenli veri aramasına dönüştürüldü.')],
-    [`${APP_VERSION} (Current)`,'2026-12-16',t('전술 레이더 HUD 텔레메트리 & 비침습 토스트 피드백 개편: 히어로 레이더 SVG 내 비콘 펄스 애니메이션과 스캔라인 텍스처를 추가하고, 히어로 섹션 하단에 4단 실시간 전술 텔레메트리 리본(DB 동기화 상태 · 일일 숙제 진행도 · 누적 전투 승률 · 활성 선물 코드)을 신설했습니다. 또한 클립보드 복사·백업·저장을 가로막던 브라우저 alert() 창을 제거하고 하단 비침습 토스트 배너로 교체했습니다.','Tactical Radar HUD Telemetry & Non-Blocking Toast Feedback: Added pulsing radar beacons and subtle HUD scanlines in the hero section, a 4-KPI Tactical Telemetry Ribbon (DB Sync Status, Daily Progress, Battle Winrate, Active Gift Codes), and replaced blocking alert() popups with a non-blocking bottom toast notification.','Taktik Radar HUD Telemetrisi ve Kesintisiz Bildirimler: Kahraman bölümüne radar işaretleri, 4 göstergeli Taktik Telemetri Şeridi (DB Durumu, Günlük Görevler, Savaş Kazanma %, Aktif Kodlar) eklendi ve kesintili uyarı pencereleri yerine alt bildirim çubuğu getirildi.')],
-    ['v0.9.5','2026-12-16',t('KINGSHOT.GG 전술 레이더 HUD 스타일 & 3단 대시보드 레이아웃 개편: 우측 상단 회전 왕관 레이더 SVG와 코너 HUD 브래킷이 적용된 와이드 히어로 섹션, 모드 전환 세그먼트 칩, 네온 글로우 검색바 및 하단 3단 대시보드 적용','KINGSHOT.GG Tactical Radar HUD & 3-Column Dashboard Redesign: Added rotating crown radar SVG & corner HUD brackets in the hero section, segmented mode pills, neon crimson search box, and 3-column dashboard cards','KINGSHOT.GG Taktik Radar HUD ve 3 Sütunlu Kontrol Paneli Yenilemesi: Dönen taç radarı SVG, köşe HUD çerçeveleri, mod seçici düğmeler, neon arama çubuğu ve 3 sütunlu gösterge paneli uygulandı')],
-    ['v0.9.3 ~ v0.9.4','2026-12-16',t('최종 감사 & 모바일 폴리싱 패치: 전체 18개 탭 입력값 범위 클램핑(clampNum/sanitizeRatio) 적용, 모바일 360px 뷰포트 가로 스크롤 원천 차단 및 iOS Safe-Area 하단 독 여백 보강, 글래스 입체 카드 스타일 적용','Final Audit & Mobile Polish: Added numeric/ratio input clamping across all 18 modules, locked 360px mobile viewport against horizontal overflow, added iOS Safe-Area bottom dock padding, and glass-elevated cards','Son Kontrol ve Mobil İyileştirme: Tüm 18 modülde giriş doğrulaması, 360px mobil yatay kaydırma kilidi ve iOS Safe-Area alt menü boşluğu eklendi')],
-    ['v0.1.0 ~ v0.9.2','2026-12-12',t('Supabase 공용 DB 실시간 직통 조회 + 공기계 Scriptable 릴레이 워커(lookup_queue) 통합, JSON 백업/복원, XSS 보안 이스케이프, UTC 00:00 일일 숙제 트래커, 3개국어(KO|EN|TR) 현지화 구축','Integrated live Supabase DB lookup + iOS Scriptable Relay Worker, JSON Backup/Restore, XSS protection, Daily Routine Tracker, and 100% KO/EN/TR localization','Canlı Supabase DB sorgulama, iOS Röle Sunucusu entegrasyonu, JSON Yedekleme, Günlük Görev Takipçisi ve %100 KO/EN/TR çeviri eklendi')]
+  const groups = [
+    {
+      range: 'v0.9.0 ~ v0.9.99',
+      badge: `${APP_VERSION} · ${t('최신 배포 구간', 'Current', 'Güncel')}`,
+      open: true,
+      items: [
+        [
+          'v0.9.14',
+          '2026-12-18',
+          t(
+            '개발자 노트 0.1 단위 투명화 개편: 미배포·예정 계획 문구를 제거하고, 실제로 배포·검수된 변경 이력만 0.1 단위 구간(<details> 아코디언)으로 묶어 공개했습니다. (기존 기능·DB·보안·로컬스토리지 키 유지)',
+            'Developer Notes 0.1-unit Transparency Overhaul: Removed unshipped/future roadmap entries and organized only actually released & verified updates into 0.1-unit accordion groups.',
+            'Geliştirici Notları 0.1 Birim Düzenlemesi: Yayınlanmamış planlar kaldırıldı; yalnızca gerçekte yayınlanan ve doğrulanan sürümler 0.1 birimlik gruplar halinde sunuldu.'
+          )
+        ],
+        [
+          'v0.9.13',
+          '2026-12-18',
+          t(
+            '미니멀 다크 포털 UI 리디자인: Syne 폰트 제거 및 Pretendard 단일 통일(자간 -0.025em), 딥 차콜(#09090b) 배경과 다크 표면(#121216) 톤다운, 하단 5슬롯 독/상태 카드 단색 SVG 라인 아이콘 적용, 모바일 검색창 플레이스홀더 단축, 해시태그 한 줄 가로 스크롤 적용.',
+            'Minimal Dark Portal UI Redesign: Removed wide Syne font in favor of unified Pretendard (-0.025em tracking), toned down backgrounds to deep charcoal (#09090b) & sleek surfaces (#121216), added monochrome SVG dock & status icons, shortened mobile search placeholder, and made hashtag chips single-line scrollable.',
+            'Minimal Koyu Portal Arayüz Yenilemesi: Syne fontu kaldırılarak Pretendard ile birleştirildi, arka plan #09090b koyu tona çekildi, tek renkli SVG alt menü ikonları eklendi, arama yer tutucusu kısaltıldı ve etiketler tek satırlı kaydırmaya alındı.'
+          )
+        ],
+        [
+          'v0.9.12',
+          '2026-12-17',
+          t(
+            '20개 모듈 통합 및 보안·반응형 보강: 관리자 센터 내 6대 핵심 모듈 시스템 무결성 진단기 탑재, 인라인 onclick 따옴표(data-copy / data-title) 이스케이프 XSS 보강, 360px 모바일 상단 헤더 버전 배지 잘림 현상 수정.',
+            '20-Module Consolidation & Security/Mobile Polish: Added 6-point System Integrity Diagnostics in Admin Ops Center, hardened inline onclick quote handling (data-copy / data-title), and fixed 360px mobile header version badge clipping.',
+            '20 Modül Birleştirme ve Güvenlik/Mobil İyileştirmeleri: Yönetici Merkezine 6 noktalı Sistem Bütünlüğü Denetimi eklendi, satır içi onclick tırnak güvenliği (data-copy / data-title) sağlandı ve 360px mobil üst başlık hizalaması düzeltildi.'
+          )
+        ],
+        [
+          'v0.9.11 및 이전 v0.9.x',
+          '2026-12-16 ~ 2026-12-17',
+          t(
+            '① 26종 실제 인게임 영웅 초상화 DB(KINGSHOT_GAME_DB) 및 장비·펫·아이템·용어 사전 탭 ② 8대 카테고리 종합 공략 허브(난이도·버전·출처·검증일 명시) ③ 데이터 백업·복원 & 운영·관리자 센터(pgOps: 체크섬 검증, 병합/덮어쓰기, 원자적 롤백, 오류 신고, 감사 로그, 회귀 테스트 5종) ④ 다국어(KO/EN/TR) 통합 검색 및 번역 누락 자동 감사 ⑤ 6대 전술 계산기 고도화(KvK·병력 비율·행군 동기화·구조 요청 90%·시설 75%/15분·베어 헌트) ⑥ API 보안(Publishable Key 전용 가드, Rate Limit, 중복 요청 방지, 지수 백오프 재시도, 동기화 오류 로그).',
+            '① 26 real in-game hero portraits & standardized KINGSHOT_GAME_DB (Gear/Pets/Items/Glossary) ② 8-category Strategy & Guide Hub ③ Backup/Restore & Admin Ops Center (checksum validation, Merge/Overwrite, atomic rollback, error reports, audit log, 5 regression tests) ④ Multilingual (KO/EN/TR) Unified Search & translation audit ⑤ 6 upgraded Tactical Calculators (KvK, Troop Ratio, March Sync, Triage 90%, Facility 75%/15m, Bear Hunt) ⑥ API security (Publishable-Key-only guard, rate limiting, deduplication, exponential backoff retries, sync error logs).',
+            '① 26 gerçek oyun içi kahraman portresi ve standart veritabanı ② 8 kategorili Strateji ve Rehber Merkezi ③ Yedekleme/Geri Yükleme ve Yönetici Merkezi (sağlama toplamı, Birleştir/Üzerine Yaz, atomik geri alma, hata raporu, denetim günlüğü) ④ Çok dilli (KO/EN/TR) Birleşik Arama ⑤ 6 gelişmiş Taktik Hesaplayıcı ⑥ API güvenliği (yalnızca genel anahtar koruması, hız sınırı, yeniden deneme ve hata günlüğü).'
+          )
+        ]
+      ]
+    },
+    {
+      range: 'v0.1.0 ~ v0.8.99',
+      badge: t('초기 기반 구축', 'Foundation', 'Temel Sürüm'),
+      open: false,
+      items: [
+        [
+          'v0.1.0 ~ v0.8.99',
+          '2026-12-12',
+          t(
+            'Supabase 공용 DB 실시간 직통 조회 + 공기계 iOS Scriptable 릴레이 워커(lookup_queue) 연동, JSON 백업/복원, XSS 이스케이프(esc), UTC 00:00 일일 숙제 트래커, 연맹 로스터·공지 생성기(3개국어)·전술 계산기 기본 구조 및 KO/EN/TR 현지화 구축.',
+            'Integrated live Supabase DB lookup + iOS Scriptable Relay Worker (lookup_queue), JSON Backup/Restore, XSS escaping (esc), UTC 00:00 Daily Routine Tracker, Alliance Roster, trilingual Announcement Macros, core tactical calculators, and KO/EN/TR localization.',
+            'Canlı Supabase DB sorgulama, iOS Scriptable Röle Sunucusu (lookup_queue) entegrasyonu, JSON Yedekleme/Geri Yükleme, XSS koruması, UTC 00:00 Günlük Görev Takipçisi, İttifak Kadrosu, 3 dilli duyuru şablonları, temel hesaplayıcılar ve KO/EN/TR yerelleştirmesi eklendi.'
+          )
+        ]
+      ]
+    }
   ];
-  el('main').innerHTML = `<div class="card rounded-2xl p-4 space-y-2.5 text-xs"><div class="flex justify-between items-center"><h2 class="font-display font-bold text-base text-white">📋 ${t(`전체 개발자 노트 (v0.1.0 ~ ${APP_VERSION})`,`Full Changelog (v0.1.0 ~ ${APP_VERSION})`,`Geliştirici Notları (v0.1.0 ~ ${APP_VERSION})`)}</h2><span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-mono-code font-bold shrink-0">${APP_VERSION}</span></div>${logs.map(([v,d,b],i)=>`<div class="bg-slate-950/90 border ${i===0?'border-amber-500/45':'border-slate-800'} rounded-xl p-3.5"><div class="flex justify-between font-mono-code"><b class="${i===0?'text-amber-300':'text-rose-300'}">${v}</b><span class="text-slate-400">${d}</span></div><p class="text-slate-300 mt-1.5 leading-relaxed">${b}</p></div>`).join('')}</div>`;
+
+  el('main').innerHTML = `
+  <div class="card rounded-2xl p-4 space-y-3 text-xs">
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <h2 class="font-display font-bold text-base text-white">${t('개발자 노트', 'Changelog', 'Geliştirici Notları')}</h2>
+        <div class="text-[11px] text-slate-400 mt-0.5">${t('실제 배포·검수된 변경 이력만 0.1 단위로 정리합니다.', 'Verified release history grouped in 0.1-unit ranges.', 'Doğrulanmış sürüm geçmişi 0.1 birimlik aralıklarla listelenir.')}</div>
+      </div>
+      <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-200 font-mono-code font-bold shrink-0">${APP_VERSION}</span>
+    </div>
+
+    <div class="space-y-2.5">
+      ${groups.map(g => `
+        <details ${g.open ? 'open' : ''} class="bg-[#0d0d11] border border-white/10 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer select-none px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-white/[0.03] transition">
+            <span class="font-mono-code font-bold text-sm text-white">${esc(g.range)}</span>
+            <span class="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/30 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">${esc(g.badge)}</span>
+          </summary>
+          <div class="px-3.5 pb-3.5 pt-1 space-y-2 border-t border-white/[0.06]">
+            ${g.items.map(([v, d, b], idx) => `
+              <div class="bg-[#141418] border ${g.open && idx === 0 ? 'border-rose-500/35' : 'border-white/[0.07]'} rounded-lg p-3">
+                <div class="flex items-center justify-between gap-2 font-mono-code">
+                  <b class="${g.open && idx === 0 ? 'text-rose-300' : 'text-slate-200'}">${esc(v)}</b>
+                  <span class="text-slate-400 text-[11px]">${esc(d)}</span>
+                </div>
+                <p class="text-slate-300 mt-1.5 leading-relaxed break-keep">${esc(b)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </details>
+      `).join('')}
+    </div>
+    ${renderSnapshotFooter()}
+  </div>`;
 }
 
 /* 17. TACTICAL AI WITH QUICK PROMPT CHIPS */
