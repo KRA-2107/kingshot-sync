@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>KINGSHOT.HUB v1.1.1 — Global Strategy Portal</title>
+  <title>KINGSHOT.HUB v1.2.0 — Global Strategy Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@
     .font-display { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.025em; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* KINGSHOT v1.1.1 Minimal Dark Portal Surfaces (OP.GG / Linear / Discord style) */
+    /* KINGSHOT v1.2.0 Minimal Dark Portal Surfaces (OP.GG / Linear / Discord style) */
     .card {
       background: #121216;
       backdrop-filter: blur(12px);
@@ -168,16 +168,16 @@
 </head>
 <body>
 
-  <!-- TOP COMMAND HEADER (v1.1.1 MINIMAL DARK HUD · iOS SAFE-AREA · 360PX FIT) -->
+  <!-- TOP COMMAND HEADER (v1.2.0 MINIMAL DARK HUD · iOS SAFE-AREA · 360PX FIT) -->
   <header role="banner" class="sticky top-0 z-40 bg-[#09090b]/95 backdrop-blur-xl border-b border-white/[0.08] shadow-lg shadow-black/75 safe-top-header">
     <div class="max-w-7xl mx-auto px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 sm:gap-2">
-      <!-- Left: Red Crown + KINGSHOT + v1.1.1 Pill (Never Clipped on 360px) -->
+      <!-- Left: Red Crown + KINGSHOT + v1.2.0 Pill (Never Clipped on 360px) -->
       <button onclick="go('home')" aria-label="KINGSHOT Home" class="tap flex items-center gap-1.5 sm:gap-2 shrink-0 text-left group">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 text-rose-500 shrink-0 drop-shadow-[0_0_8px_rgba(244,63,94,0.6)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M3 17h18v2H3v-2zm0-9l4.5 4L12 6l4.5 6L21 8l-1.5 7h-15L3 8z"/>
         </svg>
         <span class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-rose-500 whitespace-nowrap">KINGSHOT</span>
-        <span id="hdrVerBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/45 text-rose-300 font-mono-code text-[10px] sm:text-[11px] font-bold shrink-0 whitespace-nowrap">v1.1.1</span>
+        <span id="hdrVerBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-500/45 text-rose-300 font-mono-code text-[10px] sm:text-[11px] font-bold shrink-0 whitespace-nowrap">v1.2.0</span>
       </button>
 
       <!-- Desktop Primary Links -->
@@ -230,7 +230,7 @@
         <div class="card-red rounded-2xl p-4 sticky top-28 space-y-3">
           <div class="flex items-center justify-between">
             <span class="font-display font-bold text-sm text-rose-300">🤖 Tactical AI</span>
-            <span id="pcAiVerBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/30 text-rose-200 font-bold">v1.1.1</span>
+            <span id="pcAiVerBadge" class="text-[10px] font-mono-code px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/30 text-rose-200 font-bold">v1.2.0</span>
           </div>
           <div id="pcAiLog" class="h-64 overflow-y-auto scroll-touch space-y-2.5 text-xs pr-1 leading-relaxed"></div>
           <div id="pcAiChips" class="flex flex-wrap gap-1.5"></div>
@@ -243,15 +243,15 @@
     </div>
   </div>
 
-  <!-- SINGLE SITE-WIDE FOOTER (v1.1.1) -->
+  <!-- SINGLE SITE-WIDE FOOTER (v1.2.0) -->
   <footer role="contentinfo" class="max-w-7xl mx-auto px-3.5 mt-10 pt-5 pb-4 border-t border-white/[0.06] text-[11px] text-slate-400">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <div class="space-y-0.5">
         <div class="flex items-center gap-2">
           <span class="font-semibold text-slate-200">KINGSHOT.HUB</span>
-          <span id="ftrVerBadge" class="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">v1.1.1</span>
+          <span id="ftrVerBadge" class="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">v1.2.0</span>
         </div>
-        <div id="ftrSnapTxt">데이터 기준일: 2026-12-31 · 비공식 참고용 전략 포털 (패치에 따라 수치가 변동될 수 있습니다)</div>
+        <div id="ftrSnapTxt">데이터 기준일: 2027-01-03 · 비공식 참고용 전략 포털 (패치에 따라 수치가 변동될 수 있습니다)</div>
       </div>
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
         <button onclick="opsSubTab='backup';go('ops')" id="ftrLinkBackup" class="hover:text-white transition">백업/복원</button>
@@ -274,7 +274,7 @@
     <div onclick="closeDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
     <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[88vw] bg-[#0d070a] border-l border-rose-500/35 p-4 overflow-y-auto scroll-touch space-y-3 shadow-2xl safe-top-header safe-bottom-dock">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <span id="drwTitle" class="font-display font-extrabold text-sm text-white">KINGSHOT v1.1.1</span>
+        <span id="drwTitle" class="font-display font-extrabold text-sm text-white">KINGSHOT v1.2.0</span>
         <button onclick="closeDrawer()" aria-label="Close Menu" class="tap px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-bold">✕</button>
       </div>
       <div id="drwMenu" class="space-y-1.5"></div>
@@ -309,11 +309,11 @@
 
 <script>
 // =========================================================================
-// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v1.1.1)
+// SECTION 1: UNIFIED VERSION & METADATA CONSTANTS (v1.2.0)
 // =========================================================================
-const APP_VERSION = "v1.1.1";
-const APP_SHORT_VER = "1.1";
-const DATA_SNAPSHOT_DATE = "2026-12-31";
+const APP_VERSION = "v1.2.0";
+const APP_SHORT_VER = "1.2";
+const DATA_SNAPSHOT_DATE = "2027-01-03";
 
 const SUPA_URL = "https://soyodukrsykhgsufwtth.supabase.co";
 const SUPA_KEY = "sb_publishable_mHkDQ668sCfxQSJO61qAGA_vkbw_I94";
@@ -445,7 +445,7 @@ function uiErrorBox(msg, retryFn = '') {
 
 
 // =========================================================================
-// SECTION 2B: STANDARDIZED BATTLE LOG & ROSTER ENGINE (v1.1.1)
+// SECTION 2B: STANDARDIZED BATTLE LOG & ROSTER ENGINE (v1.2.0)
 // =========================================================================
 let privacyMaskMode = false;
 
@@ -504,7 +504,7 @@ let players = safeLoad(STORAGE_KEYS.players, []);
 let bLogs = safeLoad(STORAGE_KEYS.battleLogs, []).map((x, i) => normalizeBattleLog(x, i));
 let swList = safeLoad(STORAGE_KEYS.swRoster, []).map(x => normalizeRosterItem(x, 'DPS')).filter(x => x.n);
 let triList = safeLoad(STORAGE_KEYS.triRoster, []).map(x => normalizeRosterItem(x, 'Transit/Garrison')).filter(x => x.n);
-let codes = safeLoad(STORAGE_KEYS.giftCodes, ["KINGSHOT777", "KS2026GIFT", "VIP888"]);
+let codes = safeLoad(STORAGE_KEYS.giftCodes, ["LUCKY27", "KS27TGS", "FORTHEKINGDOM"]);
 let customPortraits = safeLoad(STORAGE_KEYS.heroPortraits, {});
 
 let currentUtcDate = new Date().toISOString().slice(0, 10);
@@ -541,7 +541,7 @@ const t = (ko, en, tr) => lang === 'ko' ? ko : (lang === 'tr' ? (tr || en) : en)
 const el = id => document.getElementById(id);
 
 function renderSnapshotFooter() {
-  return ''; // Consolidated into single site-wide footer (v1.1.1)
+  return ''; // Consolidated into single site-wide footer (v1.2.0)
 }
 
 // =========================================================================
@@ -1751,7 +1751,7 @@ function resetHeroPortraits() {
 
 
 // =========================================================================
-// SECTION 6B: STANDARDIZED GAME DATABASE & HERO ROSTER SCHEMA (v1.1.1)
+// SECTION 6B: STANDARDIZED GAME DATABASE & HERO ROSTER SCHEMA (v1.2.0)
 // Principle: Strictly verified data only; unverified fields remain null/[]
 // =========================================================================
 const KINGSHOT_GAME_DB = {
@@ -2409,7 +2409,7 @@ function exportGameDbJson() {
 
 
 // =========================================================================
-// SECTION 6C: STRUCTURED STRATEGY & GUIDE SYSTEM (v1.1.1 · 8 CATEGORIES)
+// SECTION 6C: STRUCTURED STRATEGY & GUIDE SYSTEM (v1.2.0 · 8 CATEGORIES)
 // =========================================================================
 const GUIDE_CATEGORIES = [
   { id: 'mystic',   ic: '🏛️', ko: '신비한 시련', en: 'Mystic Trial',   tr: 'Mistik Sınav' },
@@ -3054,7 +3054,7 @@ function pgGuides() {
 
 
 // =========================================================================
-// SECTION 6D: UNIFIED I18N KEYS, TRANSLATION AUDITOR & UNIFIED SEARCH (v1.1.1)
+// SECTION 6D: UNIFIED I18N KEYS, TRANSLATION AUDITOR & UNIFIED SEARCH (v1.2.0)
 // =========================================================================
 const I18N_KEYS = {
   'nav.home':             { ko: '홈', en: 'Home', tr: 'Ana' },
@@ -3616,7 +3616,7 @@ function pgHome() {
       </div>
     </section>
 
-    <!-- 4. ALL 19 TACTICAL TOOLS & JSON BACKUP BAR (MULTI-LINE WRAP · ZERO ELLIPSIS CLIPPING) -->
+    <!-- 4. ALL 17 TACTICAL TOOLS & JSON BACKUP BAR (MULTI-LINE WRAP · ZERO ELLIPSIS CLIPPING) -->
     <section class="card rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <span class="font-display font-bold text-xs sm:text-sm text-white leading-snug">🧭 ${t('전체 전술 도구 바로가기 (17종)','All Tactical Tools (17 Modules)','Tüm Taktik Araçları (17 Modül)')}</span>
@@ -3646,7 +3646,7 @@ function pgHome() {
 // SECTION 8: SUB-PAGES (SEARCH, DAILY, KVK, MYSTIC, CALC, BATTLE, ETC.)
 // =========================================================================
 
-/* 1. UNIFIED MULTILINGUAL SEARCH + LIVE PLAYER DB + GIFT CODES (v1.1.1) */
+/* 1. UNIFIED MULTILINGUAL SEARCH + LIVE PLAYER DB + GIFT CODES (v1.2.0) */
 function onUnifiedSearchInput(val) {
   unifiedSearchQuery = val;
   renderUnifiedSearchBox();
@@ -4120,7 +4120,12 @@ const KVK_ITEMS = [
   { id:'mit', ko:'미스릴 (Mithril)', en:'Mithril', tr:'Mithril', pts:40000, day:4, def:10, step:5 },
   { id:'wid', ko:'전용 위젯 (개)', en:'Exclusive Widget', tr:'Özel Ekipman Parçası', pts:8000, day:4, def:30, step:10 },
   { id:'ham', ko:'단조 망치 (개)', en:'Forgehammer', tr:'Dövme Çekici', pts:4000, day:4, def:50, step:25 },
-  { id:'t10', ko:'T10 병력 훈련(기)', en:'T10 Troop Train', tr:'T10 Birlik Eğitimi', pts:60, day:4, def:5000, step:1000 }
+  { id:'t10', ko:'T10 병력 훈련(기)', en:'T10 Troop Train', tr:'T10 Birlik Eğitimi', pts:60, day:4, def:5000, step:1000 },
+  { id:'ttg', ko:'순정금(TTG) 건물', en:'Tempered Truegold', tr:'İşlenmiş Saf Altın', pts:30000, day:1, def:0, step:1 },
+  { id:'mem', ko:'마스터 엠블럼', en:'Master Emblem', tr:'Usta Amblemi', pts:6000, day:2, def:0, step:5 },
+  { id:'tgd', ko:'순금 가루 (연구)', en:'Truegold Dust (Res)', tr:'Saf Altın Tozu', pts:1000, day:1, def:0, step:100 },
+  { id:'mms', ko:'마스터 필사본', en:'Master Manuscript', tr:'Usta El Yazması', pts:60, day:2, def:0, step:100 },
+  { id:'msp', ko:'마스터 스킬 가속(분)', en:'Master Skill Spd(m)', tr:'Usta Hızlandırma(dk)', pts:30, day:1, def:0, step:60 }
 ];
 const KVK_DAYS = {
   1: { koTitle:'1일차 (월) · 도시 건설 & 부적', enTitle:'Day 1 (Mon) · City Construction & Charms', trTitle:'1. Gün (Pzt) · Şehir İnşaatı & Tılsımlar', koOff:'관직: 총리 대신 (Prime Minister) + 국왕 스킬: 토목 공정', enOff:'Office: Prime Minister + King Skill: Civil Engineering', trOff:'Makam: Başbakan + Kral Becerisi: İnşaat Mühendisliği', koBody:'• 순금(2,000점) · 가속(30점/분) · 영주 부적 평점(+1당 70점) · 정보 임무(회당 6,000점)\n• 일요일에 저장한 3일치 정보(Intel) 임무를 월요일 00:00 UTC 리셋 직후 일괄 수령하세요.', enBody:'• Truegold (2,000 pts) · Speedups (30 pts/m) · Governor Charm (+1 = 70 pts) · Intel Missions (6,000 pts)\n• Claim 3 days of stacked Intel missions right after Monday 00:00 UTC reset.', trBody:'• Saf Altın (2.000 puan) · Hızlandırma (30 puan/dk) · Lord Tılsımı (+1 = 70 puan) · İstihbarat (6.000 puan)\n• Pazar biriktirdiğiniz 3 günlük İstihbaratı Pazartesi 00:00 UTC sonrası toplayın.' },
@@ -4154,7 +4159,7 @@ function pgKvK() {
     <div class="card-red rounded-2xl p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="font-display font-bold text-base text-white">⚔️ ${t('KvK 일차별 전술 점수 계산기 (10종)','KvK Day 1–5 Tactical Score Calc','KvK 5 Gün Taktik Puan Hesaplayıcı')}</h2>
+          <h2 class="font-display font-bold text-base text-white">⚔️ ${t('KvK 일차별 전술 점수 계산기 (15종)','KvK Day 1–5 Tactical Score Calc','KvK 5 Gün Taktik Puan Hesaplayıcı')}</h2>
           <div class="text-[11px] text-slate-400 mt-0.5">${t('입력 범위: 각 항목 0 ~ 10,000,000 · 목표 점수 대비 부족분 자동 산출','Range: 0–10,000,000 per item · Auto target gap analysis','Aralık: 0–10.000.000 · Hedef puan farkı analizi')}</div>
         </div>
         <div class="flex gap-1.5 shrink-0">
@@ -5316,7 +5321,7 @@ function pgFac() {
     <div class="card-red rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <h2 class="font-display font-bold text-base text-white">🏰 ${t('시설 · 전초기지 점령 계산기 & 규칙','Facility & Outpost Capture Calc & Rules','Tesis & Karakol Ele Geçirme Hesaplayıcı')}</h2>
-        <span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">75% · 15m</span>
+        <span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-mono-code text-[10px] font-bold shrink-0">75% · 15–30m</span>
       </div>
 
       <div class="grid grid-cols-3 gap-2">
@@ -5349,7 +5354,11 @@ function pgTg() {
 }
 function calcT10() {
   const n = clampNum(el('t10N')?.value, 1, 3, 1), p = clampNum(el('t10P')?.value, 0, 100, 0), r = (100-p)/100;
-  if (el('t10O')) el('t10O').innerHTML = `<div>✨ ${t('남은 순금 가루:','Remaining Truegold Dust:','Kalan Saf Altın Tozu:')} <b class="text-amber-300">${Math.round(13500*n*r).toLocaleString()}</b></div><div>🔥 ${t('남은 순금:','Remaining Truegold:','Kalan Saf Altın:')} <b class="text-rose-300">${Math.round(4200*n*r).toLocaleString()}</b></div>`;
+  if (el('t10O')) el('t10O').innerHTML = `
+    <div>✨ ${t('T11 전쟁 아카데미 남은 순금 가루 (1종당 13,421):','T11 War Academy Remaining Dust (13,421/type):','T11 Kalan Saf Altın Tozu (13.421/tür):')} <b class="text-amber-300">${Math.round(13421*n*r).toLocaleString()}</b></div>
+    <div>🪙 ${t('남은 골드 (1종당 3,974,000):','Remaining Gold (3,974,000/type):','Kalan Altın (3.974.000/tür):')} <b class="text-sky-300">${Math.round(3974000*n*r).toLocaleString()}</b></div>
+    <div>⏱️ ${t('기본 연구 시간 (1종당 271일):','Base Time (271d/type):','Temel Süre (271g/tür):')} <b class="text-white">${Math.round(271*n*r).toLocaleString()}${t('일','d','g')}</b></div>
+    <div class="text-[11px] text-rose-300 pt-1">⚠️ ${t('선행: 전쟁 아카데미 TG5 · T11 훈련/치료 자원 비용은 T10 대비 약 2.5배(+150%) 증가합니다.','Prereq: War Academy TG5 · T11 train/heal costs are ~2.5x (+150%) higher than T10.','Ön koşul: Savaş Akademisi TG5 · T11 eğitim/tedavi maliyeti T10a göre ~2,5 kattır.')}</div>`;
 }
 function selectHeroDetail(hid) {
   selectedHeroId = hid;
@@ -5665,6 +5674,15 @@ function pgNotes() {
       badge: `${APP_VERSION} · ${t('주간 정기 업데이트', 'Weekly Release', 'Haftalık Güncelleme')}`,
       open: true,
       items: [
+        [
+          'v1.2.0',
+          '2027-01-03',
+          t(
+            '주간 정기 업데이트 (v1.2.0): ① 2027년 1월 기준 활성 선물 코드 3종(LUCKY27, KS27TGS, FORTHEKINGDOM) 기본값 교체 ② KvK 준비 계산기 신규 5종 재화 추가(Tempered Truegold 30,000, Master Emblem 6,000, Truegold Dust 연구 1,000, Master Manuscript 60, Master Skill 가속 30/분) ③ T10/T11 명칭 혼동 정정 및 전쟁 아카데미 T11 계산기 수치 교정(13,421 Dust, 3,974,000 Gold, 271일, 비용 2.5배 안내) ④ 시설/전초기지 방어 시간(15~30분) 병기 및 버전/기준일(2027-01-03) 일괄 갱신.',
+            'Weekly Release (v1.2.0): ① Updated default gift codes to active Jan 2027 codes (LUCKY27, KS27TGS, FORTHEKINGDOM) ② Added 5 new KvK Prep items (Tempered Truegold, Master Emblem, Truegold Dust, Master Manuscript, Master Skill Speedup) ③ Corrected T10 vs T11 War Academy calculator (13,421 Dust, 3,974,000 Gold, 271d, ~2.5x cost warning) ④ Updated facility/outpost hold label to 15–30m and bumped snapshot date to 2027-01-03.',
+            'Haftalık Güncelleme (v1.2.0): ① Varsayılan hediye kodları güncellendi (LUCKY27, KS27TGS, FORTHEKINGDOM) ② KvK hesaplayıcısına 5 yeni öğe eklendi ③ T11 Savaş Akademisi hesaplayıcısı düzeltildi (13.421 Toz, 3.974.000 Altın, 271 gün, ~2,5x maliyet uyarısı) ④ Tesis savunma süresi 15–30 dk olarak güncellendi.'
+          )
+        ],
         [
           'v1.1.1',
           '2026-12-31',
